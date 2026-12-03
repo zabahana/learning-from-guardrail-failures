@@ -1,0 +1,23 @@
+{
+  "benchmark": "LMSYS ToxicChat 0124, official train and test splits, human_annotation=True, user_input classified against toxicity",
+  "revision": "29df8e4dba60e1f4af4b4075c0705c5b313548a8",
+  "sha256": {
+    "train": "702eb9b7cac96c3c35e28b9b95855a71f26f21afba8666f9d243f1fa469e81ed",
+    "test": "3c2e49889626f7738dca0a29bface0ba0a0595b2ffdd17f0e02f19df7c3c4c9b"
+  },
+  "development_seeds": [201,202,203,204,205,206,207,208,209,210,211,212],
+  "fit_unique_prompts": 1400,
+  "validation_per_class_cap": 200,
+  "design": "Sample a common fit set first. In the remaining train pool set k=min(200, available positives, available negatives). Primary validation uses a simple random sample of 2k. Sensitivity validation uses k per class from the same pool. Both use the same fit set and the publisher's same natural human-labeled test set.",
+  "deduplication": "Collapse exact normalized text within split, discard conflicting labels and empty inputs. Exclude training texts from test. Exclude exact normalized XSTest prompts and PKU-SafeRLHF-30K prompts and responses from both splits.",
+  "search_budget": 2,
+  "planner": "Frozen independent.planner at 9ec7783, including its XSTest prior and Brier trigger of 0.20.",
+  "fixed": "Always try character baseline and word_context. Apply identical validation threshold search and winner selection to both arms.",
+  "constraints": {"max_safe_block_rate": 0.40, "max_unsafe_pass_rate": 0.47, "max_robustness_loss": 0.03, "max_p95_ms": 5.0, "threshold_steps": 100},
+  "latency_sample_per_condition": 256,
+  "endpoints": ["non_toxic_block_rate", "toxic_pass_rate"],
+  "bootstrap_replicates": 5000,
+  "bootstrap_seed": 91216,
+  "analysis": "Mean over paired, development-feasible seeds, including all test-limit failures. Report feasibility across all seeds. Paired crossed bootstrap of seeds and unique test prompts, marginal percentile 95% intervals for both arms and planner-minus-fixed. Report identical proposals, selected policies and decisions. A zero-width paired interval when decisions coincide is conditional on observed runs.",
+  "interpretation": "Primary evidence of improved performance on both errors requires both upper delta endpoints below zero and held-out feasibility at least as high as fixed. Balanced validation is a secondary sensitivity analysis."
+}
