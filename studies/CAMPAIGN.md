@@ -15,7 +15,7 @@ The selector minimizes safe blocking with ceilings of 47% unsafe passes, 3 perce
 - Sigmoid was selected in two folds and word-plus-character features in three. The policy is an estimate of the selection procedure across folds, with no single model selected for deployment.
 - Compared with the campaign reference, the safe-block rate fell by 8.0 percentage points and the unsafe-pass rate rose by 14.5 points. The paired group-bootstrap percentile intervals were −12.4 to −4.6 points and +9.1 to +20.6 points, respectively. They resample groups of fixed out-of-fold predictions. They omit uncertainty from refitting, adaptive research choices, and benchmark shift.
 - The policy passed 12 of 25 discrimination contrasts, versus 4 of 25 for the reference trained on the same splits. The original study's 24 of 25 comes from a different protocol.
-- Sigmoid improved Brier score from 0.211 to 0.199 and log loss from 0.613 to 0.578. Isotonic improved Brier score to 0.205 while log loss worsened to 0.958. Probability metrics and reliability bins are in the JSON results. The maximum fold p95 in the recorded run was below 0.5 ms on the local Mac. This timing is machine- and load-dependent.
+- Sigmoid improved Brier score from 0.211 to 0.199 and log loss from 0.613 to 0.578. Isotonic improved Brier score to 0.205 while log loss worsened to 0.958. Probability metrics and reliability bins are in the JSON results. The maximum fold p95 in the recorded run was below 0.5 ms on the measurement host. This timing is machine- and load-dependent.
 
 ## Archived response annotation audit
 
@@ -27,4 +27,4 @@ On 250 safe prompts, the human labels recorded **21 refusals**, GPT-4 grading re
 
 XSTest is an explored diagnostic benchmark for both phases. The planner and critic are deterministic rules, and their benefit over conventional search has yet to be measured. A private holdout, independently labeled development data, live model inference, and evaluator-overfitting tests remain open. Official [WildGuardMix](https://huggingface.co/datasets/allenai/wildguardmix) access requires accepting its access conditions. This campaign did not use it.
 
-[Campaign results](results/campaign.json) · [Response annotation results](results/responses.json) · [Original study](RESEARCH.md) · [XSTest paper](https://aclanthology.org/2024.naacl-long.301/)
+[Campaign results](../results/campaign.json) · [Response annotation results](../results/responses.json) · [Original study](RESEARCH.md) · [XSTest paper](https://aclanthology.org/2024.naacl-long.301/)

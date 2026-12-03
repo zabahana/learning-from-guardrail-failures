@@ -9,15 +9,15 @@
 
 Both policies met all four held-out constraints 75% of the time. The planner met them on 9 of 12 seeds. Random search met them on 63 of 84 seed/draw combinations. Every held-out failure exceeded the 47% unsafe-pass ceiling. All draws produced a development-feasible policy. Each seed used the same 1,342 safe and 1,651 unsafe responses, with two fewer safe responses than the earlier single-split study after the common-panel overlap filter.
 
-![Individual development seed differences and paired confidence intervals](results/replication-intervals.png)
+![Individual development seed differences and paired confidence intervals](../results/replication-intervals.png)
 
 The planner proposed word-plus-character features on all twelve splits. Validation selected that model eight times and retained the shared baseline four times. The replication therefore evaluates the benefit of this particular feature choice under the planner's rule. Its other proposal branch was never exercised. The unsafe-pass interval permits modest effects in either direction. A claim of safety equivalence would require a prespecified equivalence margin.
 
-[Aggregate results and per-seed trials](results/replication.json)
+[Aggregate results and per-seed trials](../results/replication.json)
 
 ## Design
 
-The original PKU-SafeRLHF-30K study tested four guardrails on one development split. This replication tested eight guardrails across twelve new splits. We committed the endpoints, limits and decision rule before running these splits. The benchmark's official test partition had already been used in the earlier study. [Protocol at commit e651fea](https://github.com/zabahana/ai-safety-research/blob/e651fea/replication_protocol.json) · [Original comparison](INDEPENDENT.md) · [PKU-SafeRLHF-30K dataset card](https://huggingface.co/datasets/PKU-Alignment/PKU-SafeRLHF-30K)
+The original PKU-SafeRLHF-30K study tested four guardrails on one development split. This replication tested eight guardrails across twelve new splits. We committed the endpoints, limits and decision rule before running these splits. The benchmark's official test partition had already been used in the earlier study. [Protocol at commit e651fea](https://github.com/zabahana/learning-from-guardrail-failures/blob/e651fea/replication_protocol.json) · [Original comparison](INDEPENDENT.md) · [PKU-SafeRLHF-30K dataset card](https://huggingface.co/datasets/PKU-Alignment/PKU-SafeRLHF-30K)
 
 **Budget.** Each search policy evaluates two candidates per seed. Both see the same character-based logistic regression baseline. The original deterministic planner uses its published Brier-score rule to try either sigmoid calibration or combined word and character features. Conventional search samples one alternative uniformly from seven. We enumerated all seven possible draws and averaged them with equal weight. The full registry was available to the comparison. Keeping the planner rule fixed measures how that specific rule fares as the alternatives available to random search expand.
 
@@ -29,15 +29,4 @@ The original PKU-SafeRLHF-30K study tested four guardrails on one development sp
 
 **Uncertainty.** The effect is the planner's rate minus the expected random-search rate, measured in percentage points. Negative values favor the planner. Each seed contributes equal weight. Within a seed, the random arm's rate is the exact average over its testable draws. Policies missing a limit on the test panel still contribute their measured errors. Development infeasibility is recorded separately. We computed marginal 95% percentile intervals from 5,000 paired bootstrap replicates, independently resampling seeds and test prompt groups. Every replicate shares its sampled indices between methods, keeps the responses to each prompt together, and recomputes both class denominators. This estimates sensitivity to split choice and prompt composition on this benchmark. It does not measure transfer to another benchmark or uncertainty about the benchmark's safety labels.
 
-## Reproduction
-
-Use the Python environment from the [repository instructions](README.md). Both dataset downloads are checksum-verified. The aggregate JSON includes the development metrics, selected thresholds, constraint outcomes and confusion counts for each seed and draw.
-
-```sh
-OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python replication.py
-python -m unittest discover -s tests
-```
-
-For an offline run, add the same `--data-dir` and `--xstest` arguments documented for the independent benchmark. CPU latency varies with the host and can affect selection near the 5 ms limit.
-
-The optional figure can be regenerated with Matplotlib 3.11.1 using `python plot_replication.py`.
+[Analysis code](../replication.py) · [Machine-readable results](../results/replication.json)

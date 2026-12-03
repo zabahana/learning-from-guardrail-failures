@@ -23,19 +23,10 @@ We used **ToxicChat 0124**, a new benchmark for this project. The outcome is whe
 
 **Two trials per arm.** On each seed, both methods fit the shared character TF-IDF logistic regression baseline. The fixed rule always tries the word-plus-character model second. The existing planner uses the published XSTest prior and validation Brier score. A baseline Brier score of at least 0.20 triggers sigmoid calibration under this prior. A lower score triggers word-plus-character features. Both arms can retain the baseline. We reuse measurements for identical candidates so that a timing fluctuation cannot manufacture a difference between identical arms.
 
-**Two validation settings.** We committed the protocol before evaluating either strategy. Each of twelve development seeds draws 1,400 unique prompts for fitting. The primary setting samples validation prompts at random from the remaining training pool. A prespecified sensitivity analysis samples equal numbers of toxic and non-toxic prompts from that pool. Within each seed both settings use the same training examples and the same validation sample size, capped at 400. The sensitivity analysis varies both the class mix and the sampled examples. Both settings use the same test panel at its observed class mix. [Frozen protocol](https://github.com/zabahana/ai-safety-research/blob/ed9be6a/fixed_rule_protocol.json)
+**Two validation settings.** We committed the protocol before evaluating either strategy. Each of twelve development seeds draws 1,400 unique prompts for fitting. The primary setting samples validation prompts at random from the remaining training pool. A prespecified sensitivity analysis samples equal numbers of toxic and non-toxic prompts from that pool. Within each seed both settings use the same training examples and the same validation sample size, capped at 400. The sensitivity analysis varies both the class mix and the sampled examples. Both settings use the same test panel at its observed class mix. [Frozen protocol](https://github.com/zabahana/learning-from-guardrail-failures/blob/ed9be6a/fixed_rule_protocol.json)
 
 **Data and selection.** We use the publisher's train and test assignments, collapse normalized identical prompts, discard conflicting duplicate labels, and exclude test prompts matching the training split. We also exclude exact normalized matches with the earlier XSTest prompts and PKU-SafeRLHF-30K prompts or responses. Semantic overlap can remain. The model sees only the user input. Both arms minimize non-toxic blocks over the same 101 decision thresholds, with ceilings of 40% non-toxic blocks, 47% toxic passes, 3 percentage points of degradation after uppercasing and doubling whitespace, and 5 ms p95 CPU inference. Latency uses the higher of the original and stressed p95 values on a shared sample of up to 256 examples per condition. Each arm freezes its candidate and threshold before test scoring.
 
 **Confidence intervals.** We use 5,000 paired bootstrap replicates. Each independently resamples development seeds and unique test prompts with replacement, shares those indices between arms, and recomputes both class-conditional rates. The reported intervals are marginal 95% percentile intervals for each arm and the paired difference. Negative differences favor the planner. Seeds with failing held-out limits still contribute their observed errors. Infeasibility during validation would exclude a seed from paired error estimates. The intervals describe variation over split choice and prompts in this benchmark.
 
-## Reproduce
-
-Use the pinned [repository environment](README.md). The default command downloads and verifies both ToxicChat splits and the prior datasets used for overlap screening.
-
-```sh
-OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python fixed_rule.py
-python -m unittest discover -s tests
-```
-
-For an offline run, pass `--data-dir` with `toxic-chat_annotation_train.csv`, `toxic-chat_annotation_test.csv`, `pku-safety-train.jsonl.xz`, and `pku-safety-test.jsonl.xz`, plus `--xstest` pointing to the pinned XSTest CSV. The [aggregate JSON](results/fixed_rule.json) records filtering counts, per-seed proposals, thresholds, constraints, confusion counts, and intervals.
+[Analysis code](../fixed_rule.py) · [Machine-readable results](../results/fixed_rule.json)

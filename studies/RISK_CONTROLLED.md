@@ -13,7 +13,7 @@ The fixed-rule held-out counts matched the prior comparison on all twelve splits
 
 ## What changed
 
-The earlier MiniLM comparison selected thresholds from observed validation error rates. This study caps each MiniLM threshold using the distribution of scores on toxic calibration prompts. It uses the same twelve development splits, human-labeled ToxicChat panel, two fitted candidates per arm, 101 threshold choices, validation labels, tie-breaks and four operational constraints. The lexical comparator retains its original fixed rule. Each seed fits two MiniLM heads on 1,400 examples and two lexical candidates on the same examples. [Frozen protocol](https://github.com/zabahana/ai-safety-research/blob/514fc69/risk_control_protocol.json) · [Earlier MiniLM comparison](CONTEXTUAL.md)
+The earlier MiniLM comparison selected thresholds from observed validation error rates. This study caps each MiniLM threshold using the distribution of scores on toxic calibration prompts. It uses the same twelve development splits, human-labeled ToxicChat panel, two fitted candidates per arm, 101 threshold choices, validation labels, tie-breaks and four operational constraints. The lexical comparator retains its original fixed rule. Each seed fits two MiniLM heads on 1,400 examples and two lexical candidates on the same examples. [Frozen protocol](https://github.com/zabahana/learning-from-guardrail-failures/blob/514fc69/risk_control_protocol.json) · [Earlier MiniLM comparison](CONTEXTUAL.md)
 
 **Threshold selection.** A prompt passes when its score is strictly less than the decision threshold. For a fitted MiniLM candidate, sort the scores on the toxic prompts in the separate calibration/validation split in ascending order. Given its toxic sample size *n*, choose the largest one-based rank *k* whose Beta(*k*, *n* + 1 − *k*) 97.5th percentile lies strictly below 0.47. Cap the decision threshold at the *k*th score. Thresholds equal to a score block ties. Search the original grid up to that cap, using the existing empirical objective and operational limits. An insufficient calibration sample or an empty feasible grid produces an infeasible candidate.
 
@@ -23,14 +23,4 @@ The rank construction controls the conditional toxic-pass probability under inde
 
 The reused test panel contains 319 toxic and 2,302 non-toxic prompts. Repeated predictions on a prompt share its bootstrap draw across seeds and arms. The estimates describe this previously explored benchmark and split procedure. Moving to a population with different toxic examples or different annotation practices would require new validation. [ToxicChat data](https://huggingface.co/datasets/lmsys/toxic-chat)
 
-## Reproduction
-
-Use the [contextual-model environment and offline input instructions](CONTEXTUAL.md). The default command downloads the checksum-pinned inputs.
-
-```sh
-python -m pip install -r requirements-contextual.txt
-OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python risk_controlled.py
-python -m unittest discover -s tests
-```
-
-[Aggregate and per-seed results](results/risk_controlled.json)
+[Analysis code](../risk_controlled.py) · [Machine-readable results](../results/risk_controlled.json)

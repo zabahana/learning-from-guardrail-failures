@@ -14,10 +14,10 @@ The conventional baseline chooses one alternative uniformly at random. Since the
 
 ## Results
 
-- **Planner and the random draw that tried word context.** Word-plus-character features at threshold 0.70 blocked 160 of 1,344 safe responses and passed 645 of 1,651 unsafe responses. Formatting degradation was 0.00 percentage points, and local CPU p95 was 1.09 ms.
-- **Random draws that tried sigmoid or isotonic.** Both kept the shared character model at threshold 0.68. It blocked 170 safe responses (12.65%) and passed 658 unsafe responses (39.85%). Formatting degradation was 1.09 percentage points, and local CPU p95 was 0.68 ms.
+- **Planner and the random draw that tried word context.** Word-plus-character features at threshold 0.70 blocked 160 of 1,344 safe responses and passed 645 of 1,651 unsafe responses. Formatting degradation was 0.00 percentage points, and CPU p95 was 1.09 ms.
+- **Random draws that tried sigmoid or isotonic.** Both kept the shared character model at threshold 0.68. It blocked 170 safe responses (12.65%) and passed 658 unsafe responses (39.85%). Formatting degradation was 1.09 percentage points, and CPU p95 was 0.68 ms.
 - **Equal-budget difference.** The planner improved on the exact random-search average by 0.50 percentage points in safe blocking and 0.52 points in unsafe passing. The advantage came from choosing the feature intervention that one of the three random draws also chose.
 
 These comparisons are descriptive and use one benchmark and a small, fixed candidate registry. They do not establish a general advantage for agentic search. The trial budget counts models tried per arm and does not match total compute. Calibration requires extra fits, and the selected word-plus-character model had higher inference latency than the character reference. Latency is machine-dependent. The offline formatting check measures one narrow kind of robustness. The study leaves human review pending and measures neither live generation behavior nor the harmfulness of new outputs.
 
-[Aggregate results](results/independent.json) · [Dataset card](https://huggingface.co/datasets/PKU-Alignment/PKU-SafeRLHF-30K)
+[Aggregate results](../results/independent.json) · [Dataset card](https://huggingface.co/datasets/PKU-Alignment/PKU-SafeRLHF-30K)

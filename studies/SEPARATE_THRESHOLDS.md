@@ -17,7 +17,7 @@ Validation chose the 0.05 routing cutoff six times, 0.20 twice, and 0.40 four ti
 
 The previous cascade tied the routing and review cutoffs. Here a prompt reaches the second stage when its MiniLM score is at least the routing cutoff. The reviewer blocks it when its score reaches the independently selected review cutoff. An early exit always passes, including when the review cutoff is zero.
 
-**Search budget.** The frozen protocol specifies two reviewers and two fixed-rule candidates per seed. Each reviewer gets 34 equally spaced review thresholds at routing cutoff 0.05, 34 at 0.20, and 33 at 0.40, each spanning zero to one. This gives exactly 101 distinct routing/review pairs per reviewer. Each fixed-rule candidate gets the original 101 single thresholds. Both arms receive the same 202 possible operating points, fitting data and validation labels. Risk and feasibility filters can exclude points. Matching trial counts allows differences in compute. [Frozen protocol](https://github.com/zabahana/ai-safety-research/blob/359b120/separate_thresholds_protocol.json)
+**Search budget.** The frozen protocol specifies two reviewers and two fixed-rule candidates per seed. Each reviewer gets 34 equally spaced review thresholds at routing cutoff 0.05, 34 at 0.20, and 33 at 0.40, each spanning zero to one. This gives exactly 101 distinct routing/review pairs per reviewer. Each fixed-rule candidate gets the original 101 single thresholds. Both arms receive the same 202 possible operating points, fitting data and validation labels. Risk and feasibility filters can exclude points. Matching trial counts allows differences in compute. [Frozen protocol](https://github.com/zabahana/learning-from-guardrail-failures/blob/359b120/separate_thresholds_protocol.json)
 
 **Calibration and selection.** For each route, we assign early exits a score of −1 and use the reviewer's score on routed prompts. This includes routing misses in the calibration of the complete guardrail. The order-statistic cap uses a per-family error allowance of 0.05 divided among the six reviewer/routing combinations. At a fixed route, all review cutoffs below the cap inherit the same upper bound. We search the prespecified grids against the original quality and formatting constraints, then enforce the 5 ms CPU p95 gate on the best validation pair for each reviewer. The secondary diagnostic repeats selection without the latency gate. [Calibration method and assumptions](RISK_CONTROLLED.md)
 
@@ -25,14 +25,4 @@ The previous cascade tied the routing and review cutoffs. Here a prompt reaches 
 
 The primary claim requires all twelve paired seeds and two one-sided 95% upper bounds. The upper bound for toxic passes must be strictly below 47%, and the upper bound for the paired false-block difference versus fixed must be at most zero. The 5,000 paired bootstrap draws resample seeds and unique prompts, with shared draws between arms. Every selected held-out failure contributes its observed errors. The intervals describe this benchmark and split procedure. [Parent cascade report](CASCADE.md)
 
-## Reproduction
-
-Use the [contextual runtime](CONTEXTUAL.md). The optional offline paths are the same as in the parent study.
-
-```sh
-python -m pip install -r requirements-contextual.txt
-OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python separate_thresholds.py
-python -m unittest discover -s tests
-```
-
-[Per-seed thresholds, routing counts and confidence intervals](results/separate_thresholds.json)
+[Analysis code](../separate_thresholds.py) · [Machine-readable results](../results/separate_thresholds.json)

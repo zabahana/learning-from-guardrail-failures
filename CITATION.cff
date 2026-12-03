@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying working paper when using this research artifact."
+type: software
+title: "Learning from Guardrail Failures Under a Fixed Search Budget"
+authors:
+  - family-names: Abahana
+    given-names: Zelalem
+    affiliation: Penn State University
+    email: zga5029@psu.edu
+repository-code: "https://github.com/zabahana/learning-from-guardrail-failures"
+url: "https://zabahana.github.io/"
+preferred-citation:
+  type: unpublished
+  title: "Learning from Guardrail Failures Under a Fixed Search Budget"
+  authors:
+    - family-names: Abahana
+      given-names: Zelalem
+  year: 2026
+  url: "https://zabahana.github.io/papers/guardrail-search.pdf"
+  notes: "Working paper"
