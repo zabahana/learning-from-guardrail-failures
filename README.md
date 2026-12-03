@@ -34,3 +34,13 @@ python responses.py
 ```
 
 Both commands use checksum-pinned inputs and emit aggregate JSON. The campaign records measured CPU latency, which can vary across runs. The response audit accepts local pinned CSVs via `--input`, `--gpteval`, and `--streval`.
+
+## Independent benchmark and equal-budget comparison
+
+The [independent benchmark report](INDEPENDENT.md) compares the research planner with exact uniform random search on archived, safety-labeled PKU-SafeRLHF-30K responses.
+
+```sh
+OPENBLAS_NUM_THREADS=1 python independent.py
+```
+
+For offline reproduction, use `--data-dir` with the pinned compressed files named `pku-safety-train.jsonl.xz` and `pku-safety-test.jsonl.xz`, and `--xstest` with the pinned XSTest CSV. The [aggregate results](results/independent.json) record the download URLs and checksums. The run keeps raw responses and model weights out of Git.
