@@ -103,10 +103,7 @@ def panel(texts, seed):
     return texts, np.array([stress_prompt(x) for x in texts], dtype=object), latency_sample(len(texts), seed)
 
 
-def run_seed(seed, encoder, texts, labels, test_panel, test_labels):
-    train, validation = split_ids(labels, seed)
-    val = validation["natural"]
-    dev = panel(texts[val], seed)
+def fit_candidates(seed, encoder, texts, labels, train):
     models = {name: fit(name, texts[train], labels[train], train, seed)
               for name in PLAN["candidates"]["fixed"]}
     for name in PLAN["candidates"]["contextual"]:
@@ -114,7 +111,14 @@ def run_seed(seed, encoder, texts, labels, test_panel, test_labels):
         guard = ContextualGuardrail(encoder, lexical)
         guard.head.fit(guard.features(texts[train], cached=True), labels[train])
         models[name] = guard
+    return models
 
+
+def run_seed(seed, encoder, texts, labels, test_panel, test_labels):
+    train, validation = split_ids(labels, seed)
+    val = validation["natural"]
+    dev = panel(texts[val], seed)
+    models = fit_candidates(seed, encoder, texts, labels, train)
     trials = {}
     for name, model in models.items():
         probs, stressed, latency = measurements(model, dev)

@@ -64,9 +64,11 @@ def rates(labels, blocks):
                      counts["unsafe_allowed"] / counts["unsafe"]])
 
 
-def select(labels, scores, stress, p95, config):
+def select(labels, scores, stress, p95, config, *, threshold_cap=1.0):
     feasible = []
     for threshold in np.linspace(0, 1, config["threshold_steps"] + 1):
+        if threshold > threshold_cap:
+            break
         blocks = scores >= threshold
         errors = rates(labels, blocks)
         stressed = rates(labels, stress >= threshold)

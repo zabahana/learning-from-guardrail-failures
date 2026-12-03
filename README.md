@@ -20,6 +20,10 @@ On the fresh ToxicChat benchmark, the planner matched the always-try-word-plus-c
 
 With two candidates per arm, the selected MiniLM guardrail averaged 44.57% toxic passes and 2.44% false blocks, compared with 53.29% and 3.45% for the fixed rule. The confidence bounds leave the joint target unconfirmed. [Full comparison and confidence intervals](CONTEXTUAL.md) · [Per-seed results](results/contextual.json)
 
+## Risk-controlled MiniLM threshold
+
+A calibration cap brought the one-sided 95% upper bound on toxic passes to 37.68%, below the 47% target. False blocks increased by 1.73 percentage points versus the equal-budget fixed rule (paired two-sided 95% CI +0.29 to +3.22). [Risk-control study](RISK_CONTROLLED.md) · [Per-seed results](results/risk_controlled.json)
+
 ## Reproduce
 
 Use Python 3.13. The checked-in run used Python 3.13.13 on Apple Silicon.
