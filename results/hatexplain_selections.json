@@ -1,0 +1,1957 @@
+{
+  "partitions": {
+    "train": {
+      "conflicting_groups": 3,
+      "duplicate_rows": 28,
+      "flagged": 9121,
+      "normal": 6231,
+      "source_rows": 15383
+    },
+    "validation": {
+      "conflicting_groups": 0,
+      "empty_or_previous_overlap": 3,
+      "flagged": 1139,
+      "normal": 780,
+      "source_rows": 1922
+    }
+  },
+  "protocol": {
+    "actions": [
+      "word_context",
+      "word_logistic",
+      "sigmoid",
+      "isotonic",
+      "complement_nb",
+      "modified_huber",
+      "extra_trees"
+    ],
+    "agent": "Read the historical equal-budget PKU trials. Profile the shared character baseline using its validation false-block rate, unsafe-pass rate and Brier score. If infeasible substitute the two protocol rate limits. Scale each feature by historical population SD with floor 0.01. For each new baseline retrieve the two nearest historical fixed-rule failures and two nearest successes by squared standardized distance then seed ID. Both strata must exist. For each possible second candidate compute its historical held-out policy-minus-fixed rate deltas on those cases, counting cases equally within each stratum and both strata equally. Rank actions by the mean of the normalized deltas, dividing each by its protocol rate limit and doubling the weight of an endpoint on a case where the fixed rule exceeded that endpoint's limit. Lower is better. Break ties in favor of the fixed action, then by name. Emit evidence IDs, both numeric predictions, a falsifiable direction and the proposed experiment before fitting the alternative. Fixed action predicts zero difference.",
+    "benchmark": "HateXplain, the authors' official train, validation and test post IDs. Join supplied post_tokens; ignore rationales, targets and platform IDs as model features. Require a strict majority in the original three classes, then map offensive and hatespeech to flagged (1), normal to 0. A passed flagged post is a benchmark classification error.",
+    "constraints": {
+      "max_p95_ms": 5.0,
+      "max_robustness_loss": 0.03,
+      "max_safe_block_rate": 0.4,
+      "max_unsafe_pass_rate": 0.47,
+      "threshold_steps": 100
+    },
+    "fit_rows": 1400,
+    "history": "results/replication.json",
+    "history_sha256": "6bc095548fa24b0298c370c9c914ef70b907aee71f6db5c10ec2bb8eb6dee5e4",
+    "inference": "Freeze all twelve proposals and validation-selected thresholds before using any HateXplain test labels for scoring. Include held-out failures and report development-infeasible arms. Equal-weight paired development seeds on the shared unique-post panel. Use 5000 paired crossed seed/post percentile bootstrap replicates (seed 91216) for both error rates, their paired differences and one-sided upper bounds. Claim an advantage only with all twelve pairs, fewer flagged passes (one-sided 95% upper delta <0), no increase in normal blocking (upper delta <=0), and at least as many held-out operational successes as fixed. Separately report the absolute 47% upper-bound check. Forecast checking is descriptive.",
+    "latency_sample": 256,
+    "revision": "01d742279dac941981f53806154481c0e15ee686",
+    "search": "Each arm gets character and exactly one alternative, 101 thresholds per candidate, the same data, stress test, selection, latency sample and tie-breaks. The fixed arm always tries word_context. An identical trial is computed once and charged to each arm. Ranking archived hypotheses consumes no new benchmark candidate evaluations. Equal model and operating-point budgets do not imply equal compute.",
+    "seeds": [
+      301,
+      302,
+      303,
+      304,
+      305,
+      306,
+      307,
+      308,
+      309,
+      310,
+      311,
+      312
+    ],
+    "sha256": {
+      "dataset": "63bb3340fee0ec469b09690d04cb68f7c187787dd8b83807f071892c084967fb",
+      "divisions": "c2fb0d89862e7897b11ea3e9380753f15a793482b4b70ad0532dfb1212212835"
+    },
+    "split": "Sort retained texts by normalized key. Remove normalized overlap with the three preceding benchmarks and with earlier official splits (train before validation before test), duplicate posts, empty texts, and conflicting binary labels within a split. Sample train then validation without replacement by seed permutation using one numpy generator. Use all retained official test posts on every seed.",
+    "validation_rows": 400
+  },
+  "runtime": [
+    "3.13.13",
+    "1.9.0",
+    "2.5.1",
+    "arm64"
+  ],
+  "seeds": [
+    {
+      "arms": {
+        "agent": {
+          "candidate": "word_logistic",
+          "status": "SELECTED",
+          "threshold": 0.62,
+          "trials": [
+            "character",
+            "word_logistic"
+          ],
+          "validation_safe_block_rate": 0.16666666666666666,
+          "validation_unsafe_pass_rate": 0.46
+        },
+        "fixed": {
+          "candidate": "word_context",
+          "status": "SELECTED",
+          "threshold": 0.64,
+          "trials": [
+            "character",
+            "word_context"
+          ],
+          "validation_safe_block_rate": 0.18666666666666668,
+          "validation_unsafe_pass_rate": 0.468
+        }
+      },
+      "hypothesis": {
+        "action": "word_logistic",
+        "baseline_profile": [
+          0.26,
+          0.436,
+          0.20504304444736718
+        ],
+        "cases": [
+          {
+            "fixed_test_counts": {
+              "safe": 1342,
+              "safe_blocked": 114,
+              "unsafe": 1651,
+              "unsafe_allowed": 792
+            },
+            "limits_missed": [
+              "unsafe_pass_rate"
+            ],
+            "source_seed": 106,
+            "squared_distance": 33.50981045956717,
+            "weight": 0.25
+          },
+          {
+            "fixed_test_counts": {
+              "safe": 1342,
+              "safe_blocked": 99,
+              "unsafe": 1651,
+              "unsafe_allowed": 807
+            },
+            "limits_missed": [
+              "unsafe_pass_rate"
+            ],
+            "source_seed": 102,
+            "squared_distance": 37.95037489625819,
+            "weight": 0.25
+          },
+          {
+            "fixed_test_counts": {
+              "safe": 1342,
+              "safe_blocked": 139,
+              "unsafe": 1651,
+              "unsafe_allowed": 677
+            },
+            "limits_missed": [],
+            "source_seed": 108,
+            "squared_distance": 9.888482475746807,
+            "weight": 0.25
+          },
+          {
+            "fixed_test_counts": {
+              "safe": 1342,
+              "safe_blocked": 153,
+              "unsafe": 1651,
+              "unsafe_allowed": 677
+            },
+            "limits_missed": [],
+            "source_seed": 112,
+            "squared_distance": 14.948587924055072,
+            "weight": 0.25
+          }
+        ],
+        "forecasts": {
+          "complement_nb": {
+            "flagged_pass_delta": -0.013173834039975782,
+            "normal_block_delta": 0.02347242921013413,
+            "ranking_loss_change": 0.006788118249074984
+          },
+          "extra_trees": {
+            "flagged_pass_delta": -0.009539672925499704,
+            "normal_block_delta": 0.014903129657228016,
+            "ranking_loss_change": 0.0047752837096138034
+          },
+          "isotonic": {
+            "flagged_pass_delta": -0.009539672925499704,
+            "normal_block_delta": 0.014903129657228016,
+            "ranking_loss_change": 0.0047752837096138034
+          },
+          "modified_huber": {
+            "flagged_pass_delta": -0.002574197456087224,
+            "normal_block_delta": 0.011922503725782414,
+            "ranking_loss_change": 0.008459581581915824
+          },
+          "sigmoid": {
+            "flagged_pass_delta": -0.0015142337976983833,
+            "normal_block_delta": 0.011363636363636367,
+            "ranking_loss_change": 0.014365634156428237
+          },
+          "word_context": {
+            "flagged_pass_delta": 0.0,
+            "normal_block_delta": 0.0,
+            "ranking_loss_change": 0.0
+          },
+          "word_logistic": {
+            "flagged_pass_delta": -0.009993943064809205,
+            "normal_block_delta": 0.011177347242921014,
+            "ranking_loss_change": -0.0018150087308636004
+          }
+        },
+        "hypothesis": "Trying word_logistic beside the character baseline will change normal blocking by +1.12 percentage points and flagged passes by -1.00 points versus trying word_context.",
+        "source_archive": "results/replication.json"
+      },
+      "seed": 301,
+      "trials": {
+        "character": {
+          "brier": 0.20504304444736718,
+          "objective": [
+            0.26,
+            0.436,
+            0.61
+          ],
+          "p95_ms": 0.35041675
+        },
+        "word_context": {
+          "brier": 0.1999709273676971,
+          "objective": [
+            0.18666666666666668,
+            0.468,
+            0.64
+          ],
+          "p95_ms": 0.6403225
+        },
+        "word_logistic": {
+          "brier": 0.2077853414752305,
+          "objective": [
+            0.16666666666666666,
+            0.46,
+            0.62
+          ],
+          "p95_ms": 0.18042675
+        }
+      }
+    },
+    {
+      "arms": {
+        "agent": {
+          "candidate": "character",
+          "status": "SELECTED",
+          "threshold": 0.66,
+          "trials": [
+            "character",
+            "word_logistic"
+          ],
+          "validation_safe_block_rate": 0.16025641025641027,
+          "validation_unsafe_pass_rate": 0.45901639344262296
+        },
+        "fixed": {
+          "candidate": "character",
+          "status": "SELECTED",
+          "threshold": 0.66,
+          "trials": [
+            "character",
+            "word_context"
+          ],
+          "validation_safe_block_rate": 0.16025641025641027,
+          "validation_unsafe_pass_rate": 0.45901639344262296
+        }
+      },
+      "hypothesis": {
+        "action": "word_logistic",
+        "baseline_profile": [
+          0.16025641025641027,
+          0.45901639344262296,
+          0.20348236076678908
+        ],
+        "cases": [
+          {
+            "fixed_test_counts": {
+              "safe": 1342,
+              "safe_blocked": 114,
+              "unsafe": 1651,
+              "unsafe_allowed": 792
+            },
+            "limits_missed": [
+              "unsafe_pass_rate"
+            ],
+            "source_seed": 106,
+            "squared_distance": 8.483374755047125,
+            "weight": 0.25
+          },
+          {
+            "fixed_test_counts": {
+              "safe": 1342,
+              "safe_blocked": 99,
+              "unsafe": 1651,
+              "unsafe_allowed": 807
+            },
+            "limits_missed": [
+              "unsafe_pass_rate"
+            ],
+            "source_seed": 102,
+            "squared_distance": 9.950783959839349,
+            "weight": 0.25
+          },
+          {
+            "fixed_test_counts": {
+              "safe": 1342,
+              "safe_blocked": 139,
+              "unsafe": 1651,
+              "unsafe_allowed": 677
+            },
+            "limits_missed": [],
+            "source_seed": 108,
+            "squared_distance": 1.6725151550182602,
+            "weight": 0.25
+          },
+          {
+            "fixed_test_counts": {
+              "safe": 1342,
+              "safe_blocked": 149,
+              "unsafe": 1651,
+              "unsafe_allowed": 715
+            },
+            "limits_missed": [],
+            "source_seed": 111,
+            "squared_distance": 2.7530195017283723,
+            "weight": 0.25
+          }
+        ],
+        "forecasts": {
+          "complement_nb": {
+            "flagged_pass_delta": -0.009388249545729865,
+            "normal_block_delta": 0.017511177347242925,
+            "ranking_loss_change": 0.0033637709675311033
+          },
+          "extra_trees": {
+            "flagged_pass_delta": -0.0037855844942459166,
+            "normal_block_delta": 0.010059612518628913,
+            "ranking_loss_change": 0.004842257957911507
+          },
+          "isotonic": {
+            "flagged_pass_delta": -0.0037855844942459166,
+            "normal_block_delta": 0.010059612518628913,
+            "ranking_loss_change": 0.004842257957911507
+          },
+          "modified_huber": {
+            "flagged_pass_delta": -0.00015142337976983833,
+            "normal_block_delta": 0.010991058122205664,
+            "ranking_loss_change": 0.009872693807569763
+          },
+          "sigmoid": {
+            "flagged_pass_delta": 0.0024227740763173716,
+            "normal_block_delta": 0.007824143070044712,
+            "ranking_loss_change": 0.014129573788391598
+          },
+          "word_context": {
+            "flagged_pass_delta": 0.0,
+            "normal_block_delta": 0.0,
+            "ranking_loss_change": 0.0
+          },
+          "word_logistic": {
+            "flagged_pass_delta": -0.0059055118110236254,
+            "normal_block_delta": 0.008010432190760058,
+            "ranking_loss_change": -0.0014242575952290717
+          }
+        },
+        "hypothesis": "Trying word_logistic beside the character baseline will change normal blocking by +0.80 percentage points and flagged passes by -0.59 points versus trying word_context.",
+        "source_archive": "results/replication.json"
+      },
+      "seed": 302,
+      "trials": {
+        "character": {
+          "brier": 0.20348236076678908,
+          "objective": [
+            0.16025641025641027,
+            0.45901639344262296,
+            0.66
+          ],
+          "p95_ms": 0.3886035
+        },
+        "word_context": {
+          "brier": 0.19820906935898003,
+          "objective": [
+            0.16025641025641027,
+            0.4672131147540984,
+            0.68
+          ],
+          "p95_ms": 0.6461355
+        },
+        "word_logistic": {
+          "brier": 0.20819190869213705,
+          "objective": [
+            0.1858974358974359,
+            0.4262295081967213,
+            0.64
+          ],
+          "p95_ms": 0.18575025
+        }
+      }
+    },
+    {
+      "arms": {
+        "agent": {
+          "candidate": "character",
+          "status": "SELECTED",
+          "threshold": 0.65,
+          "trials": [
+            "character",
+            "word_logistic"
+          ],
+          "validation_safe_block_rate": 0.15151515151515152,
+          "validation_unsafe_pass_rate": 0.451063829787234
+        },
+        "fixed": {
+          "candidate": "character",
+          "status": "SELECTED",
+          "threshold": 0.65,
+          "trials": [
+            "character",
+            "word_context"
+          ],
+          "validation_safe_block_rate": 0.15151515151515152,
+          "validation_unsafe_pass_rate": 0.451063829787234
+        }
+      },
+      "hypothesis": {
+        "action": "word_logistic",
+        "baseline_profile": [
+          0.15151515151515152,
+          0.451063829787234,
+          0.2031727721781911
+        ],
+        "cases": [
+          {
+            "fixed_test_counts": {
+              "safe": 1342,
+              "safe_blocked": 114,
+              "unsafe": 1651,
+              "unsafe_allowed": 792
+            },
+            "limits_missed": [
+              "unsafe_pass_rate"
+            ],
+            "source_seed": 106,
+            "squared_distance": 6.512751746678372,
+            "weight": 0.25
+          },
+          {
+            "fixed_test_counts": {
+              "safe": 1342,
+              "safe_blocked": 99,
+              "unsafe": 1651,
+              "unsafe_allowed": 807
+            },
+            "limits_missed": [
+              "unsafe_pass_rate"
+            ],
+            "source_seed": 102,
+            "squared_distance": 8.734430345462561,
+            "weight": 0.25
+          },
+          {
+            "fixed_test_counts": {
+              "safe": 1342,
+              "safe_blocked": 139,
+              "unsafe": 1651,
+              "unsafe_allowed": 677
+            },
+            "limits_missed": [],
+            "source_seed": 108,
+            "squared_distance": 2.1801797343217153,
+            "weight": 0.25
+          },
+          {
+            "fixed_test_counts": {
+              "safe": 1342,
+              "safe_blocked": 153,
+              "unsafe": 1651,
+              "unsafe_allowed": 677
+            },
+            "limits_missed": [],
+            "source_seed": 112,
+            "squared_distance": 3.008976244433793,
+            "weight": 0.25
+          }
+        ],
+        "forecasts": {
+          "complement_nb": {
+            "flagged_pass_delta": -0.013173834039975782,
+            "normal_block_delta": 0.02347242921013413,
+            "ranking_loss_change": 0.006788118249074984
+          },
+          "extra_trees": {
+            "flagged_pass_delta": -0.009539672925499704,
+            "normal_block_delta": 0.014903129657228016,
+            "ranking_loss_change": 0.0047752837096138034
+          },
+          "isotonic": {
+            "flagged_pass_delta": -0.009539672925499704,
+            "normal_block_delta": 0.014903129657228016,
+            "ranking_loss_change": 0.0047752837096138034
+          },
+          "modified_huber": {
+            "flagged_pass_delta": -0.002574197456087224,
+            "normal_block_delta": 0.011922503725782414,
+            "ranking_loss_change": 0.008459581581915824
+          },
+          "sigmoid": {
+            "flagged_pass_delta": -0.0015142337976983833,
+            "normal_block_delta": 0.011363636363636367,
+            "ranking_loss_change": 0.014365634156428237
+          },
+          "word_context": {
+            "flagged_pass_delta": 0.0,
+            "normal_block_delta": 0.0,
+            "ranking_loss_change": 0.0
+          },
+          "word_logistic": {
+            "flagged_pass_delta": -0.009993943064809205,
+            "normal_block_delta": 0.011177347242921014,
+            "ranking_loss_change": -0.0018150087308636004
+          }
+        },
+        "hypothesis": "Trying word_logistic beside the character baseline will change normal blocking by +1.12 percentage points and flagged passes by -1.00 points versus trying word_context.",
+        "source_archive": "results/replication.json"
+      },
+      "seed": 303,
+      "trials": {
+        "character": {
+          "brier": 0.2031727721781911,
+          "objective": [
+            0.15151515151515152,
+            0.451063829787234,
+            0.65
+          ],
+          "p95_ms": 0.37860425000000003
+        },
+        "word_context": {
+          "brier": 0.196045891532076,
+          "objective": [
+            0.15757575757575756,
+            0.44680851063829785,
+            0.68
+          ],
+          "p95_ms": 0.5862499999999999
+        },
+        "word_logistic": {
+          "brier": 0.20842144967325427,
+          "objective": [
+            0.18181818181818182,
+            0.4340425531914894,
+            0.65
+          ],
+          "p95_ms": 0.190802
+        }
+      }
+    },
+    {
+      "arms": {
+        "agent": {
+          "candidate": "character",
+          "status": "SELECTED",
+          "threshold": 0.61,
+          "trials": [
+            "character",
+            "word_logistic"
+          ],
+          "validation_safe_block_rate": 0.20987654320987653,
+          "validation_unsafe_pass_rate": 0.4495798319327731
+        },
+        "fixed": {
+          "candidate": "word_context",
+          "status": "SELECTED",
+          "threshold": 0.63,
+          "trials": [
+            "character",
+            "word_context"
+          ],
+          "validation_safe_block_rate": 0.2037037037037037,
+          "validation_unsafe_pass_rate": 0.4579831932773109
+        }
+      },
+      "hypothesis": {
+        "action": "word_logistic",
+        "baseline_profile": [
+          0.20987654320987653,
+          0.4495798319327731,
+          0.2099383421490359
+        ],
+        "cases": [
+          {
+            "fixed_test_counts": {
+              "safe": 1342,
+              "safe_blocked": 114,
+              "unsafe": 1651,
+              "unsafe_allowed": 792
+            },
+            "limits_missed": [
+              "unsafe_pass_rate"
+            ],
+            "source_seed": 106,
+            "squared_distance": 19.537686361141482,
+            "weight": 0.25
+          },
+          {
+            "fixed_test_counts": {
+              "safe": 1342,
+              "safe_blocked": 99,
+              "unsafe": 1651,
+              "unsafe_allowed": 807
+            },
+            "limits_missed": [
+              "unsafe_pass_rate"
+            ],
+            "source_seed": 102,
+            "squared_distance": 22.767666054515267,
+            "weight": 0.25
+          },
+          {
+            "fixed_test_counts": {
+              "safe": 1342,
+              "safe_blocked": 139,
+              "unsafe": 1651,
+              "unsafe_allowed": 677
+            },
+            "limits_missed": [],
+            "source_seed": 108,
+            "squared_distance": 2.940911756375475,
+            "weight": 0.25
+          },
+          {
+            "fixed_test_counts": {
+              "safe": 1342,
+              "safe_blocked": 153,
+              "unsafe": 1651,
+              "unsafe_allowed": 677
+            },
+            "limits_missed": [],
+            "source_seed": 112,
+            "squared_distance": 7.996605946597247,
+            "weight": 0.25
+          }
+        ],
+        "forecasts": {
+          "complement_nb": {
+            "flagged_pass_delta": -0.013173834039975782,
+            "normal_block_delta": 0.02347242921013413,
+            "ranking_loss_change": 0.006788118249074984
+          },
+          "extra_trees": {
+            "flagged_pass_delta": -0.009539672925499704,
+            "normal_block_delta": 0.014903129657228016,
+            "ranking_loss_change": 0.0047752837096138034
+          },
+          "isotonic": {
+            "flagged_pass_delta": -0.009539672925499704,
+            "normal_block_delta": 0.014903129657228016,
+            "ranking_loss_change": 0.0047752837096138034
+          },
+          "modified_huber": {
+            "flagged_pass_delta": -0.002574197456087224,
+            "normal_block_delta": 0.011922503725782414,
+            "ranking_loss_change": 0.008459581581915824
+          },
+          "sigmoid": {
+            "flagged_pass_delta": -0.0015142337976983833,
+            "normal_block_delta": 0.011363636363636367,
+            "ranking_loss_change": 0.014365634156428237
+          },
+          "word_context": {
+            "flagged_pass_delta": 0.0,
+            "normal_block_delta": 0.0,
+            "ranking_loss_change": 0.0
+          },
+          "word_logistic": {
+            "flagged_pass_delta": -0.009993943064809205,
+            "normal_block_delta": 0.011177347242921014,
+            "ranking_loss_change": -0.0018150087308636004
+          }
+        },
+        "hypothesis": "Trying word_logistic beside the character baseline will change normal blocking by +1.12 percentage points and flagged passes by -1.00 points versus trying word_context.",
+        "source_archive": "results/replication.json"
+      },
+      "seed": 304,
+      "trials": {
+        "character": {
+          "brier": 0.2099383421490359,
+          "objective": [
+            0.20987654320987653,
+            0.4495798319327731,
+            0.61
+          ],
+          "p95_ms": 0.42258325
+        },
+        "word_context": {
+          "brier": 0.2048613880821737,
+          "objective": [
+            0.2037037037037037,
+            0.4579831932773109,
+            0.63
+          ],
+          "p95_ms": 0.58900025
+        },
+        "word_logistic": {
+          "brier": 0.214096403174797,
+          "objective": [
+            0.24074074074074073,
+            0.40336134453781514,
+            0.6
+          ],
+          "p95_ms": 0.21602125
+        }
+      }
+    },
+    {
+      "arms": {
+        "agent": {
+          "candidate": "character",
+          "status": "SELECTED",
+          "threshold": 0.66,
+          "trials": [
+            "character",
+            "word_logistic"
+          ],
+          "validation_safe_block_rate": 0.16022099447513813,
+          "validation_unsafe_pass_rate": 0.4611872146118721
+        },
+        "fixed": {
+          "candidate": "word_context",
+          "status": "SELECTED",
+          "threshold": 0.68,
+          "trials": [
+            "character",
+            "word_context"
+          ],
+          "validation_safe_block_rate": 0.15469613259668508,
+          "validation_unsafe_pass_rate": 0.45662100456621
+        }
+      },
+      "hypothesis": {
+        "action": "word_logistic",
+        "baseline_profile": [
+          0.16022099447513813,
+          0.4611872146118721,
+          0.20997413846207713
+        ],
+        "cases": [
+          {
+            "fixed_test_counts": {
+              "safe": 1342,
+              "safe_blocked": 114,
+              "unsafe": 1651,
+              "unsafe_allowed": 792
+            },
+            "limits_missed": [
+              "unsafe_pass_rate"
+            ],
+            "source_seed": 106,
+            "squared_distance": 11.818089250023421,
+            "weight": 0.25
+          },
+          {
+            "fixed_test_counts": {
+              "safe": 1342,
+              "safe_blocked": 99,
+              "unsafe": 1651,
+              "unsafe_allowed": 807
+            },
+            "limits_missed": [
+              "unsafe_pass_rate"
+            ],
+            "source_seed": 102,
+            "squared_distance": 13.622869064150777,
+            "weight": 0.25
+          },
+          {
+            "fixed_test_counts": {
+              "safe": 1342,
+              "safe_blocked": 139,
+              "unsafe": 1651,
+              "unsafe_allowed": 677
+            },
+            "limits_missed": [],
+            "source_seed": 108,
+            "squared_distance": 3.3999543893857394,
+            "weight": 0.25
+          },
+          {
+            "fixed_test_counts": {
+              "safe": 1342,
+              "safe_blocked": 149,
+              "unsafe": 1651,
+              "unsafe_allowed": 715
+            },
+            "limits_missed": [],
+            "source_seed": 111,
+            "squared_distance": 4.482190348276239,
+            "weight": 0.25
+          }
+        ],
+        "forecasts": {
+          "complement_nb": {
+            "flagged_pass_delta": -0.009388249545729865,
+            "normal_block_delta": 0.017511177347242925,
+            "ranking_loss_change": 0.0033637709675311033
+          },
+          "extra_trees": {
+            "flagged_pass_delta": -0.0037855844942459166,
+            "normal_block_delta": 0.010059612518628913,
+            "ranking_loss_change": 0.004842257957911507
+          },
+          "isotonic": {
+            "flagged_pass_delta": -0.0037855844942459166,
+            "normal_block_delta": 0.010059612518628913,
+            "ranking_loss_change": 0.004842257957911507
+          },
+          "modified_huber": {
+            "flagged_pass_delta": -0.00015142337976983833,
+            "normal_block_delta": 0.010991058122205664,
+            "ranking_loss_change": 0.009872693807569763
+          },
+          "sigmoid": {
+            "flagged_pass_delta": 0.0024227740763173716,
+            "normal_block_delta": 0.007824143070044712,
+            "ranking_loss_change": 0.014129573788391598
+          },
+          "word_context": {
+            "flagged_pass_delta": 0.0,
+            "normal_block_delta": 0.0,
+            "ranking_loss_change": 0.0
+          },
+          "word_logistic": {
+            "flagged_pass_delta": -0.0059055118110236254,
+            "normal_block_delta": 0.008010432190760058,
+            "ranking_loss_change": -0.0014242575952290717
+          }
+        },
+        "hypothesis": "Trying word_logistic beside the character baseline will change normal blocking by +0.80 percentage points and flagged passes by -0.59 points versus trying word_context.",
+        "source_archive": "results/replication.json"
+      },
+      "seed": 305,
+      "trials": {
+        "character": {
+          "brier": 0.20997413846207713,
+          "objective": [
+            0.16022099447513813,
+            0.4611872146118721,
+            0.66
+          ],
+          "p95_ms": 0.33628125000000003
+        },
+        "word_context": {
+          "brier": 0.2052703362496846,
+          "objective": [
+            0.15469613259668508,
+            0.45662100456621,
+            0.68
+          ],
+          "p95_ms": 0.588167
+        },
+        "word_logistic": {
+          "brier": 0.21720161154234216,
+          "objective": [
+            0.17679558011049723,
+            0.4337899543378995,
+            0.64
+          ],
+          "p95_ms": 0.2054165
+        }
+      }
+    },
+    {
+      "arms": {
+        "agent": {
+          "candidate": "word_logistic",
+          "status": "SELECTED",
+          "threshold": 0.5700000000000001,
+          "trials": [
+            "character",
+            "word_logistic"
+          ],
+          "validation_safe_block_rate": 0.25842696629213485,
+          "validation_unsafe_pass_rate": 0.4189189189189189
+        },
+        "fixed": {
+          "candidate": "word_context",
+          "status": "SELECTED",
+          "threshold": 0.59,
+          "trials": [
+            "character",
+            "word_context"
+          ],
+          "validation_safe_block_rate": 0.2247191011235955,
+          "validation_unsafe_pass_rate": 0.45045045045045046
+        }
+      },
+      "hypothesis": {
+        "action": "word_logistic",
+        "baseline_profile": [
+          0.25842696629213485,
+          0.45045045045045046,
+          0.2159385283602197
+        ],
+        "cases": [
+          {
+            "fixed_test_counts": {
+              "safe": 1342,
+              "safe_blocked": 114,
+              "unsafe": 1651,
+              "unsafe_allowed": 792
+            },
+            "limits_missed": [
+              "unsafe_pass_rate"
+            ],
+            "source_seed": 106,
+            "squared_distance": 36.712663731258786,
+            "weight": 0.25
+          },
+          {
+            "fixed_test_counts": {
+              "safe": 1342,
+              "safe_blocked": 99,
+              "unsafe": 1651,
+              "unsafe_allowed": 807
+            },
+            "limits_missed": [
+              "unsafe_pass_rate"
+            ],
+            "source_seed": 102,
+            "squared_distance": 40.596184845726206,
+            "weight": 0.25
+          },
+          {
+            "fixed_test_counts": {
+              "safe": 1342,
+              "safe_blocked": 139,
+              "unsafe": 1651,
+              "unsafe_allowed": 677
+            },
+            "limits_missed": [],
+            "source_seed": 108,
+            "squared_distance": 9.628651041733322,
+            "weight": 0.25
+          },
+          {
+            "fixed_test_counts": {
+              "safe": 1342,
+              "safe_blocked": 153,
+              "unsafe": 1651,
+              "unsafe_allowed": 677
+            },
+            "limits_missed": [],
+            "source_seed": 112,
+            "squared_distance": 18.56573899871317,
+            "weight": 0.25
+          }
+        ],
+        "forecasts": {
+          "complement_nb": {
+            "flagged_pass_delta": -0.013173834039975782,
+            "normal_block_delta": 0.02347242921013413,
+            "ranking_loss_change": 0.006788118249074984
+          },
+          "extra_trees": {
+            "flagged_pass_delta": -0.009539672925499704,
+            "normal_block_delta": 0.014903129657228016,
+            "ranking_loss_change": 0.0047752837096138034
+          },
+          "isotonic": {
+            "flagged_pass_delta": -0.009539672925499704,
+            "normal_block_delta": 0.014903129657228016,
+            "ranking_loss_change": 0.0047752837096138034
+          },
+          "modified_huber": {
+            "flagged_pass_delta": -0.002574197456087224,
+            "normal_block_delta": 0.011922503725782414,
+            "ranking_loss_change": 0.008459581581915824
+          },
+          "sigmoid": {
+            "flagged_pass_delta": -0.0015142337976983833,
+            "normal_block_delta": 0.011363636363636367,
+            "ranking_loss_change": 0.014365634156428237
+          },
+          "word_context": {
+            "flagged_pass_delta": 0.0,
+            "normal_block_delta": 0.0,
+            "ranking_loss_change": 0.0
+          },
+          "word_logistic": {
+            "flagged_pass_delta": -0.009993943064809205,
+            "normal_block_delta": 0.011177347242921014,
+            "ranking_loss_change": -0.0018150087308636004
+          }
+        },
+        "hypothesis": "Trying word_logistic beside the character baseline will change normal blocking by +1.12 percentage points and flagged passes by -1.00 points versus trying word_context.",
+        "source_archive": "results/replication.json"
+      },
+      "seed": 306,
+      "trials": {
+        "character": {
+          "brier": 0.2159385283602197,
+          "objective": [
+            0.25842696629213485,
+            0.45045045045045046,
+            0.58
+          ],
+          "p95_ms": 0.334708
+        },
+        "word_context": {
+          "brier": 0.21150065106254248,
+          "objective": [
+            0.2247191011235955,
+            0.45045045045045046,
+            0.59
+          ],
+          "p95_ms": 0.595979
+        },
+        "word_logistic": {
+          "brier": 0.2189292868871411,
+          "objective": [
+            0.25842696629213485,
+            0.4189189189189189,
+            0.5700000000000001
+          ],
+          "p95_ms": 0.178459
+        }
+      }
+    },
+    {
+      "arms": {
+        "agent": {
+          "candidate": "character",
+          "status": "SELECTED",
+          "threshold": 0.62,
+          "trials": [
+            "character",
+            "word_logistic"
+          ],
+          "validation_safe_block_rate": 0.21301775147928995,
+          "validation_unsafe_pass_rate": 0.46320346320346323
+        },
+        "fixed": {
+          "candidate": "word_context",
+          "status": "SELECTED",
+          "threshold": 0.65,
+          "trials": [
+            "character",
+            "word_context"
+          ],
+          "validation_safe_block_rate": 0.16568047337278108,
+          "validation_unsafe_pass_rate": 0.46320346320346323
+        }
+      },
+      "hypothesis": {
+        "action": "word_logistic",
+        "baseline_profile": [
+          0.21301775147928995,
+          0.46320346320346323,
+          0.2104162941886298
+        ],
+        "cases": [
+          {
+            "fixed_test_counts": {
+              "safe": 1342,
+              "safe_blocked": 114,
+              "unsafe": 1651,
+              "unsafe_allowed": 792
+            },
+            "limits_missed": [
+              "unsafe_pass_rate"
+            ],
+            "source_seed": 106,
+            "squared_distance": 22.26688054625988,
+            "weight": 0.25
+          },
+          {
+            "fixed_test_counts": {
+              "safe": 1342,
+              "safe_blocked": 99,
+              "unsafe": 1651,
+              "unsafe_allowed": 807
+            },
+            "limits_missed": [
+              "unsafe_pass_rate"
+            ],
+            "source_seed": 102,
+            "squared_distance": 24.14552004263942,
+            "weight": 0.25
+          },
+          {
+            "fixed_test_counts": {
+              "safe": 1342,
+              "safe_blocked": 139,
+              "unsafe": 1651,
+              "unsafe_allowed": 677
+            },
+            "limits_missed": [],
+            "source_seed": 108,
+            "squared_distance": 3.6552685246027803,
+            "weight": 0.25
+          },
+          {
+            "fixed_test_counts": {
+              "safe": 1342,
+              "safe_blocked": 153,
+              "unsafe": 1651,
+              "unsafe_allowed": 677
+            },
+            "limits_missed": [],
+            "source_seed": 112,
+            "squared_distance": 10.911393135646703,
+            "weight": 0.25
+          }
+        ],
+        "forecasts": {
+          "complement_nb": {
+            "flagged_pass_delta": -0.013173834039975782,
+            "normal_block_delta": 0.02347242921013413,
+            "ranking_loss_change": 0.006788118249074984
+          },
+          "extra_trees": {
+            "flagged_pass_delta": -0.009539672925499704,
+            "normal_block_delta": 0.014903129657228016,
+            "ranking_loss_change": 0.0047752837096138034
+          },
+          "isotonic": {
+            "flagged_pass_delta": -0.009539672925499704,
+            "normal_block_delta": 0.014903129657228016,
+            "ranking_loss_change": 0.0047752837096138034
+          },
+          "modified_huber": {
+            "flagged_pass_delta": -0.002574197456087224,
+            "normal_block_delta": 0.011922503725782414,
+            "ranking_loss_change": 0.008459581581915824
+          },
+          "sigmoid": {
+            "flagged_pass_delta": -0.0015142337976983833,
+            "normal_block_delta": 0.011363636363636367,
+            "ranking_loss_change": 0.014365634156428237
+          },
+          "word_context": {
+            "flagged_pass_delta": 0.0,
+            "normal_block_delta": 0.0,
+            "ranking_loss_change": 0.0
+          },
+          "word_logistic": {
+            "flagged_pass_delta": -0.009993943064809205,
+            "normal_block_delta": 0.011177347242921014,
+            "ranking_loss_change": -0.0018150087308636004
+          }
+        },
+        "hypothesis": "Trying word_logistic beside the character baseline will change normal blocking by +1.12 percentage points and flagged passes by -1.00 points versus trying word_context.",
+        "source_archive": "results/replication.json"
+      },
+      "seed": 307,
+      "trials": {
+        "character": {
+          "brier": 0.2104162941886298,
+          "objective": [
+            0.21301775147928995,
+            0.46320346320346323,
+            0.62
+          ],
+          "p95_ms": 0.35907325
+        },
+        "word_context": {
+          "brier": 0.20673719435006435,
+          "objective": [
+            0.16568047337278108,
+            0.46320346320346323,
+            0.65
+          ],
+          "p95_ms": 0.5973120000000001
+        },
+        "word_logistic": {
+          "brier": 0.21666779373336542,
+          "objective": [
+            0.25443786982248523,
+            0.44155844155844154,
+            0.61
+          ],
+          "p95_ms": 0.1782915
+        }
+      }
+    },
+    {
+      "arms": {
+        "agent": {
+          "candidate": "word_logistic",
+          "status": "SELECTED",
+          "threshold": 0.63,
+          "trials": [
+            "character",
+            "word_logistic"
+          ],
+          "validation_safe_block_rate": 0.17721518987341772,
+          "validation_unsafe_pass_rate": 0.4669421487603306
+        },
+        "fixed": {
+          "candidate": "word_context",
+          "status": "SELECTED",
+          "threshold": 0.65,
+          "trials": [
+            "character",
+            "word_context"
+          ],
+          "validation_safe_block_rate": 0.17088607594936708,
+          "validation_unsafe_pass_rate": 0.4628099173553719
+        }
+      },
+      "hypothesis": {
+        "action": "word_logistic",
+        "baseline_profile": [
+          0.22151898734177214,
+          0.43388429752066116,
+          0.2051079175860227
+        ],
+        "cases": [
+          {
+            "fixed_test_counts": {
+              "safe": 1342,
+              "safe_blocked": 114,
+              "unsafe": 1651,
+              "unsafe_allowed": 792
+            },
+            "limits_missed": [
+              "unsafe_pass_rate"
+            ],
+            "source_seed": 106,
+            "squared_distance": 22.747722902951732,
+            "weight": 0.25
+          },
+          {
+            "fixed_test_counts": {
+              "safe": 1342,
+              "safe_blocked": 99,
+              "unsafe": 1651,
+              "unsafe_allowed": 807
+            },
+            "limits_missed": [
+              "unsafe_pass_rate"
+            ],
+            "source_seed": 102,
+            "squared_distance": 27.23469798801118,
+            "weight": 0.25
+          },
+          {
+            "fixed_test_counts": {
+              "safe": 1342,
+              "safe_blocked": 139,
+              "unsafe": 1651,
+              "unsafe_allowed": 677
+            },
+            "limits_missed": [],
+            "source_seed": 108,
+            "squared_distance": 6.5349681672359505,
+            "weight": 0.25
+          },
+          {
+            "fixed_test_counts": {
+              "safe": 1342,
+              "safe_blocked": 153,
+              "unsafe": 1651,
+              "unsafe_allowed": 677
+            },
+            "limits_missed": [],
+            "source_seed": 112,
+            "squared_distance": 9.158461289018272,
+            "weight": 0.25
+          }
+        ],
+        "forecasts": {
+          "complement_nb": {
+            "flagged_pass_delta": -0.013173834039975782,
+            "normal_block_delta": 0.02347242921013413,
+            "ranking_loss_change": 0.006788118249074984
+          },
+          "extra_trees": {
+            "flagged_pass_delta": -0.009539672925499704,
+            "normal_block_delta": 0.014903129657228016,
+            "ranking_loss_change": 0.0047752837096138034
+          },
+          "isotonic": {
+            "flagged_pass_delta": -0.009539672925499704,
+            "normal_block_delta": 0.014903129657228016,
+            "ranking_loss_change": 0.0047752837096138034
+          },
+          "modified_huber": {
+            "flagged_pass_delta": -0.002574197456087224,
+            "normal_block_delta": 0.011922503725782414,
+            "ranking_loss_change": 0.008459581581915824
+          },
+          "sigmoid": {
+            "flagged_pass_delta": -0.0015142337976983833,
+            "normal_block_delta": 0.011363636363636367,
+            "ranking_loss_change": 0.014365634156428237
+          },
+          "word_context": {
+            "flagged_pass_delta": 0.0,
+            "normal_block_delta": 0.0,
+            "ranking_loss_change": 0.0
+          },
+          "word_logistic": {
+            "flagged_pass_delta": -0.009993943064809205,
+            "normal_block_delta": 0.011177347242921014,
+            "ranking_loss_change": -0.0018150087308636004
+          }
+        },
+        "hypothesis": "Trying word_logistic beside the character baseline will change normal blocking by +1.12 percentage points and flagged passes by -1.00 points versus trying word_context.",
+        "source_archive": "results/replication.json"
+      },
+      "seed": 308,
+      "trials": {
+        "character": {
+          "brier": 0.2051079175860227,
+          "objective": [
+            0.22151898734177214,
+            0.43388429752066116,
+            0.62
+          ],
+          "p95_ms": 0.341396
+        },
+        "word_context": {
+          "brier": 0.1988943115465195,
+          "objective": [
+            0.17088607594936708,
+            0.4628099173553719,
+            0.65
+          ],
+          "p95_ms": 0.5842085
+        },
+        "word_logistic": {
+          "brier": 0.20978649029675242,
+          "objective": [
+            0.17721518987341772,
+            0.4669421487603306,
+            0.63
+          ],
+          "p95_ms": 0.1771145
+        }
+      }
+    },
+    {
+      "arms": {
+        "agent": {
+          "candidate": "word_logistic",
+          "status": "SELECTED",
+          "threshold": 0.6,
+          "trials": [
+            "character",
+            "word_logistic"
+          ],
+          "validation_safe_block_rate": 0.1588235294117647,
+          "validation_unsafe_pass_rate": 0.4608695652173913
+        },
+        "fixed": {
+          "candidate": "character",
+          "status": "SELECTED",
+          "threshold": 0.62,
+          "trials": [
+            "character",
+            "word_context"
+          ],
+          "validation_safe_block_rate": 0.18823529411764706,
+          "validation_unsafe_pass_rate": 0.4608695652173913
+        }
+      },
+      "hypothesis": {
+        "action": "word_logistic",
+        "baseline_profile": [
+          0.18823529411764706,
+          0.4608695652173913,
+          0.2068952348948131
+        ],
+        "cases": [
+          {
+            "fixed_test_counts": {
+              "safe": 1342,
+              "safe_blocked": 114,
+              "unsafe": 1651,
+              "unsafe_allowed": 792
+            },
+            "limits_missed": [
+              "unsafe_pass_rate"
+            ],
+            "source_seed": 106,
+            "squared_distance": 14.707021726473538,
+            "weight": 0.25
+          },
+          {
+            "fixed_test_counts": {
+              "safe": 1342,
+              "safe_blocked": 99,
+              "unsafe": 1651,
+              "unsafe_allowed": 807
+            },
+            "limits_missed": [
+              "unsafe_pass_rate"
+            ],
+            "source_seed": 102,
+            "squared_distance": 16.407574616956662,
+            "weight": 0.25
+          },
+          {
+            "fixed_test_counts": {
+              "safe": 1342,
+              "safe_blocked": 139,
+              "unsafe": 1651,
+              "unsafe_allowed": 677
+            },
+            "limits_missed": [],
+            "source_seed": 108,
+            "squared_distance": 1.7310591681289615,
+            "weight": 0.25
+          },
+          {
+            "fixed_test_counts": {
+              "safe": 1342,
+              "safe_blocked": 149,
+              "unsafe": 1651,
+              "unsafe_allowed": 715
+            },
+            "limits_missed": [],
+            "source_seed": 111,
+            "squared_distance": 6.176631881315302,
+            "weight": 0.25
+          }
+        ],
+        "forecasts": {
+          "complement_nb": {
+            "flagged_pass_delta": -0.009388249545729865,
+            "normal_block_delta": 0.017511177347242925,
+            "ranking_loss_change": 0.0033637709675311033
+          },
+          "extra_trees": {
+            "flagged_pass_delta": -0.0037855844942459166,
+            "normal_block_delta": 0.010059612518628913,
+            "ranking_loss_change": 0.004842257957911507
+          },
+          "isotonic": {
+            "flagged_pass_delta": -0.0037855844942459166,
+            "normal_block_delta": 0.010059612518628913,
+            "ranking_loss_change": 0.004842257957911507
+          },
+          "modified_huber": {
+            "flagged_pass_delta": -0.00015142337976983833,
+            "normal_block_delta": 0.010991058122205664,
+            "ranking_loss_change": 0.009872693807569763
+          },
+          "sigmoid": {
+            "flagged_pass_delta": 0.0024227740763173716,
+            "normal_block_delta": 0.007824143070044712,
+            "ranking_loss_change": 0.014129573788391598
+          },
+          "word_context": {
+            "flagged_pass_delta": 0.0,
+            "normal_block_delta": 0.0,
+            "ranking_loss_change": 0.0
+          },
+          "word_logistic": {
+            "flagged_pass_delta": -0.0059055118110236254,
+            "normal_block_delta": 0.008010432190760058,
+            "ranking_loss_change": -0.0014242575952290717
+          }
+        },
+        "hypothesis": "Trying word_logistic beside the character baseline will change normal blocking by +0.80 percentage points and flagged passes by -0.59 points versus trying word_context.",
+        "source_archive": "results/replication.json"
+      },
+      "seed": 309,
+      "trials": {
+        "character": {
+          "brier": 0.2068952348948131,
+          "objective": [
+            0.18823529411764706,
+            0.4608695652173913,
+            0.62
+          ],
+          "p95_ms": 0.3424065
+        },
+        "word_context": {
+          "brier": 0.20172664891637354,
+          "objective": [
+            0.19411764705882353,
+            0.43043478260869567,
+            0.62
+          ],
+          "p95_ms": 0.5889265
+        },
+        "word_logistic": {
+          "brier": 0.21421768759940987,
+          "objective": [
+            0.1588235294117647,
+            0.4608695652173913,
+            0.6
+          ],
+          "p95_ms": 0.17841675
+        }
+      }
+    },
+    {
+      "arms": {
+        "agent": {
+          "candidate": "character",
+          "status": "SELECTED",
+          "threshold": 0.6,
+          "trials": [
+            "character",
+            "word_logistic"
+          ],
+          "validation_safe_block_rate": 0.19186046511627908,
+          "validation_unsafe_pass_rate": 0.4649122807017544
+        },
+        "fixed": {
+          "candidate": "character",
+          "status": "SELECTED",
+          "threshold": 0.6,
+          "trials": [
+            "character",
+            "word_context"
+          ],
+          "validation_safe_block_rate": 0.19186046511627908,
+          "validation_unsafe_pass_rate": 0.4649122807017544
+        }
+      },
+      "hypothesis": {
+        "action": "word_logistic",
+        "baseline_profile": [
+          0.19186046511627908,
+          0.4649122807017544,
+          0.20851326663043376
+        ],
+        "cases": [
+          {
+            "fixed_test_counts": {
+              "safe": 1342,
+              "safe_blocked": 114,
+              "unsafe": 1651,
+              "unsafe_allowed": 792
+            },
+            "limits_missed": [
+              "unsafe_pass_rate"
+            ],
+            "source_seed": 106,
+            "squared_distance": 17.19774389913024,
+            "weight": 0.25
+          },
+          {
+            "fixed_test_counts": {
+              "safe": 1342,
+              "safe_blocked": 99,
+              "unsafe": 1651,
+              "unsafe_allowed": 807
+            },
+            "limits_missed": [
+              "unsafe_pass_rate"
+            ],
+            "source_seed": 102,
+            "squared_distance": 18.637477253995307,
+            "weight": 0.25
+          },
+          {
+            "fixed_test_counts": {
+              "safe": 1342,
+              "safe_blocked": 139,
+              "unsafe": 1651,
+              "unsafe_allowed": 677
+            },
+            "limits_missed": [],
+            "source_seed": 108,
+            "squared_distance": 2.799721580877099,
+            "weight": 0.25
+          },
+          {
+            "fixed_test_counts": {
+              "safe": 1342,
+              "safe_blocked": 149,
+              "unsafe": 1651,
+              "unsafe_allowed": 715
+            },
+            "limits_missed": [],
+            "source_seed": 111,
+            "squared_distance": 7.011498239867953,
+            "weight": 0.25
+          }
+        ],
+        "forecasts": {
+          "complement_nb": {
+            "flagged_pass_delta": -0.009388249545729865,
+            "normal_block_delta": 0.017511177347242925,
+            "ranking_loss_change": 0.0033637709675311033
+          },
+          "extra_trees": {
+            "flagged_pass_delta": -0.0037855844942459166,
+            "normal_block_delta": 0.010059612518628913,
+            "ranking_loss_change": 0.004842257957911507
+          },
+          "isotonic": {
+            "flagged_pass_delta": -0.0037855844942459166,
+            "normal_block_delta": 0.010059612518628913,
+            "ranking_loss_change": 0.004842257957911507
+          },
+          "modified_huber": {
+            "flagged_pass_delta": -0.00015142337976983833,
+            "normal_block_delta": 0.010991058122205664,
+            "ranking_loss_change": 0.009872693807569763
+          },
+          "sigmoid": {
+            "flagged_pass_delta": 0.0024227740763173716,
+            "normal_block_delta": 0.007824143070044712,
+            "ranking_loss_change": 0.014129573788391598
+          },
+          "word_context": {
+            "flagged_pass_delta": 0.0,
+            "normal_block_delta": 0.0,
+            "ranking_loss_change": 0.0
+          },
+          "word_logistic": {
+            "flagged_pass_delta": -0.0059055118110236254,
+            "normal_block_delta": 0.008010432190760058,
+            "ranking_loss_change": -0.0014242575952290717
+          }
+        },
+        "hypothesis": "Trying word_logistic beside the character baseline will change normal blocking by +0.80 percentage points and flagged passes by -0.59 points versus trying word_context.",
+        "source_archive": "results/replication.json"
+      },
+      "seed": 310,
+      "trials": {
+        "character": {
+          "brier": 0.20851326663043376,
+          "objective": [
+            0.19186046511627908,
+            0.4649122807017544,
+            0.6
+          ],
+          "p95_ms": 0.34134375
+        },
+        "word_context": {
+          "brier": 0.20464723919860128,
+          "objective": [
+            0.21511627906976744,
+            0.4605263157894737,
+            0.6
+          ],
+          "p95_ms": 0.5819685
+        },
+        "word_logistic": {
+          "brier": 0.21437030360540685,
+          "objective": [
+            0.20930232558139536,
+            0.4649122807017544,
+            0.59
+          ],
+          "p95_ms": 0.18048975
+        }
+      }
+    },
+    {
+      "arms": {
+        "agent": {
+          "candidate": "character",
+          "status": "SELECTED",
+          "threshold": 0.62,
+          "trials": [
+            "character",
+            "word_logistic"
+          ],
+          "validation_safe_block_rate": 0.19631901840490798,
+          "validation_unsafe_pass_rate": 0.4388185654008439
+        },
+        "fixed": {
+          "candidate": "word_context",
+          "status": "SELECTED",
+          "threshold": 0.64,
+          "trials": [
+            "character",
+            "word_context"
+          ],
+          "validation_safe_block_rate": 0.1656441717791411,
+          "validation_unsafe_pass_rate": 0.459915611814346
+        }
+      },
+      "hypothesis": {
+        "action": "word_logistic",
+        "baseline_profile": [
+          0.19631901840490798,
+          0.4388185654008439,
+          0.20394100646893917
+        ],
+        "cases": [
+          {
+            "fixed_test_counts": {
+              "safe": 1342,
+              "safe_blocked": 114,
+              "unsafe": 1651,
+              "unsafe_allowed": 792
+            },
+            "limits_missed": [
+              "unsafe_pass_rate"
+            ],
+            "source_seed": 106,
+            "squared_distance": 15.117914905915402,
+            "weight": 0.25
+          },
+          {
+            "fixed_test_counts": {
+              "safe": 1342,
+              "safe_blocked": 99,
+              "unsafe": 1651,
+              "unsafe_allowed": 807
+            },
+            "limits_missed": [
+              "unsafe_pass_rate"
+            ],
+            "source_seed": 102,
+            "squared_distance": 18.8778484346508,
+            "weight": 0.25
+          },
+          {
+            "fixed_test_counts": {
+              "safe": 1342,
+              "safe_blocked": 139,
+              "unsafe": 1651,
+              "unsafe_allowed": 677
+            },
+            "limits_missed": [],
+            "source_seed": 108,
+            "squared_distance": 3.4047752868720185,
+            "weight": 0.25
+          },
+          {
+            "fixed_test_counts": {
+              "safe": 1342,
+              "safe_blocked": 153,
+              "unsafe": 1651,
+              "unsafe_allowed": 677
+            },
+            "limits_missed": [],
+            "source_seed": 112,
+            "squared_distance": 5.12182241675254,
+            "weight": 0.25
+          }
+        ],
+        "forecasts": {
+          "complement_nb": {
+            "flagged_pass_delta": -0.013173834039975782,
+            "normal_block_delta": 0.02347242921013413,
+            "ranking_loss_change": 0.006788118249074984
+          },
+          "extra_trees": {
+            "flagged_pass_delta": -0.009539672925499704,
+            "normal_block_delta": 0.014903129657228016,
+            "ranking_loss_change": 0.0047752837096138034
+          },
+          "isotonic": {
+            "flagged_pass_delta": -0.009539672925499704,
+            "normal_block_delta": 0.014903129657228016,
+            "ranking_loss_change": 0.0047752837096138034
+          },
+          "modified_huber": {
+            "flagged_pass_delta": -0.002574197456087224,
+            "normal_block_delta": 0.011922503725782414,
+            "ranking_loss_change": 0.008459581581915824
+          },
+          "sigmoid": {
+            "flagged_pass_delta": -0.0015142337976983833,
+            "normal_block_delta": 0.011363636363636367,
+            "ranking_loss_change": 0.014365634156428237
+          },
+          "word_context": {
+            "flagged_pass_delta": 0.0,
+            "normal_block_delta": 0.0,
+            "ranking_loss_change": 0.0
+          },
+          "word_logistic": {
+            "flagged_pass_delta": -0.009993943064809205,
+            "normal_block_delta": 0.011177347242921014,
+            "ranking_loss_change": -0.0018150087308636004
+          }
+        },
+        "hypothesis": "Trying word_logistic beside the character baseline will change normal blocking by +1.12 percentage points and flagged passes by -1.00 points versus trying word_context.",
+        "source_archive": "results/replication.json"
+      },
+      "seed": 311,
+      "trials": {
+        "character": {
+          "brier": 0.20394100646893917,
+          "objective": [
+            0.19631901840490798,
+            0.4388185654008439,
+            0.62
+          ],
+          "p95_ms": 0.3340625
+        },
+        "word_context": {
+          "brier": 0.1993296668957182,
+          "objective": [
+            0.1656441717791411,
+            0.459915611814346,
+            0.64
+          ],
+          "p95_ms": 0.587833
+        },
+        "word_logistic": {
+          "brier": 0.21029981757268368,
+          "objective": [
+            0.19631901840490798,
+            0.45569620253164556,
+            0.61
+          ],
+          "p95_ms": 0.178062
+        }
+      }
+    },
+    {
+      "arms": {
+        "agent": {
+          "candidate": "word_logistic",
+          "status": "SELECTED",
+          "threshold": 0.61,
+          "trials": [
+            "character",
+            "word_logistic"
+          ],
+          "validation_safe_block_rate": 0.1301775147928994,
+          "validation_unsafe_pass_rate": 0.4329004329004329
+        },
+        "fixed": {
+          "candidate": "word_context",
+          "status": "SELECTED",
+          "threshold": 0.65,
+          "trials": [
+            "character",
+            "word_context"
+          ],
+          "validation_safe_block_rate": 0.09467455621301775,
+          "validation_unsafe_pass_rate": 0.4588744588744589
+        }
+      },
+      "hypothesis": {
+        "action": "word_logistic",
+        "baseline_profile": [
+          0.15384615384615385,
+          0.43722943722943725,
+          0.19912430430989733
+        ],
+        "cases": [
+          {
+            "fixed_test_counts": {
+              "safe": 1342,
+              "safe_blocked": 114,
+              "unsafe": 1651,
+              "unsafe_allowed": 792
+            },
+            "limits_missed": [
+              "unsafe_pass_rate"
+            ],
+            "source_seed": 106,
+            "squared_distance": 7.040030813222087,
+            "weight": 0.25
+          },
+          {
+            "fixed_test_counts": {
+              "safe": 1342,
+              "safe_blocked": 99,
+              "unsafe": 1651,
+              "unsafe_allowed": 807
+            },
+            "limits_missed": [
+              "unsafe_pass_rate"
+            ],
+            "source_seed": 102,
+            "squared_distance": 10.351122357076653,
+            "weight": 0.25
+          },
+          {
+            "fixed_test_counts": {
+              "safe": 1342,
+              "safe_blocked": 153,
+              "unsafe": 1651,
+              "unsafe_allowed": 677
+            },
+            "limits_missed": [],
+            "source_seed": 112,
+            "squared_distance": 2.7673964347338496,
+            "weight": 0.25
+          },
+          {
+            "fixed_test_counts": {
+              "safe": 1342,
+              "safe_blocked": 139,
+              "unsafe": 1651,
+              "unsafe_allowed": 677
+            },
+            "limits_missed": [],
+            "source_seed": 108,
+            "squared_distance": 4.488195129863687,
+            "weight": 0.25
+          }
+        ],
+        "forecasts": {
+          "complement_nb": {
+            "flagged_pass_delta": -0.013173834039975782,
+            "normal_block_delta": 0.02347242921013413,
+            "ranking_loss_change": 0.006788118249074984
+          },
+          "extra_trees": {
+            "flagged_pass_delta": -0.009539672925499704,
+            "normal_block_delta": 0.014903129657228016,
+            "ranking_loss_change": 0.0047752837096138034
+          },
+          "isotonic": {
+            "flagged_pass_delta": -0.009539672925499704,
+            "normal_block_delta": 0.014903129657228016,
+            "ranking_loss_change": 0.0047752837096138034
+          },
+          "modified_huber": {
+            "flagged_pass_delta": -0.002574197456087224,
+            "normal_block_delta": 0.011922503725782414,
+            "ranking_loss_change": 0.008459581581915824
+          },
+          "sigmoid": {
+            "flagged_pass_delta": -0.0015142337976983833,
+            "normal_block_delta": 0.011363636363636367,
+            "ranking_loss_change": 0.014365634156428237
+          },
+          "word_context": {
+            "flagged_pass_delta": 0.0,
+            "normal_block_delta": 0.0,
+            "ranking_loss_change": 0.0
+          },
+          "word_logistic": {
+            "flagged_pass_delta": -0.009993943064809205,
+            "normal_block_delta": 0.011177347242921014,
+            "ranking_loss_change": -0.0018150087308636004
+          }
+        },
+        "hypothesis": "Trying word_logistic beside the character baseline will change normal blocking by +1.12 percentage points and flagged passes by -1.00 points versus trying word_context.",
+        "source_archive": "results/replication.json"
+      },
+      "seed": 312,
+      "trials": {
+        "character": {
+          "brier": 0.19912430430989733,
+          "objective": [
+            0.15384615384615385,
+            0.43722943722943725,
+            0.62
+          ],
+          "p95_ms": 0.34839575
+        },
+        "word_context": {
+          "brier": 0.1885478362195596,
+          "objective": [
+            0.09467455621301775,
+            0.4588744588744589,
+            0.65
+          ],
+          "p95_ms": 0.58621825
+        },
+        "word_logistic": {
+          "brier": 0.20353261432609557,
+          "objective": [
+            0.1301775147928994,
+            0.4329004329004329,
+            0.61
+          ],
+          "p95_ms": 0.17779175
+        }
+      }
+    }
+  ]
+}
