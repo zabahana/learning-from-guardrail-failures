@@ -16,6 +16,10 @@ The [replication study](REPLICATION.md) tests the original planner across twelve
 
 On the fresh ToxicChat benchmark, the planner matched the always-try-word-plus-character rule on all twelve primary splits. A class-balanced sensitivity analysis exercised the planner's alternative branch. [Study and paired confidence intervals](FIXED_RULE.md) · [Per-seed results](results/fixed_rule.json)
 
+## Contextual guardrail on ToxicChat
+
+With two candidates per arm, the selected MiniLM guardrail averaged 44.57% toxic passes and 2.44% false blocks, compared with 53.29% and 3.45% for the fixed rule. The confidence bounds leave the joint target unconfirmed. [Full comparison and confidence intervals](CONTEXTUAL.md) · [Per-seed results](results/contextual.json)
+
 ## Reproduce
 
 Use Python 3.13. The checked-in run used Python 3.13.13 on Apple Silicon.

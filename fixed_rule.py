@@ -133,7 +133,7 @@ def run_seed(seed, dev, test_panel, prior):
     return {"seed": seed, "fit_toxic": int(labels[train].sum()), "settings": details}, blocked
 
 
-def intervals(decisions, labels):
+def intervals(decisions, labels, arm_names=ARMS):
     """Use common seed and prompt draws for both arms and their difference."""
     # Each matrix is seed x arm x prompt, restricted to one true class.
     blocks = np.asarray(decisions)
@@ -154,8 +154,8 @@ def intervals(decisions, labels):
             draws[i, :, j] = errors[j][seed_ids].mean(axis=0)[:, prompt_ids].mean(axis=1)
     result = {}
     for name, point, distribution in (
-        ("planner", estimates[0], draws[:, 0]), ("fixed", estimates[1], draws[:, 1]),
-        ("planner_minus_fixed", estimates[0] - estimates[1], draws[:, 0] - draws[:, 1]),
+        (arm_names[0], estimates[0], draws[:, 0]), (arm_names[1], estimates[1], draws[:, 1]),
+        ("_minus_".join(arm_names), estimates[0] - estimates[1], draws[:, 0] - draws[:, 1]),
     ):
         result[name] = {key: {"estimate": float(point[j]),
                               "ci95": np.percentile(distribution[:, j], [2.5, 97.5]).tolist()}
