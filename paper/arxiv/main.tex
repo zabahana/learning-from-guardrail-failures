@@ -119,13 +119,33 @@ discussion, while the HateXplain experiment supplied the fresh test of transfer.
 
 \section{Experimental design on HateXplain}
 
+\begin{figure}[ht]
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(454,88)
+\sffamily\footnotesize
+% The two proposal policies feed the same validation and test procedure.
+\put(0,48){\framebox(150,40){\shortstack{\textbf{Research agent}\\Rank seven options using two failed\\and two successful PKU runs.}}}
+\put(0,0){\framebox(150,40){\shortstack{\textbf{Fixed rule}\\Always add word features\\to the character baseline.}}}
+\put(150,68){\line(1,0){12}}
+\put(150,20){\line(1,0){12}}
+\put(162,20){\line(0,1){48}}
+\put(162,44){\vector(1,0){15}}
+\put(178,21){\framebox(132,46){\shortstack{\textbf{Select on validation}\\Try the shared baseline and\\one alternative per arm at\\101 thresholds per model.}}}
+\put(310,44){\vector(1,0){17}}
+\put(328,21){\framebox(126,46){\shortstack{\textbf{Compare on held-out data}\\Score both arms on the\\same 1,918 posts.}}}
+\end{picture}
+\caption{Both arms lock their model and threshold for each of the twelve seeds before test scoring.}
+\label{fig:search}
+\end{figure}
+
 \subsection*{Retrieval and hypothesis generation}
 
-Each archived PKU experiment contains the shared character classifier's validation false-block
-rate, unsafe-pass rate and Brier score (mean squared probability error). It also records the
-held-out errors of each two-candidate search policy. The fixed policy missed its unsafe-pass
-limit on three of the twelve historical splits. On a new split, the agent compares its
-baseline's three measurements to those in the archive. It divides feature differences by their
+To choose its second trial (Figure~\ref{fig:search}), the agent matches the character baseline
+on each new split to archived PKU runs using the validation false-block rate, unsafe-pass
+rate and Brier score (mean squared probability error). The archive also records the
+held-out errors of each two-candidate search policy. The fixed rule missed its unsafe-pass
+limit on three of the twelve historical splits. The agent divides feature differences by their
 historical standard deviations, with a floor of 0.01, and retrieves the two closest failed
 fixed-rule runs and the two closest successful runs by squared distance.
 
@@ -139,10 +159,9 @@ requires no increase.
 
 The seven options are word-plus-character logistic regression, word-only logistic regression,
 sigmoid or isotonic calibration of the character model, complement naïve Bayes, a
-modified-Huber linear classifier, and extremely randomized trees. The new benchmark supplies
-only the shared baseline's validation measurements at the proposal stage. The agent records
-its source cases, quantitative forecasts and chosen intervention before fitting the
-alternative.
+modified-Huber linear classifier, and extremely randomized trees. Only the baseline validation
+measurements come from HateXplain at this stage. Before fitting its alternative, the agent
+records its source cases, numerical forecasts and choice.
 
 \subsection*{Data and matched search budgets}
 
@@ -153,14 +172,12 @@ The classifier saw only post text. Exact normalized duplicates, conflicts and ov
 earlier splits or benchmarks were removed. Of 1,924 official test posts, 1,918 remained,
 comprising 777 normal and 1,141 flagged.
 
-For each seed from 301 through 312, both arms used the same 1,400 training and 400 validation
-posts. The fixed rule tried character TF-IDF logistic regression and a model adding word
-unigrams and bigrams. The agent tried the same baseline and its chosen alternative. Each
-candidate received 101 thresholds from 0 to 1. Selection minimized validation false blocks
-subject to four limits of 40\% normal blocks, 47\% flagged passes, 3 points of degradation
-under uppercasing and doubled whitespace, and 5 ms p95 CPU latency. Ties favored fewer flagged
-passes, with deterministic remaining ties. Shared trials counted in each arm's two-candidate
-budget.
+For seeds 301--312, both arms used the same 1,400 training and 400 validation posts. The fixed
+rule added word unigrams and bigrams to the character TF-IDF logistic baseline. On a threshold
+grid from 0 to 1, each arm minimized validation false blocks subject to limits of 40\% normal
+blocks, 47\% flagged passes, 3 points of degradation under uppercasing and doubled whitespace,
+and 5 ms p95 CPU latency. Ties favored fewer flagged passes, with deterministic remaining ties.
+Shared trials counted against both budgets.
 
 \clearpage
 
@@ -251,8 +268,9 @@ classification~\cite{tong2018}. This moved the mean toxic-pass rate to 32.86\% w
 non-toxic blocks to 5.18\%. The calibration bound assumes independently and identically
 distributed calibration and future toxic examples for a fixed scoring model.
 
-A second stage reviewed routed prompts with lexical and embedding features. With a common
-routing and review threshold, it reduced non-toxic blocking by 1.39 points versus
+MiniLM passed prompts scoring below the routing threshold. For the rest, a reviewer used
+lexical and embedding features to decide whether to block. Using the same cutoff at both stages
+reduced non-toxic blocking by 1.39 points versus
 risk-controlled MiniLM (paired 95\% CI, 0.70 to 2.09 points fewer). Separate cutoffs reduced
 mean non-toxic blocking to 3.69\%, close to the fixed rule's 3.45\%. The upper bound still
 allowed an increase of 1.09 points. An empirical validation ceiling equal to the fixed rule's

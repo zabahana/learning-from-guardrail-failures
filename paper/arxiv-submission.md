@@ -2,7 +2,7 @@
 
 [Download the source archive](guardrail-search-arxiv.tar.gz) · [Read the compiled PDF](guardrail-search-arxiv.pdf) · [View the LaTeX source](arxiv/main.tex)
 
-Upload the source archive and compare arXiv’s generated preview with the PDF above. The archive was compiled with pdfLaTeX on TeX Live 2025. It contains the manuscript with its inline bibliography, the original figure, and the arXiv compiler settings. [arXiv TeX guidelines](https://info.arxiv.org/help/submit_tex.html)
+Upload the source archive and compare arXiv’s generated preview with the PDF above. The archive was compiled with pdfLaTeX on TeX Live 2025. It includes both figures and the bibliography. [arXiv TeX guidelines](https://info.arxiv.org/help/submit_tex.html)
 
 ## Submission fields
 
@@ -24,7 +24,7 @@ When an automated researcher can afford only one new guardrail trial, can failur
 
 **Comments**
 
-7 pages, 1 figure, 3 tables. Code and results at https://github.com/zabahana/learning-from-guardrail-failures
+7 pages, 2 figures, 3 tables. Code and results at https://github.com/zabahana/learning-from-guardrail-failures
 
 ## Classification and license
 
