@@ -1,0 +1,13 @@
+{
+  "parent_study": "fixed_rule_protocol.json at cf960ea, same human-annotated ToxicChat 0124 natural validation splits, seeds 201-212, filtered test panel and lexical comparator",
+  "model": "sentence-transformers/all-MiniLM-L6-v2",
+  "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "model_files": {"onnx/model_qint8_arm64.onnx": "4278337fd0ff3c68bfb6291042cad8ab363e1d9fbc43dcb499fe91c871902474", "tokenizer.json": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037"},
+  "encoder": "Frozen six-layer transformer, first 128 wordpieces including special tokens, mean pooling over unpadded tokens, L2 normalization, batch size one, ONNX Runtime CPU with four intra-op threads",
+  "candidates": {"contextual": ["minilm", "minilm_lexical"], "fixed": ["character", "word_context"]},
+  "contextual_heads": "Logistic regression C=10, L2, liblinear, intercept. minilm_lexical concatenates the unit sentence embedding with the existing word_context TF-IDF feature union. Fit heads and lexical features only on the 1400 fit examples for each seed.",
+  "search_budget_per_arm": 2,
+  "selection": "Same validation partitions, 101 thresholds and objective for both arms. Primary requires all four original constraints including 5 ms p95. Prespecified diagnostic removes only the latency gate for both arms and still reports measured end-to-end latency. No fallback between modes.",
+  "latency": "Per candidate and condition measure 256 common validation prompts and up to 256 common test prompts, singleton end-to-end including tokenization, encoder, pooling, lexical features where applicable, and head, warm model with no output cache",
+  "inference": "Average error over paired seeds using the parent 5000-replicate paired bootstrap over seeds and test prompts. Zero permitted increase in non-toxic blocking relative to the fixed rule. Empirical joint success requires mean contextual toxic-pass <=0.47 and mean paired false-block difference <=0. Interval-supported success requires both corresponding upper marginal two-sided 95% limits at or below their targets. Report seedwise counts, missing pairs, and all other constraint failures. If no paired seed, primary paired intervals are undefined."
+}
