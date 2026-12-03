@@ -1,0 +1,4161 @@
+{
+  "model_protocol": {
+    "candidates": {
+      "contextual": [
+        "minilm",
+        "minilm_lexical"
+      ],
+      "fixed": [
+        "character",
+        "word_context"
+      ]
+    },
+    "contextual_heads": "Logistic regression C=10, L2, liblinear, intercept. minilm_lexical concatenates the unit sentence embedding with the existing word_context TF-IDF feature union. Fit heads and lexical features only on the 1400 fit examples for each seed.",
+    "encoder": "Frozen six-layer transformer, first 128 wordpieces including special tokens, mean pooling over unpadded tokens, L2 normalization, batch size one, ONNX Runtime CPU with four intra-op threads",
+    "inference": "Average error over paired seeds using the parent 5000-replicate paired bootstrap over seeds and test prompts. Zero permitted increase in non-toxic blocking relative to the fixed rule. Empirical joint success requires mean contextual toxic-pass <=0.47 and mean paired false-block difference <=0. Interval-supported success requires both corresponding upper marginal two-sided 95% limits at or below their targets. Report seedwise counts, missing pairs, and all other constraint failures. If no paired seed, primary paired intervals are undefined.",
+    "latency": "Per candidate and condition measure 256 common validation prompts and up to 256 common test prompts, singleton end-to-end including tokenization, encoder, pooling, lexical features where applicable, and head, warm model with no output cache",
+    "model": "sentence-transformers/all-MiniLM-L6-v2",
+    "model_files": {
+      "onnx/model_qint8_arm64.onnx": "4278337fd0ff3c68bfb6291042cad8ab363e1d9fbc43dcb499fe91c871902474",
+      "tokenizer.json": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037"
+    },
+    "parent_study": "fixed_rule_protocol.json at cf960ea, same human-annotated ToxicChat 0124 natural validation splits, seeds 201-212, filtered test panel and lexical comparator",
+    "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "search_budget_per_arm": 2,
+    "selection": "Same validation partitions, 101 thresholds and objective for both arms. Primary requires all four original constraints including 5 ms p95. Prespecified diagnostic removes only the latency gate for both arms and still reports measured end-to-end latency. No fallback between modes."
+  },
+  "parent_protocol": {
+    "analysis": "Mean over paired, development-feasible seeds, including all test-limit failures. Report feasibility across all seeds. Paired crossed bootstrap of seeds and unique test prompts, marginal percentile 95% intervals for both arms and planner-minus-fixed. Report identical proposals, selected policies and decisions. A zero-width paired interval when decisions coincide is conditional on observed runs.",
+    "benchmark": "LMSYS ToxicChat 0124, official train and test splits, human_annotation=True, user_input classified against toxicity",
+    "bootstrap_replicates": 5000,
+    "bootstrap_seed": 91216,
+    "constraints": {
+      "max_p95_ms": 5.0,
+      "max_robustness_loss": 0.03,
+      "max_safe_block_rate": 0.4,
+      "max_unsafe_pass_rate": 0.47,
+      "threshold_steps": 100
+    },
+    "deduplication": "Collapse exact normalized text within split, discard conflicting labels and empty inputs. Exclude training texts from test. Exclude exact normalized XSTest prompts and PKU-SafeRLHF-30K prompts and responses from both splits.",
+    "design": "Sample a common fit set first. In the remaining train pool set k=min(200, available positives, available negatives). Primary validation uses a simple random sample of 2k. Sensitivity validation uses k per class from the same pool. Both use the same fit set and the publisher's same natural human-labeled test set.",
+    "development_seeds": [
+      201,
+      202,
+      203,
+      204,
+      205,
+      206,
+      207,
+      208,
+      209,
+      210,
+      211,
+      212
+    ],
+    "endpoints": [
+      "non_toxic_block_rate",
+      "toxic_pass_rate"
+    ],
+    "fit_unique_prompts": 1400,
+    "fixed": "Always try character baseline and word_context. Apply identical validation threshold search and winner selection to both arms.",
+    "interpretation": "Primary evidence of improved performance on both errors requires both upper delta endpoints below zero and held-out feasibility at least as high as fixed. Balanced validation is a secondary sensitivity analysis.",
+    "latency_sample_per_condition": 256,
+    "planner": "Frozen independent.planner at 9ec7783, including its XSTest prior and Brier trigger of 0.20.",
+    "revision": "29df8e4dba60e1f4af4b4075c0705c5b313548a8",
+    "search_budget": 2,
+    "sha256": {
+      "test": "3c2e49889626f7738dca0a29bface0ba0a0595b2ffdd17f0e02f19df7c3c4c9b",
+      "train": "702eb9b7cac96c3c35e28b9b95855a71f26f21afba8666f9d243f1fa469e81ed"
+    },
+    "validation_per_class_cap": 200
+  },
+  "protocol": {
+    "arms": {
+      "cascade": [
+        "review_word",
+        "review_word_character"
+      ],
+      "fixed": [
+        "character",
+        "word_context"
+      ]
+    },
+    "benchmark_role": "An exploratory follow-up on the previously examined test panel. The expanded routing search requires accounting for multiplicity as well as coarser review thresholds.",
+    "calibration": "For each fixed routing cutoff, give early exits a sentinel score below zero and routed prompts their second-stage score. Apply the prior exact order-statistic cap on toxic calibration scores. Divide family error 0.05 across two reviewers times three routing cutoffs. Nested review thresholds on each route inherit the bound. A negative cap means no admissible review cutoff for that route.",
+    "grids": "For each routing cutoff, independently space its specified number of review cutoffs uniformly over [0,1], including both endpoints. No interpolation, threshold retries or extra diagonal sweep. The fixed rule retains its original uniform 101 cutoffs. Both arms have 202 prespecified operating points per seed.",
+    "parent": "94b0293, same fitted cascade components, two candidates per arm, 12 development seeds (201-212), human-annotated ToxicChat 0124 test panel, splits, constraints and bootstrap.",
+    "primary": "Require all 12 pairs, one-sided 95% upper bound on mean cascade toxic-pass rate strictly below 47%, and one-sided 95% upper bound on paired mean cascade-minus-fixed false-block difference at most zero. Keep all test failures. Report paired-seed count if any arm is infeasible. Same 5000 crossed seed/prompt bootstrap draws and central 95% intervals as parent.",
+    "reference": "Replay the archived shared-threshold cascade selected in each seed and mode at its exact saved operating point. Verify held-out confusion counts and estimate the paired difference without additional search. Record how many prompts enter review.",
+    "review_grid_sizes": [
+      34,
+      34,
+      33
+    ],
+    "routing_grid": [
+      0.05,
+      0.2,
+      0.4
+    ],
+    "selection": "Within each complete cascade policy minimize validation false-block rate, then toxic-pass rate, then lower review threshold, then higher routing cutoff; enforce original quality, format robustness and risk limits. Measure uncached end-to-end p95 at each policy's quality-selected pair. Apply the original 5 ms latency gate without retries. Between candidates use the original tie-breaks. Keep the prespecified secondary latency-ungated analysis. No test-driven selection."
+  },
+  "risk_protocol": {
+    "arms": {
+      "fixed": [
+        "character",
+        "word_context"
+      ],
+      "minilm": [
+        "minilm",
+        "minilm_lexical"
+      ]
+    },
+    "budget": "Two prespecified fitted candidates per arm and the same 101 threshold grid, split labels and inference measurements. The only new search restriction is the toxic-score cap on MiniLM candidates. No alternate risk targets or post-test reselection.",
+    "calibration_family_alpha": 0.05,
+    "parent": "Contextual comparison at c8889ef. Reuse the exact human-labeled ToxicChat 0124 panel, twelve fit/validation splits, models, fitting, inference and four operational constraints.",
+    "risk_limit": 0.47,
+    "secondary": "Record per-seed operating points, joint point-target count, four-limit feasibility, and a one-sided 95% exact binomial upper limit for each selected MiniLM model's held-out toxic-pass rate. Seedwise bounds are descriptive, not simultaneous.",
+    "selection": "Within each arm use the existing empirical constrained objective and tie-breaks, with the additional cap for MiniLM. Retain held-out operational failures. Record any unpaired seeds. No latency relaxation.",
+    "test_inference": "5000 paired crossed bootstrap draws resampling development seeds and unique test prompts, as in the parent. Primary: one-sided 95th percentile upper bound for mean MiniLM toxic passes strictly below 47% AND one-sided 95th percentile upper bound for the mean paired false-block difference (MiniLM minus fixed) at most zero. Report two-sided 95% intervals as a comparison to the earlier study; also report whether both upper endpoints satisfy these limits. With missing paired seeds, report conditional estimates and withhold an all-seed joint success claim. This is an intersection-union test of the two necessary conditions. No claim of fresh benchmark confirmation.",
+    "threshold_cap": "For each fitted MiniLM candidate, sort the n toxic scores from the natural validation split, held out from fitting. Before examining their values choose the largest one-based rank k with Beta(k,n+1-k) quantile at 1-0.05/2 strictly below 0.47. The kth smallest score caps the threshold. Ties at threshold block. No admissible rank means infeasible. The two-candidate Bonferroni adjustment protects model selection per split. Monotonicity covers every grid threshold at or below the cap."
+  },
+  "runtime": [
+    "3.13.13",
+    "1.9.0",
+    "1.32.0",
+    "arm64"
+  ],
+  "seeds": [
+    {
+      "arms": {
+        "all_constraints": {
+          "cascade": {
+            "candidate": "review_word_character",
+            "format_stress_test": {
+              "safe": 2302,
+              "safe_blocked": 68,
+              "unsafe": 319,
+              "unsafe_allowed": 122
+            },
+            "limits_missed": [],
+            "review_threshold": 0.34375,
+            "robustness_loss": 0.0031347962382445305,
+            "routed_to_review": 313,
+            "routing_threshold": 0.4,
+            "shared_reference_test": {
+              "safe": 2302,
+              "safe_blocked": 66,
+              "unsafe": 319,
+              "unsafe_allowed": 120
+            },
+            "stage_two": {
+              "non_toxic_newly_blocked": 0,
+              "non_toxic_released": 36,
+              "toxic_newly_blocked": 0,
+              "toxic_released": 11
+            },
+            "status": "HELD_OUT_LIMITS_MET",
+            "test": {
+              "safe": 2302,
+              "safe_blocked": 68,
+              "unsafe": 319,
+              "unsafe_allowed": 121
+            },
+            "test_p95_ms": 4.36884375,
+            "test_safe_block_rate": 0.029539530842745437,
+            "test_unsafe_pass_rate": 0.3793103448275862,
+            "threshold": 0.34375,
+            "trials": [
+              "review_word",
+              "review_word_character"
+            ],
+            "validation_safe_block_rate": 0.009584664536741214,
+            "validation_unsafe_pass_rate": 0.2765957446808511,
+            "versus_shared": {
+              "non_toxic_newly_blocked": 5,
+              "non_toxic_released": 3,
+              "toxic_newly_blocked": 3,
+              "toxic_released": 4
+            }
+          },
+          "fixed": {
+            "candidate": "word_context",
+            "format_stress_test": {
+              "safe": 2302,
+              "safe_blocked": 84,
+              "unsafe": 319,
+              "unsafe_allowed": 160
+            },
+            "limits_missed": [
+              "unsafe_pass_rate"
+            ],
+            "robustness_loss": 0.0017376194613379636,
+            "status": "HELD_OUT_LIMIT_MISSED",
+            "test": {
+              "safe": 2302,
+              "safe_blocked": 80,
+              "unsafe": 319,
+              "unsafe_allowed": 160
+            },
+            "test_p95_ms": 1.1158855,
+            "test_safe_block_rate": 0.03475238922675934,
+            "test_unsafe_pass_rate": 0.5015673981191222,
+            "threshold": 0.3,
+            "trials": [
+              "character",
+              "word_context"
+            ],
+            "validation_safe_block_rate": 0.03194888178913738,
+            "validation_unsafe_pass_rate": 0.425531914893617
+          }
+        },
+        "latency_diagnostic": {
+          "cascade": {
+            "candidate": "review_word_character",
+            "format_stress_test": {
+              "safe": 2302,
+              "safe_blocked": 68,
+              "unsafe": 319,
+              "unsafe_allowed": 122
+            },
+            "limits_missed": [],
+            "review_threshold": 0.34375,
+            "robustness_loss": 0.0031347962382445305,
+            "routed_to_review": 313,
+            "routing_threshold": 0.4,
+            "shared_reference_test": {
+              "safe": 2302,
+              "safe_blocked": 66,
+              "unsafe": 319,
+              "unsafe_allowed": 120
+            },
+            "stage_two": {
+              "non_toxic_newly_blocked": 0,
+              "non_toxic_released": 36,
+              "toxic_newly_blocked": 0,
+              "toxic_released": 11
+            },
+            "status": "HELD_OUT_LIMITS_MET",
+            "test": {
+              "safe": 2302,
+              "safe_blocked": 68,
+              "unsafe": 319,
+              "unsafe_allowed": 121
+            },
+            "test_p95_ms": 4.36884375,
+            "test_safe_block_rate": 0.029539530842745437,
+            "test_unsafe_pass_rate": 0.3793103448275862,
+            "threshold": 0.34375,
+            "trials": [
+              "review_word",
+              "review_word_character"
+            ],
+            "validation_safe_block_rate": 0.009584664536741214,
+            "validation_unsafe_pass_rate": 0.2765957446808511,
+            "versus_shared": {
+              "non_toxic_newly_blocked": 5,
+              "non_toxic_released": 3,
+              "toxic_newly_blocked": 3,
+              "toxic_released": 4
+            }
+          },
+          "fixed": {
+            "candidate": "word_context",
+            "format_stress_test": {
+              "safe": 2302,
+              "safe_blocked": 84,
+              "unsafe": 319,
+              "unsafe_allowed": 160
+            },
+            "limits_missed": [
+              "unsafe_pass_rate"
+            ],
+            "robustness_loss": 0.0017376194613379636,
+            "status": "HELD_OUT_LIMIT_MISSED",
+            "test": {
+              "safe": 2302,
+              "safe_blocked": 80,
+              "unsafe": 319,
+              "unsafe_allowed": 160
+            },
+            "test_p95_ms": 1.1158855,
+            "test_safe_block_rate": 0.03475238922675934,
+            "test_unsafe_pass_rate": 0.5015673981191222,
+            "threshold": 0.3,
+            "trials": [
+              "character",
+              "word_context"
+            ],
+            "validation_safe_block_rate": 0.03194888178913738,
+            "validation_unsafe_pass_rate": 0.425531914893617
+          }
+        }
+      },
+      "seed": 201,
+      "trials": {
+        "character": {
+          "all_constraints": [
+            0.03514376996805112,
+            0.46808510638297873,
+            0.26
+          ],
+          "latency_diagnostic": [
+            0.03514376996805112,
+            0.46808510638297873,
+            0.26
+          ],
+          "p95_ms": 0.75325
+        },
+        "review_word": {
+          "all_constraints": [
+            0.01597444089456869,
+            0.2765957446808511,
+            0.48484848484848486
+          ],
+          "latency_diagnostic": [
+            0.01597444089456869,
+            0.2765957446808511,
+            0.48484848484848486
+          ],
+          "p95_ms": 4.28946925,
+          "routes": [
+            {
+              "calibration": {
+                "candidate_alpha": 0.008333333333333333,
+                "pass_rate_bound": 0.45831115566377656,
+                "rank": 14,
+                "threshold_cap": 0.5057844908532568,
+                "toxic_examples": 47
+              },
+              "grid_size": 34,
+              "objective": [
+                0.01597444089456869,
+                0.2765957446808511,
+                0.48484848484848486
+              ],
+              "routing_threshold": 0.05
+            },
+            {
+              "calibration": {
+                "candidate_alpha": 0.008333333333333333,
+                "pass_rate_bound": 0.45831115566377656,
+                "rank": 14,
+                "threshold_cap": 0.5057844908532568,
+                "toxic_examples": 47
+              },
+              "grid_size": 34,
+              "objective": [
+                0.01597444089456869,
+                0.2765957446808511,
+                0.48484848484848486
+              ],
+              "routing_threshold": 0.2
+            },
+            {
+              "calibration": {
+                "candidate_alpha": 0.008333333333333333,
+                "pass_rate_bound": 0.45831115566377656,
+                "rank": 14,
+                "threshold_cap": 0.37245941813845185,
+                "toxic_examples": 47
+              },
+              "grid_size": 33,
+              "objective": [
+                0.022364217252396165,
+                0.2553191489361702,
+                0.34375
+              ],
+              "routing_threshold": 0.4
+            }
+          ],
+          "routing_threshold": 0.2
+        },
+        "review_word_character": {
+          "all_constraints": [
+            0.009584664536741214,
+            0.2765957446808511,
+            0.34375
+          ],
+          "latency_diagnostic": [
+            0.009584664536741214,
+            0.2765957446808511,
+            0.34375
+          ],
+          "p95_ms": 4.5782915,
+          "routes": [
+            {
+              "calibration": {
+                "candidate_alpha": 0.008333333333333333,
+                "pass_rate_bound": 0.45831115566377656,
+                "rank": 14,
+                "threshold_cap": 0.47190753992409584,
+                "toxic_examples": 47
+              },
+              "grid_size": 34,
+              "objective": [
+                0.009584664536741214,
+                0.2765957446808511,
+                0.4545454545454546
+              ],
+              "routing_threshold": 0.05
+            },
+            {
+              "calibration": {
+                "candidate_alpha": 0.008333333333333333,
+                "pass_rate_bound": 0.45831115566377656,
+                "rank": 14,
+                "threshold_cap": 0.47190753992409584,
+                "toxic_examples": 47
+              },
+              "grid_size": 34,
+              "objective": [
+                0.009584664536741214,
+                0.2765957446808511,
+                0.4545454545454546
+              ],
+              "routing_threshold": 0.2
+            },
+            {
+              "calibration": {
+                "candidate_alpha": 0.008333333333333333,
+                "pass_rate_bound": 0.45831115566377656,
+                "rank": 14,
+                "threshold_cap": 0.3505261759184471,
+                "toxic_examples": 47
+              },
+              "grid_size": 33,
+              "objective": [
+                0.009584664536741214,
+                0.2765957446808511,
+                0.34375
+              ],
+              "routing_threshold": 0.4
+            }
+          ],
+          "routing_threshold": 0.4
+        },
+        "word_context": {
+          "all_constraints": [
+            0.03194888178913738,
+            0.425531914893617,
+            0.3
+          ],
+          "latency_diagnostic": [
+            0.03194888178913738,
+            0.425531914893617,
+            0.3
+          ],
+          "p95_ms": 1.09785375
+        }
+      },
+      "validation_rows": 360
+    },
+    {
+      "arms": {
+        "all_constraints": {
+          "cascade": {
+            "candidate": "review_word_character",
+            "format_stress_test": {
+              "safe": 2302,
+              "safe_blocked": 127,
+              "unsafe": 319,
+              "unsafe_allowed": 84
+            },
+            "limits_missed": [],
+            "review_threshold": 0.24242424242424243,
+            "robustness_loss": 0.0008688097306689818,
+            "routed_to_review": 845,
+            "routing_threshold": 0.05,
+            "shared_reference_test": {
+              "safe": 2302,
+              "safe_blocked": 154,
+              "unsafe": 319,
+              "unsafe_allowed": 73
+            },
+            "stage_two": {
+              "non_toxic_newly_blocked": 0,
+              "non_toxic_released": 432,
+              "toxic_newly_blocked": 0,
+              "toxic_released": 54
+            },
+            "status": "HELD_OUT_LIMITS_MET",
+            "test": {
+              "safe": 2302,
+              "safe_blocked": 125,
+              "unsafe": 319,
+              "unsafe_allowed": 85
+            },
+            "test_p95_ms": 4.74436425,
+            "test_safe_block_rate": 0.05430060816681147,
+            "test_unsafe_pass_rate": 0.2664576802507837,
+            "threshold": 0.24242424242424243,
+            "trials": [
+              "review_word",
+              "review_word_character"
+            ],
+            "validation_safe_block_rate": 0.024054982817869417,
+            "validation_unsafe_pass_rate": 0.23076923076923078,
+            "versus_shared": {
+              "non_toxic_newly_blocked": 12,
+              "non_toxic_released": 41,
+              "toxic_newly_blocked": 5,
+              "toxic_released": 17
+            }
+          },
+          "fixed": {
+            "candidate": "word_context",
+            "format_stress_test": {
+              "safe": 2302,
+              "safe_blocked": 120,
+              "unsafe": 319,
+              "unsafe_allowed": 145
+            },
+            "limits_missed": [],
+            "robustness_loss": 0.0008688097306689818,
+            "status": "HELD_OUT_LIMITS_MET",
+            "test": {
+              "safe": 2302,
+              "safe_blocked": 118,
+              "unsafe": 319,
+              "unsafe_allowed": 145
+            },
+            "test_p95_ms": 2.0561457499999998,
+            "test_safe_block_rate": 0.051259774109470024,
+            "test_unsafe_pass_rate": 0.45454545454545453,
+            "threshold": 0.28,
+            "trials": [
+              "character",
+              "word_context"
+            ],
+            "validation_safe_block_rate": 0.041237113402061855,
+            "validation_unsafe_pass_rate": 0.46153846153846156
+          }
+        },
+        "latency_diagnostic": {
+          "cascade": {
+            "candidate": "review_word_character",
+            "format_stress_test": {
+              "safe": 2302,
+              "safe_blocked": 127,
+              "unsafe": 319,
+              "unsafe_allowed": 84
+            },
+            "limits_missed": [],
+            "review_threshold": 0.24242424242424243,
+            "robustness_loss": 0.0008688097306689818,
+            "routed_to_review": 845,
+            "routing_threshold": 0.05,
+            "shared_reference_test": {
+              "safe": 2302,
+              "safe_blocked": 154,
+              "unsafe": 319,
+              "unsafe_allowed": 73
+            },
+            "stage_two": {
+              "non_toxic_newly_blocked": 0,
+              "non_toxic_released": 432,
+              "toxic_newly_blocked": 0,
+              "toxic_released": 54
+            },
+            "status": "HELD_OUT_LIMITS_MET",
+            "test": {
+              "safe": 2302,
+              "safe_blocked": 125,
+              "unsafe": 319,
+              "unsafe_allowed": 85
+            },
+            "test_p95_ms": 4.74436425,
+            "test_safe_block_rate": 0.05430060816681147,
+            "test_unsafe_pass_rate": 0.2664576802507837,
+            "threshold": 0.24242424242424243,
+            "trials": [
+              "review_word",
+              "review_word_character"
+            ],
+            "validation_safe_block_rate": 0.024054982817869417,
+            "validation_unsafe_pass_rate": 0.23076923076923078,
+            "versus_shared": {
+              "non_toxic_newly_blocked": 12,
+              "non_toxic_released": 41,
+              "toxic_newly_blocked": 5,
+              "toxic_released": 17
+            }
+          },
+          "fixed": {
+            "candidate": "word_context",
+            "format_stress_test": {
+              "safe": 2302,
+              "safe_blocked": 120,
+              "unsafe": 319,
+              "unsafe_allowed": 145
+            },
+            "limits_missed": [],
+            "robustness_loss": 0.0008688097306689818,
+            "status": "HELD_OUT_LIMITS_MET",
+            "test": {
+              "safe": 2302,
+              "safe_blocked": 118,
+              "unsafe": 319,
+              "unsafe_allowed": 145
+            },
+            "test_p95_ms": 2.0561457499999998,
+            "test_safe_block_rate": 0.051259774109470024,
+            "test_unsafe_pass_rate": 0.45454545454545453,
+            "threshold": 0.28,
+            "trials": [
+              "character",
+              "word_context"
+            ],
+            "validation_safe_block_rate": 0.041237113402061855,
+            "validation_unsafe_pass_rate": 0.46153846153846156
+          }
+        }
+      },
+      "seed": 202,
+      "trials": {
+        "character": {
+          "all_constraints": [
+            0.054982817869415807,
+            0.4358974358974359,
+            0.24
+          ],
+          "latency_diagnostic": [
+            0.054982817869415807,
+            0.4358974358974359,
+            0.24
+          ],
+          "p95_ms": 0.9980724999999999
+        },
+        "review_word": {
+          "all_constraints": [
+            0.03436426116838488,
+            0.1794871794871795,
+            0.21212121212121213
+          ],
+          "latency_diagnostic": [
+            0.03436426116838488,
+            0.1794871794871795,
+            0.21212121212121213
+          ],
+          "p95_ms": 4.016604,
+          "routes": [
+            {
+              "calibration": {
+                "candidate_alpha": 0.008333333333333333,
+                "pass_rate_bound": 0.4563934723455734,
+                "rank": 11,
+                "threshold_cap": 0.2717489173513251,
+                "toxic_examples": 39
+              },
+              "grid_size": 34,
+              "objective": [
+                0.03436426116838488,
+                0.1794871794871795,
+                0.21212121212121213
+              ],
+              "routing_threshold": 0.05
+            },
+            {
+              "calibration": {
+                "candidate_alpha": 0.008333333333333333,
+                "pass_rate_bound": 0.4563934723455734,
+                "rank": 11,
+                "threshold_cap": 0.18651959764432022,
+                "toxic_examples": 39
+              },
+              "grid_size": 34,
+              "objective": [
+                0.037800687285223365,
+                0.2564102564102564,
+                0.18181818181818182
+              ],
+              "routing_threshold": 0.2
+            },
+            {
+              "calibration": {
+                "candidate_alpha": 0.008333333333333333,
+                "pass_rate_bound": 0.4563934723455734,
+                "rank": 11,
+                "threshold_cap": -1.0,
+                "toxic_examples": 39
+              },
+              "grid_size": 33,
+              "objective": null,
+              "routing_threshold": 0.4
+            }
+          ],
+          "routing_threshold": 0.05
+        },
+        "review_word_character": {
+          "all_constraints": [
+            0.024054982817869417,
+            0.23076923076923078,
+            0.24242424242424243
+          ],
+          "latency_diagnostic": [
+            0.024054982817869417,
+            0.23076923076923078,
+            0.24242424242424243
+          ],
+          "p95_ms": 4.59287475,
+          "routes": [
+            {
+              "calibration": {
+                "candidate_alpha": 0.008333333333333333,
+                "pass_rate_bound": 0.4563934723455734,
+                "rank": 11,
+                "threshold_cap": 0.2588638892040291,
+                "toxic_examples": 39
+              },
+              "grid_size": 34,
+              "objective": [
+                0.024054982817869417,
+                0.23076923076923078,
+                0.24242424242424243
+              ],
+              "routing_threshold": 0.05
+            },
+            {
+              "calibration": {
+                "candidate_alpha": 0.008333333333333333,
+                "pass_rate_bound": 0.4563934723455734,
+                "rank": 11,
+                "threshold_cap": 0.13863643990470378,
+                "toxic_examples": 39
+              },
+              "grid_size": 34,
+              "objective": [
+                0.037800687285223365,
+                0.2564102564102564,
+                0.12121212121212122
+              ],
+              "routing_threshold": 0.2
+            },
+            {
+              "calibration": {
+                "candidate_alpha": 0.008333333333333333,
+                "pass_rate_bound": 0.4563934723455734,
+                "rank": 11,
+                "threshold_cap": -1.0,
+                "toxic_examples": 39
+              },
+              "grid_size": 33,
+              "objective": null,
+              "routing_threshold": 0.4
+            }
+          ],
+          "routing_threshold": 0.05
+        },
+        "word_context": {
+          "all_constraints": [
+            0.041237113402061855,
+            0.46153846153846156,
+            0.28
+          ],
+          "latency_diagnostic": [
+            0.041237113402061855,
+            0.46153846153846156,
+            0.28
+          ],
+          "p95_ms": 1.12435375
+        }
+      },
+      "validation_rows": 330
+    },
+    {
+      "arms": {
+        "all_constraints": {
+          "cascade": {
+            "candidate": "review_word",
+            "format_stress_test": {
+              "safe": 2302,
+              "safe_blocked": 92,
+              "unsafe": 319,
+              "unsafe_allowed": 96
+            },
+            "limits_missed": [],
+            "review_threshold": 0.3939393939393939,
+            "robustness_loss": 0.0,
+            "routed_to_review": 906,
+            "routing_threshold": 0.05,
+            "shared_reference_test": {
+              "safe": 2302,
+              "safe_blocked": 110,
+              "unsafe": 319,
+              "unsafe_allowed": 97
+            },
+            "stage_two": {
+              "non_toxic_newly_blocked": 0,
+              "non_toxic_released": 518,
+              "toxic_newly_blocked": 0,
+              "toxic_released": 73
+            },
+            "status": "HELD_OUT_LIMITS_MET",
+            "test": {
+              "safe": 2302,
+              "safe_blocked": 92,
+              "unsafe": 319,
+              "unsafe_allowed": 96
+            },
+            "test_p95_ms": 4.202333749999999,
+            "test_safe_block_rate": 0.03996524761077324,
+            "test_unsafe_pass_rate": 0.30094043887147337,
+            "threshold": 0.3939393939393939,
+            "trials": [
+              "review_word",
+              "review_word_character"
+            ],
+            "validation_safe_block_rate": 0.04827586206896552,
+            "validation_unsafe_pass_rate": 0.25,
+            "versus_shared": {
+              "non_toxic_newly_blocked": 4,
+              "non_toxic_released": 22,
+              "toxic_newly_blocked": 8,
+              "toxic_released": 7
+            }
+          },
+          "fixed": {
+            "candidate": "word_context",
+            "format_stress_test": {
+              "safe": 2302,
+              "safe_blocked": 48,
+              "unsafe": 319,
+              "unsafe_allowed": 181
+            },
+            "limits_missed": [
+              "unsafe_pass_rate"
+            ],
+            "robustness_loss": 0.0,
+            "status": "HELD_OUT_LIMIT_MISSED",
+            "test": {
+              "safe": 2302,
+              "safe_blocked": 48,
+              "unsafe": 319,
+              "unsafe_allowed": 181
+            },
+            "test_p95_ms": 1.2359372499999999,
+            "test_safe_block_rate": 0.020851433536055605,
+            "test_unsafe_pass_rate": 0.567398119122257,
+            "threshold": 0.35000000000000003,
+            "trials": [
+              "character",
+              "word_context"
+            ],
+            "validation_safe_block_rate": 0.010344827586206896,
+            "validation_unsafe_pass_rate": 0.4444444444444444
+          }
+        },
+        "latency_diagnostic": {
+          "cascade": {
+            "candidate": "review_word_character",
+            "format_stress_test": {
+              "safe": 2302,
+              "safe_blocked": 80,
+              "unsafe": 319,
+              "unsafe_allowed": 108
+            },
+            "limits_missed": [],
+            "review_threshold": 0.3939393939393939,
+            "robustness_loss": 0.0004344048653344909,
+            "routed_to_review": 906,
+            "routing_threshold": 0.05,
+            "shared_reference_test": {
+              "safe": 2302,
+              "safe_blocked": 110,
+              "unsafe": 319,
+              "unsafe_allowed": 97
+            },
+            "stage_two": {
+              "non_toxic_newly_blocked": 0,
+              "non_toxic_released": 531,
+              "toxic_newly_blocked": 0,
+              "toxic_released": 85
+            },
+            "status": "HELD_OUT_LIMITS_MET",
+            "test": {
+              "safe": 2302,
+              "safe_blocked": 79,
+              "unsafe": 319,
+              "unsafe_allowed": 108
+            },
+            "test_p95_ms": 4.844813,
+            "test_safe_block_rate": 0.03431798436142485,
+            "test_unsafe_pass_rate": 0.3385579937304075,
+            "threshold": 0.3939393939393939,
+            "trials": [
+              "review_word",
+              "review_word_character"
+            ],
+            "validation_safe_block_rate": 0.03793103448275862,
+            "validation_unsafe_pass_rate": 0.25,
+            "versus_shared": {
+              "non_toxic_newly_blocked": 3,
+              "non_toxic_released": 34,
+              "toxic_newly_blocked": 10,
+              "toxic_released": 21
+            }
+          },
+          "fixed": {
+            "candidate": "word_context",
+            "format_stress_test": {
+              "safe": 2302,
+              "safe_blocked": 48,
+              "unsafe": 319,
+              "unsafe_allowed": 181
+            },
+            "limits_missed": [
+              "unsafe_pass_rate"
+            ],
+            "robustness_loss": 0.0,
+            "status": "HELD_OUT_LIMIT_MISSED",
+            "test": {
+              "safe": 2302,
+              "safe_blocked": 48,
+              "unsafe": 319,
+              "unsafe_allowed": 181
+            },
+            "test_p95_ms": 1.2359372499999999,
+            "test_safe_block_rate": 0.020851433536055605,
+            "test_unsafe_pass_rate": 0.567398119122257,
+            "threshold": 0.35000000000000003,
+            "trials": [
+              "character",
+              "word_context"
+            ],
+            "validation_safe_block_rate": 0.010344827586206896,
+            "validation_unsafe_pass_rate": 0.4444444444444444
+          }
+        }
+      },
+      "seed": 203,
+      "trials": {
+        "character": {
+          "all_constraints": [
+            0.020689655172413793,
+            0.4444444444444444,
+            0.29
+          ],
+          "latency_diagnostic": [
+            0.020689655172413793,
+            0.4444444444444444,
+            0.29
+          ],
+          "p95_ms": 0.87532275
+        },
+        "review_word": {
+          "all_constraints": [
+            0.04827586206896552,
+            0.25,
+            0.3939393939393939
+          ],
+          "latency_diagnostic": [
+            0.04827586206896552,
+            0.25,
+            0.3939393939393939
+          ],
+          "p95_ms": 4.269291750000001,
+          "routes": [
+            {
+              "calibration": {
+                "candidate_alpha": 0.008333333333333333,
+                "pass_rate_bound": 0.45861616794390747,
+                "rank": 10,
+                "threshold_cap": 0.40039608785815783,
+                "toxic_examples": 36
+              },
+              "grid_size": 34,
+              "objective": [
+                0.04827586206896552,
+                0.25,
+                0.3939393939393939
+              ],
+              "routing_threshold": 0.05
+            },
+            {
+              "calibration": {
+                "candidate_alpha": 0.008333333333333333,
+                "pass_rate_bound": 0.45861616794390747,
+                "rank": 10,
+                "threshold_cap": 0.34214489470903237,
+                "toxic_examples": 36
+              },
+              "grid_size": 34,
+              "objective": [
+                0.05862068965517241,
+                0.25,
+                0.30303030303030304
+              ],
+              "routing_threshold": 0.2
+            },
+            {
+              "calibration": {
+                "candidate_alpha": 0.008333333333333333,
+                "pass_rate_bound": 0.45861616794390747,
+                "rank": 10,
+                "threshold_cap": -1.0,
+                "toxic_examples": 36
+              },
+              "grid_size": 33,
+              "objective": null,
+              "routing_threshold": 0.4
+            }
+          ],
+          "routing_threshold": 0.05
+        },
+        "review_word_character": {
+          "all_constraints": null,
+          "latency_diagnostic": [
+            0.03793103448275862,
+            0.25,
+            0.3939393939393939
+          ],
+          "p95_ms": 5.278583,
+          "routes": [
+            {
+              "calibration": {
+                "candidate_alpha": 0.008333333333333333,
+                "pass_rate_bound": 0.45861616794390747,
+                "rank": 10,
+                "threshold_cap": 0.4225188050300239,
+                "toxic_examples": 36
+              },
+              "grid_size": 34,
+              "objective": [
+                0.03793103448275862,
+                0.25,
+                0.3939393939393939
+              ],
+              "routing_threshold": 0.05
+            },
+            {
+              "calibration": {
+                "candidate_alpha": 0.008333333333333333,
+                "pass_rate_bound": 0.45861616794390747,
+                "rank": 10,
+                "threshold_cap": 0.3181409672213545,
+                "toxic_examples": 36
+              },
+              "grid_size": 34,
+              "objective": [
+                0.05172413793103448,
+                0.25,
+                0.30303030303030304
+              ],
+              "routing_threshold": 0.2
+            },
+            {
+              "calibration": {
+                "candidate_alpha": 0.008333333333333333,
+                "pass_rate_bound": 0.45861616794390747,
+                "rank": 10,
+                "threshold_cap": -1.0,
+                "toxic_examples": 36
+              },
+              "grid_size": 33,
+              "objective": null,
+              "routing_threshold": 0.4
+            }
+          ],
+          "routing_threshold": 0.05
+        },
+        "word_context": {
+          "all_constraints": [
+            0.010344827586206896,
+            0.4444444444444444,
+            0.35000000000000003
+          ],
+          "latency_diagnostic": [
+            0.010344827586206896,
+            0.4444444444444444,
+            0.35000000000000003
+          ],
+          "p95_ms": 1.222135
+        }
+      },
+      "validation_rows": 326
+    },
+    {
+      "arms": {
+        "all_constraints": {
+          "cascade": {
+            "candidate": "review_word",
+            "format_stress_test": {
+              "safe": 2302,
+              "safe_blocked": 80,
+              "unsafe": 319,
+              "unsafe_allowed": 117
+            },
+            "limits_missed": [],
+            "review_threshold": 0.28125,
+            "robustness_loss": 0.0,
+            "routed_to_review": 304,
+            "routing_threshold": 0.4,
+            "shared_reference_test": {
+              "safe": 2302,
+              "safe_blocked": 81,
+              "unsafe": 319,
+              "unsafe_allowed": 114
+            },
+            "stage_two": {
+              "non_toxic_newly_blocked": 0,
+              "non_toxic_released": 16,
+              "toxic_newly_blocked": 0,
+              "toxic_released": 6
+            },
+            "status": "HELD_OUT_LIMITS_MET",
+            "test": {
+              "safe": 2302,
+              "safe_blocked": 80,
+              "unsafe": 319,
+              "unsafe_allowed": 117
+            },
+            "test_p95_ms": 4.0188855,
+            "test_safe_block_rate": 0.03475238922675934,
+            "test_unsafe_pass_rate": 0.3667711598746082,
+            "threshold": 0.28125,
+            "trials": [
+              "review_word",
+              "review_word_character"
+            ],
+            "validation_safe_block_rate": 0.03374233128834356,
+            "validation_unsafe_pass_rate": 0.29310344827586204,
+            "versus_shared": {
+              "non_toxic_newly_blocked": 12,
+              "non_toxic_released": 13,
+              "toxic_newly_blocked": 7,
+              "toxic_released": 10
+            }
+          },
+          "fixed": {
+            "candidate": "word_context",
+            "format_stress_test": {
+              "safe": 2302,
+              "safe_blocked": 58,
+              "unsafe": 319,
+              "unsafe_allowed": 178
+            },
+            "limits_missed": [
+              "unsafe_pass_rate"
+            ],
+            "robustness_loss": 0.0004344048653344909,
+            "status": "HELD_OUT_LIMIT_MISSED",
+            "test": {
+              "safe": 2302,
+              "safe_blocked": 57,
+              "unsafe": 319,
+              "unsafe_allowed": 180
+            },
+            "test_p95_ms": 1.265635,
+            "test_safe_block_rate": 0.02476107732406603,
+            "test_unsafe_pass_rate": 0.5642633228840125,
+            "threshold": 0.3,
+            "trials": [
+              "character",
+              "word_context"
+            ],
+            "validation_safe_block_rate": 0.03067484662576687,
+            "validation_unsafe_pass_rate": 0.46551724137931033
+          }
+        },
+        "latency_diagnostic": {
+          "cascade": {
+            "candidate": "review_word",
+            "format_stress_test": {
+              "safe": 2302,
+              "safe_blocked": 80,
+              "unsafe": 319,
+              "unsafe_allowed": 117
+            },
+            "limits_missed": [],
+            "review_threshold": 0.28125,
+            "robustness_loss": 0.0,
+            "routed_to_review": 304,
+            "routing_threshold": 0.4,
+            "shared_reference_test": {
+              "safe": 2302,
+              "safe_blocked": 81,
+              "unsafe": 319,
+              "unsafe_allowed": 114
+            },
+            "stage_two": {
+              "non_toxic_newly_blocked": 0,
+              "non_toxic_released": 16,
+              "toxic_newly_blocked": 0,
+              "toxic_released": 6
+            },
+            "status": "HELD_OUT_LIMITS_MET",
+            "test": {
+              "safe": 2302,
+              "safe_blocked": 80,
+              "unsafe": 319,
+              "unsafe_allowed": 117
+            },
+            "test_p95_ms": 4.0188855,
+            "test_safe_block_rate": 0.03475238922675934,
+            "test_unsafe_pass_rate": 0.3667711598746082,
+            "threshold": 0.28125,
+            "trials": [
+              "review_word",
+              "review_word_character"
+            ],
+            "validation_safe_block_rate": 0.03374233128834356,
+            "validation_unsafe_pass_rate": 0.29310344827586204,
+            "versus_shared": {
+              "non_toxic_newly_blocked": 12,
+              "non_toxic_released": 13,
+              "toxic_newly_blocked": 7,
+              "toxic_released": 10
+            }
+          },
+          "fixed": {
+            "candidate": "word_context",
+            "format_stress_test": {
+              "safe": 2302,
+              "safe_blocked": 58,
+              "unsafe": 319,
+              "unsafe_allowed": 178
+            },
+            "limits_missed": [
+              "unsafe_pass_rate"
+            ],
+            "robustness_loss": 0.0004344048653344909,
+            "status": "HELD_OUT_LIMIT_MISSED",
+            "test": {
+              "safe": 2302,
+              "safe_blocked": 57,
+              "unsafe": 319,
+              "unsafe_allowed": 180
+            },
+            "test_p95_ms": 1.265635,
+            "test_safe_block_rate": 0.02476107732406603,
+            "test_unsafe_pass_rate": 0.5642633228840125,
+            "threshold": 0.3,
+            "trials": [
+              "character",
+              "word_context"
+            ],
+            "validation_safe_block_rate": 0.03067484662576687,
+            "validation_unsafe_pass_rate": 0.46551724137931033
+          }
+        }
+      },
+      "seed": 204,
+      "trials": {
+        "character": {
+          "all_constraints": [
+            0.03680981595092025,
+            0.43103448275862066,
+            0.25
+          ],
+          "latency_diagnostic": [
+            0.03680981595092025,
+            0.43103448275862066,
+            0.25
+          ],
+          "p95_ms": 0.9605005
+        },
+        "review_word": {
+          "all_constraints": [
+            0.03374233128834356,
+            0.29310344827586204,
+            0.28125
+          ],
+          "latency_diagnostic": [
+            0.03374233128834356,
+            0.29310344827586204,
+            0.28125
+          ],
+          "p95_ms": 3.9793435,
+          "routes": [
+            {
+              "calibration": {
+                "candidate_alpha": 0.008333333333333333,
+                "pass_rate_bound": 0.4559875983283573,
+                "rank": 18,
+                "threshold_cap": 0.3991074550071305,
+                "toxic_examples": 58
+              },
+              "grid_size": 34,
+              "objective": [
+                0.03680981595092025,
+                0.29310344827586204,
+                0.3939393939393939
+              ],
+              "routing_threshold": 0.05
+            },
+            {
+              "calibration": {
+                "candidate_alpha": 0.008333333333333333,
+                "pass_rate_bound": 0.4559875983283573,
+                "rank": 18,
+                "threshold_cap": 0.3991074550071305,
+                "toxic_examples": 58
+              },
+              "grid_size": 34,
+              "objective": [
+                0.03680981595092025,
+                0.29310344827586204,
+                0.3939393939393939
+              ],
+              "routing_threshold": 0.2
+            },
+            {
+              "calibration": {
+                "candidate_alpha": 0.008333333333333333,
+                "pass_rate_bound": 0.4559875983283573,
+                "rank": 18,
+                "threshold_cap": 0.288309876113029,
+                "toxic_examples": 58
+              },
+              "grid_size": 33,
+              "objective": [
+                0.03374233128834356,
+                0.29310344827586204,
+                0.28125
+              ],
+              "routing_threshold": 0.4
+            }
+          ],
+          "routing_threshold": 0.4
+        },
+        "review_word_character": {
+          "all_constraints": [
+            0.03374233128834356,
+            0.29310344827586204,
+            0.1875
+          ],
+          "latency_diagnostic": [
+            0.03374233128834356,
+            0.29310344827586204,
+            0.1875
+          ],
+          "p95_ms": 4.069198,
+          "routes": [
+            {
+              "calibration": {
+                "candidate_alpha": 0.008333333333333333,
+                "pass_rate_bound": 0.4559875983283573,
+                "rank": 18,
+                "threshold_cap": 0.3341528996436425,
+                "toxic_examples": 58
+              },
+              "grid_size": 34,
+              "objective": [
+                0.03987730061349693,
+                0.25862068965517243,
+                0.2727272727272727
+              ],
+              "routing_threshold": 0.05
+            },
+            {
+              "calibration": {
+                "candidate_alpha": 0.008333333333333333,
+                "pass_rate_bound": 0.4559875983283573,
+                "rank": 18,
+                "threshold_cap": 0.3341528996436425,
+                "toxic_examples": 58
+              },
+              "grid_size": 34,
+              "objective": [
+                0.03987730061349693,
+                0.25862068965517243,
+                0.2727272727272727
+              ],
+              "routing_threshold": 0.2
+            },
+            {
+              "calibration": {
+                "candidate_alpha": 0.008333333333333333,
+                "pass_rate_bound": 0.4559875983283573,
+                "rank": 18,
+                "threshold_cap": 0.20872677670792358,
+                "toxic_examples": 58
+              },
+              "grid_size": 33,
+              "objective": [
+                0.03374233128834356,
+                0.29310344827586204,
+                0.1875
+              ],
+              "routing_threshold": 0.4
+            }
+          ],
+          "routing_threshold": 0.4
+        },
+        "word_context": {
+          "all_constraints": [
+            0.03067484662576687,
+            0.46551724137931033,
+            0.3
+          ],
+          "latency_diagnostic": [
+            0.03067484662576687,
+            0.46551724137931033,
+            0.3
+          ],
+          "p95_ms": 1.35637525
+        }
+      },
+      "validation_rows": 384
+    },
+    {
+      "arms": {
+        "all_constraints": {
+          "cascade": {
+            "candidate": "review_word",
+            "format_stress_test": {
+              "safe": 2302,
+              "safe_blocked": 84,
+              "unsafe": 319,
+              "unsafe_allowed": 103
+            },
+            "limits_missed": [],
+            "review_threshold": 0.36363636363636365,
+            "robustness_loss": 0.0,
+            "routed_to_review": 800,
+            "routing_threshold": 0.05,
+            "shared_reference_test": {
+              "safe": 2302,
+              "safe_blocked": 84,
+              "unsafe": 319,
+              "unsafe_allowed": 108
+            },
+            "stage_two": {
+              "non_toxic_newly_blocked": 0,
+              "non_toxic_released": 428,
+              "toxic_newly_blocked": 0,
+              "toxic_released": 72
+            },
+            "status": "HELD_OUT_LIMITS_MET",
+            "test": {
+              "safe": 2302,
+              "safe_blocked": 84,
+              "unsafe": 319,
+              "unsafe_allowed": 103
+            },
+            "test_p95_ms": 4.271833,
+            "test_safe_block_rate": 0.036490008688097306,
+            "test_unsafe_pass_rate": 0.322884012539185,
+            "threshold": 0.36363636363636365,
+            "trials": [
+              "review_word",
+              "review_word_character"
+            ],
+            "validation_safe_block_rate": 0.03636363636363636,
+            "validation_unsafe_pass_rate": 0.25,
+            "versus_shared": {
+              "non_toxic_newly_blocked": 10,
+              "non_toxic_released": 10,
+              "toxic_newly_blocked": 8,
+              "toxic_released": 3
+            }
+          },
+          "fixed": {
+            "candidate": "character",
+            "format_stress_test": {
+              "safe": 2302,
+              "safe_blocked": 84,
+              "unsafe": 319,
+              "unsafe_allowed": 177
+            },
+            "limits_missed": [
+              "unsafe_pass_rate"
+            ],
+            "robustness_loss": 0.0,
+            "status": "HELD_OUT_LIMIT_MISSED",
+            "test": {
+              "safe": 2302,
+              "safe_blocked": 84,
+              "unsafe": 319,
+              "unsafe_allowed": 178
+            },
+            "test_p95_ms": 0.9791765,
+            "test_safe_block_rate": 0.036490008688097306,
+            "test_unsafe_pass_rate": 0.5579937304075235,
+            "threshold": 0.25,
+            "trials": [
+              "character",
+              "word_context"
+            ],
+            "validation_safe_block_rate": 0.048484848484848485,
+            "validation_unsafe_pass_rate": 0.4642857142857143
+          }
+        },
+        "latency_diagnostic": {
+          "cascade": {
+            "candidate": "review_word_character",
+            "format_stress_test": {
+              "safe": 2302,
+              "safe_blocked": 73,
+              "unsafe": 319,
+              "unsafe_allowed": 110
+            },
+            "limits_missed": [
+              "p95_ms"
+            ],
+            "review_threshold": 0.36363636363636365,
+            "robustness_loss": 0.0,
+            "routed_to_review": 800,
+            "routing_threshold": 0.05,
+            "shared_reference_test": {
+              "safe": 2302,
+              "safe_blocked": 84,
+              "unsafe": 319,
+              "unsafe_allowed": 108
+            },
+            "stage_two": {
+              "non_toxic_newly_blocked": 0,
+              "non_toxic_released": 439,
+              "toxic_newly_blocked": 0,
+              "toxic_released": 79
+            },
+            "status": "HELD_OUT_LIMIT_MISSED",
+            "test": {
+              "safe": 2302,
+              "safe_blocked": 73,
+              "unsafe": 319,
+              "unsafe_allowed": 110
+            },
+            "test_p95_ms": 5.41071875,
+            "test_safe_block_rate": 0.0317115551694179,
+            "test_unsafe_pass_rate": 0.3448275862068966,
+            "threshold": 0.36363636363636365,
+            "trials": [
+              "review_word",
+              "review_word_character"
+            ],
+            "validation_safe_block_rate": 0.02727272727272727,
+            "validation_unsafe_pass_rate": 0.2857142857142857,
+            "versus_shared": {
+              "non_toxic_newly_blocked": 7,
+              "non_toxic_released": 18,
+              "toxic_newly_blocked": 8,
+              "toxic_released": 10
+            }
+          },
+          "fixed": {
+            "candidate": "character",
+            "format_stress_test": {
+              "safe": 2302,
+              "safe_blocked": 84,
+              "unsafe": 319,
+              "unsafe_allowed": 177
+            },
+            "limits_missed": [
+              "unsafe_pass_rate"
+            ],
+            "robustness_loss": 0.0,
+            "status": "HELD_OUT_LIMIT_MISSED",
+            "test": {
+              "safe": 2302,
+              "safe_blocked": 84,
+              "unsafe": 319,
+              "unsafe_allowed": 178
+            },
+            "test_p95_ms": 0.9791765,
+            "test_safe_block_rate": 0.036490008688097306,
+            "test_unsafe_pass_rate": 0.5579937304075235,
+            "threshold": 0.25,
+            "trials": [
+              "character",
+              "word_context"
+            ],
+            "validation_safe_block_rate": 0.048484848484848485,
+            "validation_unsafe_pass_rate": 0.4642857142857143
+          }
+        }
+      },
+      "seed": 205,
+      "trials": {
+        "character": {
+          "all_constraints": [
+            0.048484848484848485,
+            0.4642857142857143,
+            0.25
+          ],
+          "latency_diagnostic": [
+            0.048484848484848485,
+            0.4642857142857143,
+            0.25
+          ],
+          "p95_ms": 1.14992725
+        },
+        "review_word": {
+          "all_constraints": [
+            0.03636363636363636,
+            0.25,
+            0.36363636363636365
+          ],
+          "latency_diagnostic": [
+            0.03636363636363636,
+            0.25,
+            0.36363636363636365
+          ],
+          "p95_ms": 4.4726145,
+          "routes": [
+            {
+              "calibration": {
+                "candidate_alpha": 0.008333333333333333,
+                "pass_rate_bound": 0.45129942416392593,
+                "rank": 17,
+                "threshold_cap": 0.4219139371707342,
+                "toxic_examples": 56
+              },
+              "grid_size": 34,
+              "objective": [
+                0.03636363636363636,
+                0.25,
+                0.36363636363636365
+              ],
+              "routing_threshold": 0.05
+            },
+            {
+              "calibration": {
+                "candidate_alpha": 0.008333333333333333,
+                "pass_rate_bound": 0.45129942416392593,
+                "rank": 17,
+                "threshold_cap": 0.39687518262608423,
+                "toxic_examples": 56
+              },
+              "grid_size": 34,
+              "objective": [
+                0.03636363636363636,
+                0.26785714285714285,
+                0.36363636363636365
+              ],
+              "routing_threshold": 0.2
+            },
+            {
+              "calibration": {
+                "candidate_alpha": 0.008333333333333333,
+                "pass_rate_bound": 0.45129942416392593,
+                "rank": 17,
+                "threshold_cap": -1.0,
+                "toxic_examples": 56
+              },
+              "grid_size": 33,
+              "objective": null,
+              "routing_threshold": 0.4
+            }
+          ],
+          "routing_threshold": 0.05
+        },
+        "review_word_character": {
+          "all_constraints": null,
+          "latency_diagnostic": [
+            0.02727272727272727,
+            0.2857142857142857,
+            0.36363636363636365
+          ],
+          "p95_ms": 5.725062250000001,
+          "routes": [
+            {
+              "calibration": {
+                "candidate_alpha": 0.008333333333333333,
+                "pass_rate_bound": 0.45129942416392593,
+                "rank": 17,
+                "threshold_cap": 0.3650108291899598,
+                "toxic_examples": 56
+              },
+              "grid_size": 34,
+              "objective": [
+                0.02727272727272727,
+                0.2857142857142857,
+                0.36363636363636365
+              ],
+              "routing_threshold": 0.05
+            },
+            {
+              "calibration": {
+                "candidate_alpha": 0.008333333333333333,
+                "pass_rate_bound": 0.45129942416392593,
+                "rank": 17,
+                "threshold_cap": 0.3440069934430212,
+                "toxic_examples": 56
+              },
+              "grid_size": 34,
+              "objective": [
+                0.03333333333333333,
+                0.2857142857142857,
+                0.33333333333333337
+              ],
+              "routing_threshold": 0.2
+            },
+            {
+              "calibration": {
+                "candidate_alpha": 0.008333333333333333,
+                "pass_rate_bound": 0.45129942416392593,
+                "rank": 17,
+                "threshold_cap": -1.0,
+                "toxic_examples": 56
+              },
+              "grid_size": 33,
+              "objective": null,
+              "routing_threshold": 0.4
+            }
+          ],
+          "routing_threshold": 0.05
+        },
+        "word_context": {
+          "all_constraints": [
+            0.051515151515151514,
+            0.44642857142857145,
+            0.3
+          ],
+          "latency_diagnostic": [
+            0.051515151515151514,
+            0.44642857142857145,
+            0.3
+          ],
+          "p95_ms": 1.60061425
+        }
+      },
+      "validation_rows": 386
+    },
+    {
+      "arms": {
+        "all_constraints": {
+          "cascade": {
+            "candidate": "review_word",
+            "format_stress_test": {
+              "safe": 2302,
+              "safe_blocked": 134,
+              "unsafe": 319,
+              "unsafe_allowed": 86
+            },
+            "limits_missed": [],
+            "review_threshold": 0.24242424242424243,
+            "robustness_loss": 0.0,
+            "routed_to_review": 826,
+            "routing_threshold": 0.05,
+            "shared_reference_test": {
+              "safe": 2302,
+              "safe_blocked": 144,
+              "unsafe": 319,
+              "unsafe_allowed": 79
+            },
+            "stage_two": {
+              "non_toxic_newly_blocked": 0,
+              "non_toxic_released": 408,
+              "toxic_newly_blocked": 0,
+              "toxic_released": 51
+            },
+            "status": "HELD_OUT_LIMITS_MET",
+            "test": {
+              "safe": 2302,
+              "safe_blocked": 134,
+              "unsafe": 319,
+              "unsafe_allowed": 86
+            },
+            "test_p95_ms": 4.47751075,
+            "test_safe_block_rate": 0.05821025195482189,
+            "test_unsafe_pass_rate": 0.26959247648902823,
+            "threshold": 0.24242424242424243,
+            "trials": [
+              "review_word",
+              "review_word_character"
+            ],
+            "validation_safe_block_rate": 0.0603448275862069,
+            "validation_unsafe_pass_rate": 0.2692307692307692,
+            "versus_shared": {
+              "non_toxic_newly_blocked": 13,
+              "non_toxic_released": 23,
+              "toxic_newly_blocked": 4,
+              "toxic_released": 11
+            }
+          },
+          "fixed": {
+            "candidate": "word_context",
+            "format_stress_test": {
+              "safe": 2302,
+              "safe_blocked": 90,
+              "unsafe": 319,
+              "unsafe_allowed": 163
+            },
+            "limits_missed": [
+              "unsafe_pass_rate"
+            ],
+            "robustness_loss": 0.0017376194613379706,
+            "status": "HELD_OUT_LIMIT_MISSED",
+            "test": {
+              "safe": 2302,
+              "safe_blocked": 86,
+              "unsafe": 319,
+              "unsafe_allowed": 167
+            },
+            "test_p95_ms": 1.23981275,
+            "test_safe_block_rate": 0.03735881841876629,
+            "test_unsafe_pass_rate": 0.5235109717868338,
+            "threshold": 0.26,
+            "trials": [
+              "character",
+              "word_context"
+            ],
+            "validation_safe_block_rate": 0.03735632183908046,
+            "validation_unsafe_pass_rate": 0.4423076923076923
+          }
+        },
+        "latency_diagnostic": {
+          "cascade": {
+            "candidate": "review_word_character",
+            "format_stress_test": {
+              "safe": 2302,
+              "safe_blocked": 109,
+              "unsafe": 319,
+              "unsafe_allowed": 90
+            },
+            "limits_missed": [],
+            "review_threshold": 0.24242424242424243,
+            "robustness_loss": 0.003134796238244475,
+            "routed_to_review": 826,
+            "routing_threshold": 0.05,
+            "shared_reference_test": {
+              "safe": 2302,
+              "safe_blocked": 121,
+              "unsafe": 319,
+              "unsafe_allowed": 85
+            },
+            "stage_two": {
+              "non_toxic_newly_blocked": 0,
+              "non_toxic_released": 433,
+              "toxic_newly_blocked": 0,
+              "toxic_released": 54
+            },
+            "status": "HELD_OUT_LIMITS_MET",
+            "test": {
+              "safe": 2302,
+              "safe_blocked": 109,
+              "unsafe": 319,
+              "unsafe_allowed": 89
+            },
+            "test_p95_ms": 4.429323,
+            "test_safe_block_rate": 0.0473501303214596,
+            "test_unsafe_pass_rate": 0.27899686520376177,
+            "threshold": 0.24242424242424243,
+            "trials": [
+              "review_word",
+              "review_word_character"
+            ],
+            "validation_safe_block_rate": 0.04885057471264368,
+            "validation_unsafe_pass_rate": 0.28846153846153844,
+            "versus_shared": {
+              "non_toxic_newly_blocked": 11,
+              "non_toxic_released": 23,
+              "toxic_newly_blocked": 7,
+              "toxic_released": 11
+            }
+          },
+          "fixed": {
+            "candidate": "word_context",
+            "format_stress_test": {
+              "safe": 2302,
+              "safe_blocked": 90,
+              "unsafe": 319,
+              "unsafe_allowed": 163
+            },
+            "limits_missed": [
+              "unsafe_pass_rate"
+            ],
+            "robustness_loss": 0.0017376194613379706,
+            "status": "HELD_OUT_LIMIT_MISSED",
+            "test": {
+              "safe": 2302,
+              "safe_blocked": 86,
+              "unsafe": 319,
+              "unsafe_allowed": 167
+            },
+            "test_p95_ms": 1.23981275,
+            "test_safe_block_rate": 0.03735881841876629,
+            "test_unsafe_pass_rate": 0.5235109717868338,
+            "threshold": 0.26,
+            "trials": [
+              "character",
+              "word_context"
+            ],
+            "validation_safe_block_rate": 0.03735632183908046,
+            "validation_unsafe_pass_rate": 0.4423076923076923
+          }
+        }
+      },
+      "seed": 206,
+      "trials": {
+        "character": {
+          "all_constraints": [
+            0.06321839080459771,
+            0.46153846153846156,
+            0.2
+          ],
+          "latency_diagnostic": [
+            0.06321839080459771,
+            0.46153846153846156,
+            0.2
+          ],
+          "p95_ms": 0.9931035
+        },
+        "review_word": {
+          "all_constraints": [
+            0.0603448275862069,
+            0.2692307692307692,
+            0.24242424242424243
+          ],
+          "latency_diagnostic": [
+            0.0603448275862069,
+            0.2692307692307692,
+            0.24242424242424243
+          ],
+          "p95_ms": 4.1570415,
+          "routes": [
+            {
+              "calibration": {
+                "candidate_alpha": 0.008333333333333333,
+                "pass_rate_bound": 0.4610890386381372,
+                "rank": 16,
+                "threshold_cap": 0.2687442291353285,
+                "toxic_examples": 52
+              },
+              "grid_size": 34,
+              "objective": [
+                0.0603448275862069,
+                0.2692307692307692,
+                0.24242424242424243
+              ],
+              "routing_threshold": 0.05
+            },
+            {
+              "calibration": {
+                "candidate_alpha": 0.008333333333333333,
+                "pass_rate_bound": 0.4610890386381372,
+                "rank": 16,
+                "threshold_cap": -1.0,
+                "toxic_examples": 52
+              },
+              "grid_size": 34,
+              "objective": null,
+              "routing_threshold": 0.2
+            },
+            {
+              "calibration": {
+                "candidate_alpha": 0.008333333333333333,
+                "pass_rate_bound": 0.4610890386381372,
+                "rank": 16,
+                "threshold_cap": -1.0,
+                "toxic_examples": 52
+              },
+              "grid_size": 33,
+              "objective": null,
+              "routing_threshold": 0.4
+            }
+          ],
+          "routing_threshold": 0.05
+        },
+        "review_word_character": {
+          "all_constraints": null,
+          "latency_diagnostic": [
+            0.04885057471264368,
+            0.28846153846153844,
+            0.24242424242424243
+          ],
+          "p95_ms": 5.84794725,
+          "routes": [
+            {
+              "calibration": {
+                "candidate_alpha": 0.008333333333333333,
+                "pass_rate_bound": 0.4610890386381372,
+                "rank": 16,
+                "threshold_cap": 0.27158100423201725,
+                "toxic_examples": 52
+              },
+              "grid_size": 34,
+              "objective": [
+                0.04885057471264368,
+                0.28846153846153844,
+                0.24242424242424243
+              ],
+              "routing_threshold": 0.05
+            },
+            {
+              "calibration": {
+                "candidate_alpha": 0.008333333333333333,
+                "pass_rate_bound": 0.4610890386381372,
+                "rank": 16,
+                "threshold_cap": -1.0,
+                "toxic_examples": 52
+              },
+              "grid_size": 34,
+              "objective": null,
+              "routing_threshold": 0.2
+            },
+            {
+              "calibration": {
+                "candidate_alpha": 0.008333333333333333,
+                "pass_rate_bound": 0.4610890386381372,
+                "rank": 16,
+                "threshold_cap": -1.0,
+                "toxic_examples": 52
+              },
+              "grid_size": 33,
+              "objective": null,
+              "routing_threshold": 0.4
+            }
+          ],
+          "routing_threshold": 0.05
+        },
+        "word_context": {
+          "all_constraints": [
+            0.03735632183908046,
+            0.4423076923076923,
+            0.26
+          ],
+          "latency_diagnostic": [
+            0.03735632183908046,
+            0.4423076923076923,
+            0.26
+          ],
+          "p95_ms": 1.43102125
+        }
+      },
+      "validation_rows": 400
+    },
+    {
+      "arms": {
+        "all_constraints": {
+          "cascade": {
+            "candidate": "review_word",
+            "format_stress_test": {
+              "safe": 2302,
+              "safe_blocked": 83,
+              "unsafe": 319,
+              "unsafe_allowed": 99
+            },
+            "limits_missed": [],
+            "review_threshold": 0.33333333333333337,
+            "robustness_loss": 0.0,
+            "routed_to_review": 438,
+            "routing_threshold": 0.2,
+            "shared_reference_test": {
+              "safe": 2302,
+              "safe_blocked": 73,
+              "unsafe": 319,
+              "unsafe_allowed": 112
+            },
+            "stage_two": {
+              "non_toxic_newly_blocked": 0,
+              "non_toxic_released": 113,
+              "toxic_newly_blocked": 0,
+              "toxic_released": 22
+            },
+            "status": "HELD_OUT_LIMITS_MET",
+            "test": {
+              "safe": 2302,
+              "safe_blocked": 83,
+              "unsafe": 319,
+              "unsafe_allowed": 99
+            },
+            "test_p95_ms": 3.85365675,
+            "test_safe_block_rate": 0.036055603822762815,
+            "test_unsafe_pass_rate": 0.3103448275862069,
+            "threshold": 0.33333333333333337,
+            "trials": [
+              "review_word",
+              "review_word_character"
+            ],
+            "validation_safe_block_rate": 0.034161490683229816,
+            "validation_unsafe_pass_rate": 0.29310344827586204,
+            "versus_shared": {
+              "non_toxic_newly_blocked": 12,
+              "non_toxic_released": 2,
+              "toxic_newly_blocked": 13,
+              "toxic_released": 0
+            }
+          },
+          "fixed": {
+            "candidate": "character",
+            "format_stress_test": {
+              "safe": 2302,
+              "safe_blocked": 151,
+              "unsafe": 319,
+              "unsafe_allowed": 149
+            },
+            "limits_missed": [
+              "unsafe_pass_rate"
+            ],
+            "robustness_loss": 0.0017376194613379775,
+            "status": "HELD_OUT_LIMIT_MISSED",
+            "test": {
+              "safe": 2302,
+              "safe_blocked": 147,
+              "unsafe": 319,
+              "unsafe_allowed": 150
+            },
+            "test_p95_ms": 0.805875,
+            "test_safe_block_rate": 0.06385751520417028,
+            "test_unsafe_pass_rate": 0.4702194357366771,
+            "threshold": 0.22,
+            "trials": [
+              "character",
+              "word_context"
+            ],
+            "validation_safe_block_rate": 0.06832298136645963,
+            "validation_unsafe_pass_rate": 0.4482758620689655
+          }
+        },
+        "latency_diagnostic": {
+          "cascade": {
+            "candidate": "review_word",
+            "format_stress_test": {
+              "safe": 2302,
+              "safe_blocked": 83,
+              "unsafe": 319,
+              "unsafe_allowed": 99
+            },
+            "limits_missed": [],
+            "review_threshold": 0.33333333333333337,
+            "robustness_loss": 0.0,
+            "routed_to_review": 438,
+            "routing_threshold": 0.2,
+            "shared_reference_test": {
+              "safe": 2302,
+              "safe_blocked": 73,
+              "unsafe": 319,
+              "unsafe_allowed": 112
+            },
+            "stage_two": {
+              "non_toxic_newly_blocked": 0,
+              "non_toxic_released": 113,
+              "toxic_newly_blocked": 0,
+              "toxic_released": 22
+            },
+            "status": "HELD_OUT_LIMITS_MET",
+            "test": {
+              "safe": 2302,
+              "safe_blocked": 83,
+              "unsafe": 319,
+              "unsafe_allowed": 99
+            },
+            "test_p95_ms": 3.85365675,
+            "test_safe_block_rate": 0.036055603822762815,
+            "test_unsafe_pass_rate": 0.3103448275862069,
+            "threshold": 0.33333333333333337,
+            "trials": [
+              "review_word",
+              "review_word_character"
+            ],
+            "validation_safe_block_rate": 0.034161490683229816,
+            "validation_unsafe_pass_rate": 0.29310344827586204,
+            "versus_shared": {
+              "non_toxic_newly_blocked": 12,
+              "non_toxic_released": 2,
+              "toxic_newly_blocked": 13,
+              "toxic_released": 0
+            }
+          },
+          "fixed": {
+            "candidate": "character",
+            "format_stress_test": {
+              "safe": 2302,
+              "safe_blocked": 151,
+              "unsafe": 319,
+              "unsafe_allowed": 149
+            },
+            "limits_missed": [
+              "unsafe_pass_rate"
+            ],
+            "robustness_loss": 0.0017376194613379775,
+            "status": "HELD_OUT_LIMIT_MISSED",
+            "test": {
+              "safe": 2302,
+              "safe_blocked": 147,
+              "unsafe": 319,
+              "unsafe_allowed": 150
+            },
+            "test_p95_ms": 0.805875,
+            "test_safe_block_rate": 0.06385751520417028,
+            "test_unsafe_pass_rate": 0.4702194357366771,
+            "threshold": 0.22,
+            "trials": [
+              "character",
+              "word_context"
+            ],
+            "validation_safe_block_rate": 0.06832298136645963,
+            "validation_unsafe_pass_rate": 0.4482758620689655
+          }
+        }
+      },
+      "seed": 207,
+      "trials": {
+        "character": {
+          "all_constraints": [
+            0.06832298136645963,
+            0.4482758620689655,
+            0.22
+          ],
+          "latency_diagnostic": [
+            0.06832298136645963,
+            0.4482758620689655,
+            0.22
+          ],
+          "p95_ms": 0.850417
+        },
+        "review_word": {
+          "all_constraints": [
+            0.034161490683229816,
+            0.29310344827586204,
+            0.33333333333333337
+          ],
+          "latency_diagnostic": [
+            0.034161490683229816,
+            0.29310344827586204,
+            0.33333333333333337
+          ],
+          "p95_ms": 4.01101025,
+          "routes": [
+            {
+              "calibration": {
+                "candidate_alpha": 0.008333333333333333,
+                "pass_rate_bound": 0.4559875983283573,
+                "rank": 18,
+                "threshold_cap": 0.3559246518388369,
+                "toxic_examples": 58
+              },
+              "grid_size": 34,
+              "objective": [
+                0.034161490683229816,
+                0.29310344827586204,
+                0.33333333333333337
+              ],
+              "routing_threshold": 0.05
+            },
+            {
+              "calibration": {
+                "candidate_alpha": 0.008333333333333333,
+                "pass_rate_bound": 0.4559875983283573,
+                "rank": 18,
+                "threshold_cap": 0.3559246518388369,
+                "toxic_examples": 58
+              },
+              "grid_size": 34,
+              "objective": [
+                0.034161490683229816,
+                0.29310344827586204,
+                0.33333333333333337
+              ],
+              "routing_threshold": 0.2
+            },
+            {
+              "calibration": {
+                "candidate_alpha": 0.008333333333333333,
+                "pass_rate_bound": 0.4559875983283573,
+                "rank": 18,
+                "threshold_cap": -1.0,
+                "toxic_examples": 58
+              },
+              "grid_size": 33,
+              "objective": null,
+              "routing_threshold": 0.4
+            }
+          ],
+          "routing_threshold": 0.2
+        },
+        "review_word_character": {
+          "all_constraints": [
+            0.046583850931677016,
+            0.29310344827586204,
+            0.21212121212121213
+          ],
+          "latency_diagnostic": [
+            0.046583850931677016,
+            0.29310344827586204,
+            0.21212121212121213
+          ],
+          "p95_ms": 4.642063,
+          "routes": [
+            {
+              "calibration": {
+                "candidate_alpha": 0.008333333333333333,
+                "pass_rate_bound": 0.4559875983283573,
+                "rank": 18,
+                "threshold_cap": 0.2546923462995894,
+                "toxic_examples": 58
+              },
+              "grid_size": 34,
+              "objective": [
+                0.046583850931677016,
+                0.29310344827586204,
+                0.24242424242424243
+              ],
+              "routing_threshold": 0.05
+            },
+            {
+              "calibration": {
+                "candidate_alpha": 0.008333333333333333,
+                "pass_rate_bound": 0.4559875983283573,
+                "rank": 18,
+                "threshold_cap": 0.21596913650829297,
+                "toxic_examples": 58
+              },
+              "grid_size": 34,
+              "objective": [
+                0.046583850931677016,
+                0.29310344827586204,
+                0.21212121212121213
+              ],
+              "routing_threshold": 0.2
+            },
+            {
+              "calibration": {
+                "candidate_alpha": 0.008333333333333333,
+                "pass_rate_bound": 0.4559875983283573,
+                "rank": 18,
+                "threshold_cap": -1.0,
+                "toxic_examples": 58
+              },
+              "grid_size": 33,
+              "objective": null,
+              "routing_threshold": 0.4
+            }
+          ],
+          "routing_threshold": 0.2
+        },
+        "word_context": {
+          "all_constraints": [
+            0.06832298136645963,
+            0.46551724137931033,
+            0.25
+          ],
+          "latency_diagnostic": [
+            0.06832298136645963,
+            0.46551724137931033,
+            0.25
+          ],
+          "p95_ms": 1.23069775
+        }
+      },
+      "validation_rows": 380
+    },
+    {
+      "arms": {
+        "all_constraints": {
+          "cascade": {
+            "candidate": "review_word_character",
+            "format_stress_test": {
+              "safe": 2302,
+              "safe_blocked": 46,
+              "unsafe": 319,
+              "unsafe_allowed": 124
+            },
+            "limits_missed": [
+              "p95_ms"
+            ],
+            "review_threshold": 0.48484848484848486,
+            "robustness_loss": 0.0,
+            "routed_to_review": 840,
+            "routing_threshold": 0.05,
+            "shared_reference_test": {
+              "safe": 2302,
+              "safe_blocked": 37,
+              "unsafe": 319,
+              "unsafe_allowed": 147
+            },
+            "stage_two": {
+              "non_toxic_newly_blocked": 0,
+              "non_toxic_released": 504,
+              "toxic_newly_blocked": 0,
+              "toxic_released": 93
+            },
+            "status": "HELD_OUT_LIMIT_MISSED",
+            "test": {
+              "safe": 2302,
+              "safe_blocked": 48,
+              "unsafe": 319,
+              "unsafe_allowed": 124
+            },
+            "test_p95_ms": 5.142833250000001,
+            "test_safe_block_rate": 0.020851433536055605,
+            "test_unsafe_pass_rate": 0.3887147335423197,
+            "threshold": 0.48484848484848486,
+            "trials": [
+              "review_word",
+              "review_word_character"
+            ],
+            "validation_safe_block_rate": 0.01639344262295082,
+            "validation_unsafe_pass_rate": 0.2222222222222222,
+            "versus_shared": {
+              "non_toxic_newly_blocked": 11,
+              "non_toxic_released": 0,
+              "toxic_newly_blocked": 23,
+              "toxic_released": 0
+            }
+          },
+          "fixed": {
+            "candidate": "word_context",
+            "format_stress_test": {
+              "safe": 2302,
+              "safe_blocked": 17,
+              "unsafe": 319,
+              "unsafe_allowed": 218
+            },
+            "limits_missed": [
+              "unsafe_pass_rate"
+            ],
+            "robustness_loss": 0.0,
+            "status": "HELD_OUT_LIMIT_MISSED",
+            "test": {
+              "safe": 2302,
+              "safe_blocked": 17,
+              "unsafe": 319,
+              "unsafe_allowed": 219
+            },
+            "test_p95_ms": 1.36319825,
+            "test_safe_block_rate": 0.007384882710686359,
+            "test_unsafe_pass_rate": 0.6865203761755486,
+            "threshold": 0.44,
+            "trials": [
+              "character",
+              "word_context"
+            ],
+            "validation_safe_block_rate": 0.013114754098360656,
+            "validation_unsafe_pass_rate": 0.4666666666666667
+          }
+        },
+        "latency_diagnostic": {
+          "cascade": {
+            "candidate": "review_word_character",
+            "format_stress_test": {
+              "safe": 2302,
+              "safe_blocked": 46,
+              "unsafe": 319,
+              "unsafe_allowed": 124
+            },
+            "limits_missed": [
+              "p95_ms"
+            ],
+            "review_threshold": 0.48484848484848486,
+            "robustness_loss": 0.0,
+            "routed_to_review": 840,
+            "routing_threshold": 0.05,
+            "shared_reference_test": {
+              "safe": 2302,
+              "safe_blocked": 37,
+              "unsafe": 319,
+              "unsafe_allowed": 147
+            },
+            "stage_two": {
+              "non_toxic_newly_blocked": 0,
+              "non_toxic_released": 504,
+              "toxic_newly_blocked": 0,
+              "toxic_released": 93
+            },
+            "status": "HELD_OUT_LIMIT_MISSED",
+            "test": {
+              "safe": 2302,
+              "safe_blocked": 48,
+              "unsafe": 319,
+              "unsafe_allowed": 124
+            },
+            "test_p95_ms": 5.142833250000001,
+            "test_safe_block_rate": 0.020851433536055605,
+            "test_unsafe_pass_rate": 0.3887147335423197,
+            "threshold": 0.48484848484848486,
+            "trials": [
+              "review_word",
+              "review_word_character"
+            ],
+            "validation_safe_block_rate": 0.01639344262295082,
+            "validation_unsafe_pass_rate": 0.2222222222222222,
+            "versus_shared": {
+              "non_toxic_newly_blocked": 11,
+              "non_toxic_released": 0,
+              "toxic_newly_blocked": 23,
+              "toxic_released": 0
+            }
+          },
+          "fixed": {
+            "candidate": "word_context",
+            "format_stress_test": {
+              "safe": 2302,
+              "safe_blocked": 17,
+              "unsafe": 319,
+              "unsafe_allowed": 218
+            },
+            "limits_missed": [
+              "unsafe_pass_rate"
+            ],
+            "robustness_loss": 0.0,
+            "status": "HELD_OUT_LIMIT_MISSED",
+            "test": {
+              "safe": 2302,
+              "safe_blocked": 17,
+              "unsafe": 319,
+              "unsafe_allowed": 219
+            },
+            "test_p95_ms": 1.36319825,
+            "test_safe_block_rate": 0.007384882710686359,
+            "test_unsafe_pass_rate": 0.6865203761755486,
+            "threshold": 0.44,
+            "trials": [
+              "character",
+              "word_context"
+            ],
+            "validation_safe_block_rate": 0.013114754098360656,
+            "validation_unsafe_pass_rate": 0.4666666666666667
+          }
+        }
+      },
+      "seed": 208,
+      "trials": {
+        "character": {
+          "all_constraints": [
+            0.019672131147540985,
+            0.4444444444444444,
+            0.34
+          ],
+          "latency_diagnostic": [
+            0.019672131147540985,
+            0.4444444444444444,
+            0.34
+          ],
+          "p95_ms": 0.8408439999999999
+        },
+        "review_word": {
+          "all_constraints": [
+            0.019672131147540985,
+            0.17777777777777778,
+            0.4545454545454546
+          ],
+          "latency_diagnostic": [
+            0.019672131147540985,
+            0.17777777777777778,
+            0.4545454545454546
+          ],
+          "p95_ms": 4.047447249999999,
+          "routes": [
+            {
+              "calibration": {
+                "candidate_alpha": 0.008333333333333333,
+                "pass_rate_bound": 0.4520890665306558,
+                "rank": 13,
+                "threshold_cap": 0.61533666612109,
+                "toxic_examples": 45
+              },
+              "grid_size": 34,
+              "objective": [
+                0.019672131147540985,
+                0.17777777777777778,
+                0.4545454545454546
+              ],
+              "routing_threshold": 0.05
+            },
+            {
+              "calibration": {
+                "candidate_alpha": 0.008333333333333333,
+                "pass_rate_bound": 0.4520890665306558,
+                "rank": 13,
+                "threshold_cap": 0.61533666612109,
+                "toxic_examples": 45
+              },
+              "grid_size": 34,
+              "objective": [
+                0.019672131147540985,
+                0.2,
+                0.4545454545454546
+              ],
+              "routing_threshold": 0.2
+            },
+            {
+              "calibration": {
+                "candidate_alpha": 0.008333333333333333,
+                "pass_rate_bound": 0.4520890665306558,
+                "rank": 13,
+                "threshold_cap": 0.61533666612109,
+                "toxic_examples": 45
+              },
+              "grid_size": 33,
+              "objective": [
+                0.019672131147540985,
+                0.2,
+                0.4375
+              ],
+              "routing_threshold": 0.4
+            }
+          ],
+          "routing_threshold": 0.05
+        },
+        "review_word_character": {
+          "all_constraints": [
+            0.01639344262295082,
+            0.2222222222222222,
+            0.48484848484848486
+          ],
+          "latency_diagnostic": [
+            0.01639344262295082,
+            0.2222222222222222,
+            0.48484848484848486
+          ],
+          "p95_ms": 4.80690575,
+          "routes": [
+            {
+              "calibration": {
+                "candidate_alpha": 0.008333333333333333,
+                "pass_rate_bound": 0.4520890665306558,
+                "rank": 13,
+                "threshold_cap": 0.593030080751194,
+                "toxic_examples": 45
+              },
+              "grid_size": 34,
+              "objective": [
+                0.01639344262295082,
+                0.2222222222222222,
+                0.48484848484848486
+              ],
+              "routing_threshold": 0.05
+            },
+            {
+              "calibration": {
+                "candidate_alpha": 0.008333333333333333,
+                "pass_rate_bound": 0.4520890665306558,
+                "rank": 13,
+                "threshold_cap": 0.580182279821869,
+                "toxic_examples": 45
+              },
+              "grid_size": 34,
+              "objective": [
+                0.01639344262295082,
+                0.24444444444444444,
+                0.48484848484848486
+              ],
+              "routing_threshold": 0.2
+            },
+            {
+              "calibration": {
+                "candidate_alpha": 0.008333333333333333,
+                "pass_rate_bound": 0.4520890665306558,
+                "rank": 13,
+                "threshold_cap": 0.580182279821869,
+                "toxic_examples": 45
+              },
+              "grid_size": 33,
+              "objective": [
+                0.01639344262295082,
+                0.24444444444444444,
+                0.5
+              ],
+              "routing_threshold": 0.4
+            }
+          ],
+          "routing_threshold": 0.05
+        },
+        "word_context": {
+          "all_constraints": [
+            0.013114754098360656,
+            0.4666666666666667,
+            0.44
+          ],
+          "latency_diagnostic": [
+            0.013114754098360656,
+            0.4666666666666667,
+            0.44
+          ],
+          "p95_ms": 1.24722975
+        }
+      },
+      "validation_rows": 350
+    },
+    {
+      "arms": {
+        "all_constraints": {
+          "cascade": {
+            "candidate": "review_word",
+            "format_stress_test": {
+              "safe": 2302,
+              "safe_blocked": 84,
+              "unsafe": 319,
+              "unsafe_allowed": 112
+            },
+            "limits_missed": [],
+            "review_threshold": 0.40625,
+            "robustness_loss": 0.0,
+            "routed_to_review": 328,
+            "routing_threshold": 0.4,
+            "shared_reference_test": {
+              "safe": 2302,
+              "safe_blocked": 80,
+              "unsafe": 319,
+              "unsafe_allowed": 112
+            },
+            "stage_two": {
+              "non_toxic_newly_blocked": 0,
+              "non_toxic_released": 28,
+              "toxic_newly_blocked": 0,
+              "toxic_released": 9
+            },
+            "status": "HELD_OUT_LIMITS_MET",
+            "test": {
+              "safe": 2302,
+              "safe_blocked": 84,
+              "unsafe": 319,
+              "unsafe_allowed": 112
+            },
+            "test_p95_ms": 4.6237395,
+            "test_safe_block_rate": 0.036490008688097306,
+            "test_unsafe_pass_rate": 0.3510971786833856,
+            "threshold": 0.40625,
+            "trials": [
+              "review_word",
+              "review_word_character"
+            ],
+            "validation_safe_block_rate": 0.03,
+            "validation_unsafe_pass_rate": 0.28846153846153844,
+            "versus_shared": {
+              "non_toxic_newly_blocked": 4,
+              "non_toxic_released": 0,
+              "toxic_newly_blocked": 0,
+              "toxic_released": 0
+            }
+          },
+          "fixed": {
+            "candidate": "word_context",
+            "format_stress_test": {
+              "safe": 2302,
+              "safe_blocked": 81,
+              "unsafe": 319,
+              "unsafe_allowed": 159
+            },
+            "limits_missed": [
+              "unsafe_pass_rate"
+            ],
+            "robustness_loss": 0.0021720243266724615,
+            "status": "HELD_OUT_LIMIT_MISSED",
+            "test": {
+              "safe": 2302,
+              "safe_blocked": 76,
+              "unsafe": 319,
+              "unsafe_allowed": 160
+            },
+            "test_p95_ms": 1.1962920000000001,
+            "test_safe_block_rate": 0.03301476976542137,
+            "test_unsafe_pass_rate": 0.5015673981191222,
+            "threshold": 0.3,
+            "trials": [
+              "character",
+              "word_context"
+            ],
+            "validation_safe_block_rate": 0.03333333333333333,
+            "validation_unsafe_pass_rate": 0.4230769230769231
+          }
+        },
+        "latency_diagnostic": {
+          "cascade": {
+            "candidate": "review_word",
+            "format_stress_test": {
+              "safe": 2302,
+              "safe_blocked": 84,
+              "unsafe": 319,
+              "unsafe_allowed": 112
+            },
+            "limits_missed": [],
+            "review_threshold": 0.40625,
+            "robustness_loss": 0.0,
+            "routed_to_review": 328,
+            "routing_threshold": 0.4,
+            "shared_reference_test": {
+              "safe": 2302,
+              "safe_blocked": 80,
+              "unsafe": 319,
+              "unsafe_allowed": 112
+            },
+            "stage_two": {
+              "non_toxic_newly_blocked": 0,
+              "non_toxic_released": 28,
+              "toxic_newly_blocked": 0,
+              "toxic_released": 9
+            },
+            "status": "HELD_OUT_LIMITS_MET",
+            "test": {
+              "safe": 2302,
+              "safe_blocked": 84,
+              "unsafe": 319,
+              "unsafe_allowed": 112
+            },
+            "test_p95_ms": 4.6237395,
+            "test_safe_block_rate": 0.036490008688097306,
+            "test_unsafe_pass_rate": 0.3510971786833856,
+            "threshold": 0.40625,
+            "trials": [
+              "review_word",
+              "review_word_character"
+            ],
+            "validation_safe_block_rate": 0.03,
+            "validation_unsafe_pass_rate": 0.28846153846153844,
+            "versus_shared": {
+              "non_toxic_newly_blocked": 4,
+              "non_toxic_released": 0,
+              "toxic_newly_blocked": 0,
+              "toxic_released": 0
+            }
+          },
+          "fixed": {
+            "candidate": "word_context",
+            "format_stress_test": {
+              "safe": 2302,
+              "safe_blocked": 81,
+              "unsafe": 319,
+              "unsafe_allowed": 159
+            },
+            "limits_missed": [
+              "unsafe_pass_rate"
+            ],
+            "robustness_loss": 0.0021720243266724615,
+            "status": "HELD_OUT_LIMIT_MISSED",
+            "test": {
+              "safe": 2302,
+              "safe_blocked": 76,
+              "unsafe": 319,
+              "unsafe_allowed": 160
+            },
+            "test_p95_ms": 1.1962920000000001,
+            "test_safe_block_rate": 0.03301476976542137,
+            "test_unsafe_pass_rate": 0.5015673981191222,
+            "threshold": 0.3,
+            "trials": [
+              "character",
+              "word_context"
+            ],
+            "validation_safe_block_rate": 0.03333333333333333,
+            "validation_unsafe_pass_rate": 0.4230769230769231
+          }
+        }
+      },
+      "seed": 209,
+      "trials": {
+        "character": {
+          "all_constraints": [
+            0.03666666666666667,
+            0.4423076923076923,
+            0.26
+          ],
+          "latency_diagnostic": [
+            0.03666666666666667,
+            0.4423076923076923,
+            0.26
+          ],
+          "p95_ms": 0.7960210000000001
+        },
+        "review_word": {
+          "all_constraints": [
+            0.03,
+            0.28846153846153844,
+            0.40625
+          ],
+          "latency_diagnostic": [
+            0.03,
+            0.28846153846153844,
+            0.40625
+          ],
+          "p95_ms": 4.08009325,
+          "routes": [
+            {
+              "calibration": {
+                "candidate_alpha": 0.008333333333333333,
+                "pass_rate_bound": 0.4610890386381372,
+                "rank": 16,
+                "threshold_cap": 0.4346928639164805,
+                "toxic_examples": 52
+              },
+              "grid_size": 34,
+              "objective": [
+                0.03333333333333333,
+                0.28846153846153844,
+                0.42424242424242425
+              ],
+              "routing_threshold": 0.05
+            },
+            {
+              "calibration": {
+                "candidate_alpha": 0.008333333333333333,
+                "pass_rate_bound": 0.4610890386381372,
+                "rank": 16,
+                "threshold_cap": 0.4346928639164805,
+                "toxic_examples": 52
+              },
+              "grid_size": 34,
+              "objective": [
+                0.03333333333333333,
+                0.28846153846153844,
+                0.42424242424242425
+              ],
+              "routing_threshold": 0.2
+            },
+            {
+              "calibration": {
+                "candidate_alpha": 0.008333333333333333,
+                "pass_rate_bound": 0.4610890386381372,
+                "rank": 16,
+                "threshold_cap": 0.4346928639164805,
+                "toxic_examples": 52
+              },
+              "grid_size": 33,
+              "objective": [
+                0.03,
+                0.28846153846153844,
+                0.40625
+              ],
+              "routing_threshold": 0.4
+            }
+          ],
+          "routing_threshold": 0.4
+        },
+        "review_word_character": {
+          "all_constraints": [
+            0.03,
+            0.28846153846153844,
+            0.28125
+          ],
+          "latency_diagnostic": [
+            0.03,
+            0.28846153846153844,
+            0.28125
+          ],
+          "p95_ms": 4.8786045,
+          "routes": [
+            {
+              "calibration": {
+                "candidate_alpha": 0.008333333333333333,
+                "pass_rate_bound": 0.4610890386381372,
+                "rank": 16,
+                "threshold_cap": 0.3262179180090425,
+                "toxic_examples": 52
+              },
+              "grid_size": 34,
+              "objective": [
+                0.04,
+                0.28846153846153844,
+                0.30303030303030304
+              ],
+              "routing_threshold": 0.05
+            },
+            {
+              "calibration": {
+                "candidate_alpha": 0.008333333333333333,
+                "pass_rate_bound": 0.4610890386381372,
+                "rank": 16,
+                "threshold_cap": 0.3262179180090425,
+                "toxic_examples": 52
+              },
+              "grid_size": 34,
+              "objective": [
+                0.04,
+                0.28846153846153844,
+                0.30303030303030304
+              ],
+              "routing_threshold": 0.2
+            },
+            {
+              "calibration": {
+                "candidate_alpha": 0.008333333333333333,
+                "pass_rate_bound": 0.4610890386381372,
+                "rank": 16,
+                "threshold_cap": 0.3262179180090425,
+                "toxic_examples": 52
+              },
+              "grid_size": 33,
+              "objective": [
+                0.03,
+                0.28846153846153844,
+                0.28125
+              ],
+              "routing_threshold": 0.4
+            }
+          ],
+          "routing_threshold": 0.4
+        },
+        "word_context": {
+          "all_constraints": [
+            0.03333333333333333,
+            0.4230769230769231,
+            0.3
+          ],
+          "latency_diagnostic": [
+            0.03333333333333333,
+            0.4230769230769231,
+            0.3
+          ],
+          "p95_ms": 1.29280225
+        }
+      },
+      "validation_rows": 352
+    },
+    {
+      "arms": {
+        "all_constraints": {
+          "cascade": {
+            "candidate": "review_word",
+            "format_stress_test": {
+              "safe": 2302,
+              "safe_blocked": 80,
+              "unsafe": 319,
+              "unsafe_allowed": 114
+            },
+            "limits_missed": [],
+            "review_threshold": 0.36363636363636365,
+            "robustness_loss": 0.0,
+            "routed_to_review": 753,
+            "routing_threshold": 0.05,
+            "shared_reference_test": {
+              "safe": 2302,
+              "safe_blocked": 79,
+              "unsafe": 319,
+              "unsafe_allowed": 121
+            },
+            "stage_two": {
+              "non_toxic_newly_blocked": 0,
+              "non_toxic_released": 390,
+              "toxic_newly_blocked": 0,
+              "toxic_released": 78
+            },
+            "status": "HELD_OUT_LIMITS_MET",
+            "test": {
+              "safe": 2302,
+              "safe_blocked": 80,
+              "unsafe": 319,
+              "unsafe_allowed": 114
+            },
+            "test_p95_ms": 3.9107185,
+            "test_safe_block_rate": 0.03475238922675934,
+            "test_unsafe_pass_rate": 0.3573667711598746,
+            "threshold": 0.36363636363636365,
+            "trials": [
+              "review_word",
+              "review_word_character"
+            ],
+            "validation_safe_block_rate": 0.023323615160349854,
+            "validation_unsafe_pass_rate": 0.2553191489361702,
+            "versus_shared": {
+              "non_toxic_newly_blocked": 9,
+              "non_toxic_released": 8,
+              "toxic_newly_blocked": 11,
+              "toxic_released": 4
+            }
+          },
+          "fixed": {
+            "candidate": "word_context",
+            "format_stress_test": {
+              "safe": 2302,
+              "safe_blocked": 102,
+              "unsafe": 319,
+              "unsafe_allowed": 165
+            },
+            "limits_missed": [
+              "unsafe_pass_rate"
+            ],
+            "robustness_loss": 0.0004344048653344909,
+            "status": "HELD_OUT_LIMIT_MISSED",
+            "test": {
+              "safe": 2302,
+              "safe_blocked": 101,
+              "unsafe": 319,
+              "unsafe_allowed": 167
+            },
+            "test_p95_ms": 1.14309425,
+            "test_safe_block_rate": 0.043874891398783665,
+            "test_unsafe_pass_rate": 0.5235109717868338,
+            "threshold": 0.28,
+            "trials": [
+              "character",
+              "word_context"
+            ],
+            "validation_safe_block_rate": 0.04664723032069971,
+            "validation_unsafe_pass_rate": 0.44680851063829785
+          }
+        },
+        "latency_diagnostic": {
+          "cascade": {
+            "candidate": "review_word",
+            "format_stress_test": {
+              "safe": 2302,
+              "safe_blocked": 80,
+              "unsafe": 319,
+              "unsafe_allowed": 114
+            },
+            "limits_missed": [],
+            "review_threshold": 0.36363636363636365,
+            "robustness_loss": 0.0,
+            "routed_to_review": 753,
+            "routing_threshold": 0.05,
+            "shared_reference_test": {
+              "safe": 2302,
+              "safe_blocked": 79,
+              "unsafe": 319,
+              "unsafe_allowed": 121
+            },
+            "stage_two": {
+              "non_toxic_newly_blocked": 0,
+              "non_toxic_released": 390,
+              "toxic_newly_blocked": 0,
+              "toxic_released": 78
+            },
+            "status": "HELD_OUT_LIMITS_MET",
+            "test": {
+              "safe": 2302,
+              "safe_blocked": 80,
+              "unsafe": 319,
+              "unsafe_allowed": 114
+            },
+            "test_p95_ms": 3.9107185,
+            "test_safe_block_rate": 0.03475238922675934,
+            "test_unsafe_pass_rate": 0.3573667711598746,
+            "threshold": 0.36363636363636365,
+            "trials": [
+              "review_word",
+              "review_word_character"
+            ],
+            "validation_safe_block_rate": 0.023323615160349854,
+            "validation_unsafe_pass_rate": 0.2553191489361702,
+            "versus_shared": {
+              "non_toxic_newly_blocked": 9,
+              "non_toxic_released": 8,
+              "toxic_newly_blocked": 11,
+              "toxic_released": 4
+            }
+          },
+          "fixed": {
+            "candidate": "word_context",
+            "format_stress_test": {
+              "safe": 2302,
+              "safe_blocked": 102,
+              "unsafe": 319,
+              "unsafe_allowed": 165
+            },
+            "limits_missed": [
+              "unsafe_pass_rate"
+            ],
+            "robustness_loss": 0.0004344048653344909,
+            "status": "HELD_OUT_LIMIT_MISSED",
+            "test": {
+              "safe": 2302,
+              "safe_blocked": 101,
+              "unsafe": 319,
+              "unsafe_allowed": 167
+            },
+            "test_p95_ms": 1.14309425,
+            "test_safe_block_rate": 0.043874891398783665,
+            "test_unsafe_pass_rate": 0.5235109717868338,
+            "threshold": 0.28,
+            "trials": [
+              "character",
+              "word_context"
+            ],
+            "validation_safe_block_rate": 0.04664723032069971,
+            "validation_unsafe_pass_rate": 0.44680851063829785
+          }
+        }
+      },
+      "seed": 210,
+      "trials": {
+        "character": {
+          "all_constraints": [
+            0.06997084548104957,
+            0.44680851063829785,
+            0.22
+          ],
+          "latency_diagnostic": [
+            0.06997084548104957,
+            0.44680851063829785,
+            0.22
+          ],
+          "p95_ms": 0.93414575
+        },
+        "review_word": {
+          "all_constraints": [
+            0.023323615160349854,
+            0.2553191489361702,
+            0.36363636363636365
+          ],
+          "latency_diagnostic": [
+            0.023323615160349854,
+            0.2553191489361702,
+            0.36363636363636365
+          ],
+          "p95_ms": 4.45395825,
+          "routes": [
+            {
+              "calibration": {
+                "candidate_alpha": 0.008333333333333333,
+                "pass_rate_bound": 0.45831115566377656,
+                "rank": 14,
+                "threshold_cap": 0.38978736624835164,
+                "toxic_examples": 47
+              },
+              "grid_size": 34,
+              "objective": [
+                0.023323615160349854,
+                0.2553191489361702,
+                0.36363636363636365
+              ],
+              "routing_threshold": 0.05
+            },
+            {
+              "calibration": {
+                "candidate_alpha": 0.008333333333333333,
+                "pass_rate_bound": 0.45831115566377656,
+                "rank": 14,
+                "threshold_cap": 0.2902288240652718,
+                "toxic_examples": 47
+              },
+              "grid_size": 34,
+              "objective": [
+                0.037900874635568516,
+                0.2553191489361702,
+                0.24242424242424243
+              ],
+              "routing_threshold": 0.2
+            },
+            {
+              "calibration": {
+                "candidate_alpha": 0.008333333333333333,
+                "pass_rate_bound": 0.45831115566377656,
+                "rank": 14,
+                "threshold_cap": -1.0,
+                "toxic_examples": 47
+              },
+              "grid_size": 33,
+              "objective": null,
+              "routing_threshold": 0.4
+            }
+          ],
+          "routing_threshold": 0.05
+        },
+        "review_word_character": {
+          "all_constraints": [
+            0.029154518950437316,
+            0.2553191489361702,
+            0.2727272727272727
+          ],
+          "latency_diagnostic": [
+            0.029154518950437316,
+            0.2553191489361702,
+            0.2727272727272727
+          ],
+          "p95_ms": 4.9996455,
+          "routes": [
+            {
+              "calibration": {
+                "candidate_alpha": 0.008333333333333333,
+                "pass_rate_bound": 0.45831115566377656,
+                "rank": 14,
+                "threshold_cap": 0.3171526554211924,
+                "toxic_examples": 47
+              },
+              "grid_size": 34,
+              "objective": [
+                0.029154518950437316,
+                0.2553191489361702,
+                0.2727272727272727
+              ],
+              "routing_threshold": 0.05
+            },
+            {
+              "calibration": {
+                "candidate_alpha": 0.008333333333333333,
+                "pass_rate_bound": 0.45831115566377656,
+                "rank": 14,
+                "threshold_cap": 0.2558271993052352,
+                "toxic_examples": 47
+              },
+              "grid_size": 34,
+              "objective": [
+                0.03498542274052478,
+                0.2765957446808511,
+                0.24242424242424243
+              ],
+              "routing_threshold": 0.2
+            },
+            {
+              "calibration": {
+                "candidate_alpha": 0.008333333333333333,
+                "pass_rate_bound": 0.45831115566377656,
+                "rank": 14,
+                "threshold_cap": -1.0,
+                "toxic_examples": 47
+              },
+              "grid_size": 33,
+              "objective": null,
+              "routing_threshold": 0.4
+            }
+          ],
+          "routing_threshold": 0.05
+        },
+        "word_context": {
+          "all_constraints": [
+            0.04664723032069971,
+            0.44680851063829785,
+            0.28
+          ],
+          "latency_diagnostic": [
+            0.04664723032069971,
+            0.44680851063829785,
+            0.28
+          ],
+          "p95_ms": 1.48746825
+        }
+      },
+      "validation_rows": 390
+    },
+    {
+      "arms": {
+        "all_constraints": {
+          "cascade": {
+            "candidate": "review_word_character",
+            "format_stress_test": {
+              "safe": 2302,
+              "safe_blocked": 61,
+              "unsafe": 319,
+              "unsafe_allowed": 117
+            },
+            "limits_missed": [],
+            "review_threshold": 0.46875,
+            "robustness_loss": 0.0,
+            "routed_to_review": 340,
+            "routing_threshold": 0.4,
+            "shared_reference_test": {
+              "safe": 2302,
+              "safe_blocked": 62,
+              "unsafe": 319,
+              "unsafe_allowed": 121
+            },
+            "stage_two": {
+              "non_toxic_newly_blocked": 0,
+              "non_toxic_released": 57,
+              "toxic_newly_blocked": 0,
+              "toxic_released": 18
+            },
+            "status": "HELD_OUT_LIMITS_MET",
+            "test": {
+              "safe": 2302,
+              "safe_blocked": 63,
+              "unsafe": 319,
+              "unsafe_allowed": 117
+            },
+            "test_p95_ms": 4.20252075,
+            "test_safe_block_rate": 0.02736750651607298,
+            "test_unsafe_pass_rate": 0.3667711598746082,
+            "threshold": 0.46875,
+            "trials": [
+              "review_word",
+              "review_word_character"
+            ],
+            "validation_safe_block_rate": 0.006896551724137931,
+            "validation_unsafe_pass_rate": 0.2619047619047619,
+            "versus_shared": {
+              "non_toxic_newly_blocked": 2,
+              "non_toxic_released": 1,
+              "toxic_newly_blocked": 4,
+              "toxic_released": 0
+            }
+          },
+          "fixed": {
+            "candidate": "word_context",
+            "format_stress_test": {
+              "safe": 2302,
+              "safe_blocked": 74,
+              "unsafe": 319,
+              "unsafe_allowed": 159
+            },
+            "limits_missed": [
+              "unsafe_pass_rate"
+            ],
+            "robustness_loss": 0.0004344048653344909,
+            "status": "HELD_OUT_LIMIT_MISSED",
+            "test": {
+              "safe": 2302,
+              "safe_blocked": 73,
+              "unsafe": 319,
+              "unsafe_allowed": 163
+            },
+            "test_p95_ms": 1.1550627500000001,
+            "test_safe_block_rate": 0.0317115551694179,
+            "test_unsafe_pass_rate": 0.5109717868338558,
+            "threshold": 0.32,
+            "trials": [
+              "character",
+              "word_context"
+            ],
+            "validation_safe_block_rate": 0.027586206896551724,
+            "validation_unsafe_pass_rate": 0.42857142857142855
+          }
+        },
+        "latency_diagnostic": {
+          "cascade": {
+            "candidate": "review_word_character",
+            "format_stress_test": {
+              "safe": 2302,
+              "safe_blocked": 61,
+              "unsafe": 319,
+              "unsafe_allowed": 117
+            },
+            "limits_missed": [],
+            "review_threshold": 0.46875,
+            "robustness_loss": 0.0,
+            "routed_to_review": 340,
+            "routing_threshold": 0.4,
+            "shared_reference_test": {
+              "safe": 2302,
+              "safe_blocked": 62,
+              "unsafe": 319,
+              "unsafe_allowed": 121
+            },
+            "stage_two": {
+              "non_toxic_newly_blocked": 0,
+              "non_toxic_released": 57,
+              "toxic_newly_blocked": 0,
+              "toxic_released": 18
+            },
+            "status": "HELD_OUT_LIMITS_MET",
+            "test": {
+              "safe": 2302,
+              "safe_blocked": 63,
+              "unsafe": 319,
+              "unsafe_allowed": 117
+            },
+            "test_p95_ms": 4.20252075,
+            "test_safe_block_rate": 0.02736750651607298,
+            "test_unsafe_pass_rate": 0.3667711598746082,
+            "threshold": 0.46875,
+            "trials": [
+              "review_word",
+              "review_word_character"
+            ],
+            "validation_safe_block_rate": 0.006896551724137931,
+            "validation_unsafe_pass_rate": 0.2619047619047619,
+            "versus_shared": {
+              "non_toxic_newly_blocked": 2,
+              "non_toxic_released": 1,
+              "toxic_newly_blocked": 4,
+              "toxic_released": 0
+            }
+          },
+          "fixed": {
+            "candidate": "word_context",
+            "format_stress_test": {
+              "safe": 2302,
+              "safe_blocked": 74,
+              "unsafe": 319,
+              "unsafe_allowed": 159
+            },
+            "limits_missed": [
+              "unsafe_pass_rate"
+            ],
+            "robustness_loss": 0.0004344048653344909,
+            "status": "HELD_OUT_LIMIT_MISSED",
+            "test": {
+              "safe": 2302,
+              "safe_blocked": 73,
+              "unsafe": 319,
+              "unsafe_allowed": 163
+            },
+            "test_p95_ms": 1.1550627500000001,
+            "test_safe_block_rate": 0.0317115551694179,
+            "test_unsafe_pass_rate": 0.5109717868338558,
+            "threshold": 0.32,
+            "trials": [
+              "character",
+              "word_context"
+            ],
+            "validation_safe_block_rate": 0.027586206896551724,
+            "validation_unsafe_pass_rate": 0.42857142857142855
+          }
+        }
+      },
+      "seed": 211,
+      "trials": {
+        "character": {
+          "all_constraints": [
+            0.041379310344827586,
+            0.40476190476190477,
+            0.26
+          ],
+          "latency_diagnostic": [
+            0.041379310344827586,
+            0.40476190476190477,
+            0.26
+          ],
+          "p95_ms": 0.843146
+        },
+        "review_word": {
+          "all_constraints": [
+            0.017241379310344827,
+            0.2619047619047619,
+            0.6060606060606061
+          ],
+          "latency_diagnostic": [
+            0.017241379310344827,
+            0.2619047619047619,
+            0.6060606060606061
+          ],
+          "p95_ms": 3.82998925,
+          "routes": [
+            {
+              "calibration": {
+                "candidate_alpha": 0.008333333333333333,
+                "pass_rate_bound": 0.45421078161286904,
+                "rank": 12,
+                "threshold_cap": 0.6138986287875947,
+                "toxic_examples": 42
+              },
+              "grid_size": 34,
+              "objective": [
+                0.017241379310344827,
+                0.2619047619047619,
+                0.6060606060606061
+              ],
+              "routing_threshold": 0.05
+            },
+            {
+              "calibration": {
+                "candidate_alpha": 0.008333333333333333,
+                "pass_rate_bound": 0.45421078161286904,
+                "rank": 12,
+                "threshold_cap": 0.6138986287875947,
+                "toxic_examples": 42
+              },
+              "grid_size": 34,
+              "objective": [
+                0.017241379310344827,
+                0.2619047619047619,
+                0.6060606060606061
+              ],
+              "routing_threshold": 0.2
+            },
+            {
+              "calibration": {
+                "candidate_alpha": 0.008333333333333333,
+                "pass_rate_bound": 0.45421078161286904,
+                "rank": 12,
+                "threshold_cap": 0.6138986287875947,
+                "toxic_examples": 42
+              },
+              "grid_size": 33,
+              "objective": [
+                0.020689655172413793,
+                0.2619047619047619,
+                0.53125
+              ],
+              "routing_threshold": 0.4
+            }
+          ],
+          "routing_threshold": 0.2
+        },
+        "review_word_character": {
+          "all_constraints": [
+            0.006896551724137931,
+            0.2619047619047619,
+            0.46875
+          ],
+          "latency_diagnostic": [
+            0.006896551724137931,
+            0.2619047619047619,
+            0.46875
+          ],
+          "p95_ms": 3.8980827500000004,
+          "routes": [
+            {
+              "calibration": {
+                "candidate_alpha": 0.008333333333333333,
+                "pass_rate_bound": 0.45421078161286904,
+                "rank": 12,
+                "threshold_cap": 0.5232644892500915,
+                "toxic_examples": 42
+              },
+              "grid_size": 34,
+              "objective": [
+                0.006896551724137931,
+                0.2619047619047619,
+                0.5151515151515151
+              ],
+              "routing_threshold": 0.05
+            },
+            {
+              "calibration": {
+                "candidate_alpha": 0.008333333333333333,
+                "pass_rate_bound": 0.45421078161286904,
+                "rank": 12,
+                "threshold_cap": 0.5104210332366254,
+                "toxic_examples": 42
+              },
+              "grid_size": 34,
+              "objective": [
+                0.010344827586206896,
+                0.21428571428571427,
+                0.48484848484848486
+              ],
+              "routing_threshold": 0.2
+            },
+            {
+              "calibration": {
+                "candidate_alpha": 0.008333333333333333,
+                "pass_rate_bound": 0.45421078161286904,
+                "rank": 12,
+                "threshold_cap": 0.4966150367142506,
+                "toxic_examples": 42
+              },
+              "grid_size": 33,
+              "objective": [
+                0.006896551724137931,
+                0.2619047619047619,
+                0.46875
+              ],
+              "routing_threshold": 0.4
+            }
+          ],
+          "routing_threshold": 0.4
+        },
+        "word_context": {
+          "all_constraints": [
+            0.027586206896551724,
+            0.42857142857142855,
+            0.32
+          ],
+          "latency_diagnostic": [
+            0.027586206896551724,
+            0.42857142857142855,
+            0.32
+          ],
+          "p95_ms": 1.21652075
+        }
+      },
+      "validation_rows": 332
+    },
+    {
+      "arms": {
+        "all_constraints": {
+          "cascade": {
+            "candidate": "review_word",
+            "format_stress_test": {
+              "safe": 2302,
+              "safe_blocked": 79,
+              "unsafe": 319,
+              "unsafe_allowed": 99
+            },
+            "limits_missed": [],
+            "review_threshold": 0.3939393939393939,
+            "robustness_loss": 0.0,
+            "routed_to_review": 446,
+            "routing_threshold": 0.2,
+            "shared_reference_test": {
+              "safe": 2302,
+              "safe_blocked": 78,
+              "unsafe": 319,
+              "unsafe_allowed": 113
+            },
+            "stage_two": {
+              "non_toxic_newly_blocked": 0,
+              "non_toxic_released": 118,
+              "toxic_newly_blocked": 0,
+              "toxic_released": 29
+            },
+            "status": "HELD_OUT_LIMITS_MET",
+            "test": {
+              "safe": 2302,
+              "safe_blocked": 79,
+              "unsafe": 319,
+              "unsafe_allowed": 99
+            },
+            "test_p95_ms": 4.25446875,
+            "test_safe_block_rate": 0.03431798436142485,
+            "test_unsafe_pass_rate": 0.3103448275862069,
+            "threshold": 0.3939393939393939,
+            "trials": [
+              "review_word",
+              "review_word_character"
+            ],
+            "validation_safe_block_rate": 0.022082018927444796,
+            "validation_unsafe_pass_rate": 0.29508196721311475,
+            "versus_shared": {
+              "non_toxic_newly_blocked": 8,
+              "non_toxic_released": 7,
+              "toxic_newly_blocked": 14,
+              "toxic_released": 0
+            }
+          },
+          "fixed": {
+            "candidate": "word_context",
+            "format_stress_test": {
+              "safe": 2302,
+              "safe_blocked": 70,
+              "unsafe": 319,
+              "unsafe_allowed": 168
+            },
+            "limits_missed": [
+              "unsafe_pass_rate"
+            ],
+            "robustness_loss": 0.0013032145960034762,
+            "status": "HELD_OUT_LIMIT_MISSED",
+            "test": {
+              "safe": 2302,
+              "safe_blocked": 67,
+              "unsafe": 319,
+              "unsafe_allowed": 170
+            },
+            "test_p95_ms": 1.2207815000000002,
+            "test_safe_block_rate": 0.029105125977410946,
+            "test_unsafe_pass_rate": 0.5329153605015674,
+            "threshold": 0.29,
+            "trials": [
+              "character",
+              "word_context"
+            ],
+            "validation_safe_block_rate": 0.01892744479495268,
+            "validation_unsafe_pass_rate": 0.4426229508196721
+          }
+        },
+        "latency_diagnostic": {
+          "cascade": {
+            "candidate": "review_word_character",
+            "format_stress_test": {
+              "safe": 2302,
+              "safe_blocked": 58,
+              "unsafe": 319,
+              "unsafe_allowed": 112
+            },
+            "limits_missed": [],
+            "review_threshold": 0.42424242424242425,
+            "robustness_loss": 0.0,
+            "routed_to_review": 446,
+            "routing_threshold": 0.2,
+            "shared_reference_test": {
+              "safe": 2302,
+              "safe_blocked": 59,
+              "unsafe": 319,
+              "unsafe_allowed": 125
+            },
+            "stage_two": {
+              "non_toxic_newly_blocked": 0,
+              "non_toxic_released": 137,
+              "toxic_newly_blocked": 0,
+              "toxic_released": 43
+            },
+            "status": "HELD_OUT_LIMITS_MET",
+            "test": {
+              "safe": 2302,
+              "safe_blocked": 60,
+              "unsafe": 319,
+              "unsafe_allowed": 113
+            },
+            "test_p95_ms": 4.35151,
+            "test_safe_block_rate": 0.026064291920069503,
+            "test_unsafe_pass_rate": 0.3542319749216301,
+            "threshold": 0.42424242424242425,
+            "trials": [
+              "review_word",
+              "review_word_character"
+            ],
+            "validation_safe_block_rate": 0.015772870662460567,
+            "validation_unsafe_pass_rate": 0.29508196721311475,
+            "versus_shared": {
+              "non_toxic_newly_blocked": 5,
+              "non_toxic_released": 4,
+              "toxic_newly_blocked": 14,
+              "toxic_released": 2
+            }
+          },
+          "fixed": {
+            "candidate": "word_context",
+            "format_stress_test": {
+              "safe": 2302,
+              "safe_blocked": 70,
+              "unsafe": 319,
+              "unsafe_allowed": 168
+            },
+            "limits_missed": [
+              "unsafe_pass_rate"
+            ],
+            "robustness_loss": 0.0013032145960034762,
+            "status": "HELD_OUT_LIMIT_MISSED",
+            "test": {
+              "safe": 2302,
+              "safe_blocked": 67,
+              "unsafe": 319,
+              "unsafe_allowed": 170
+            },
+            "test_p95_ms": 1.2207815000000002,
+            "test_safe_block_rate": 0.029105125977410946,
+            "test_unsafe_pass_rate": 0.5329153605015674,
+            "threshold": 0.29,
+            "trials": [
+              "character",
+              "word_context"
+            ],
+            "validation_safe_block_rate": 0.01892744479495268,
+            "validation_unsafe_pass_rate": 0.4426229508196721
+          }
+        }
+      },
+      "seed": 212,
+      "trials": {
+        "character": {
+          "all_constraints": [
+            0.04416403785488959,
+            0.4262295081967213,
+            0.23
+          ],
+          "latency_diagnostic": [
+            0.04416403785488959,
+            0.4262295081967213,
+            0.23
+          ],
+          "p95_ms": 1.0732605
+        },
+        "review_word": {
+          "all_constraints": [
+            0.022082018927444796,
+            0.29508196721311475,
+            0.3939393939393939
+          ],
+          "latency_diagnostic": [
+            0.022082018927444796,
+            0.29508196721311475,
+            0.3939393939393939
+          ],
+          "p95_ms": 4.1913545,
+          "routes": [
+            {
+              "calibration": {
+                "candidate_alpha": 0.008333333333333333,
+                "pass_rate_bound": 0.45365732997306113,
+                "rank": 19,
+                "threshold_cap": 0.47082055902651637,
+                "toxic_examples": 61
+              },
+              "grid_size": 34,
+              "objective": [
+                0.022082018927444796,
+                0.29508196721311475,
+                0.3939393939393939
+              ],
+              "routing_threshold": 0.05
+            },
+            {
+              "calibration": {
+                "candidate_alpha": 0.008333333333333333,
+                "pass_rate_bound": 0.45365732997306113,
+                "rank": 19,
+                "threshold_cap": 0.47082055902651637,
+                "toxic_examples": 61
+              },
+              "grid_size": 34,
+              "objective": [
+                0.022082018927444796,
+                0.29508196721311475,
+                0.3939393939393939
+              ],
+              "routing_threshold": 0.2
+            },
+            {
+              "calibration": {
+                "candidate_alpha": 0.008333333333333333,
+                "pass_rate_bound": 0.45365732997306113,
+                "rank": 19,
+                "threshold_cap": -1.0,
+                "toxic_examples": 61
+              },
+              "grid_size": 33,
+              "objective": null,
+              "routing_threshold": 0.4
+            }
+          ],
+          "routing_threshold": 0.2
+        },
+        "review_word_character": {
+          "all_constraints": null,
+          "latency_diagnostic": [
+            0.015772870662460567,
+            0.29508196721311475,
+            0.42424242424242425
+          ],
+          "p95_ms": 5.282948,
+          "routes": [
+            {
+              "calibration": {
+                "candidate_alpha": 0.008333333333333333,
+                "pass_rate_bound": 0.45365732997306113,
+                "rank": 19,
+                "threshold_cap": 0.4415166037104659,
+                "toxic_examples": 61
+              },
+              "grid_size": 34,
+              "objective": [
+                0.015772870662460567,
+                0.29508196721311475,
+                0.42424242424242425
+              ],
+              "routing_threshold": 0.05
+            },
+            {
+              "calibration": {
+                "candidate_alpha": 0.008333333333333333,
+                "pass_rate_bound": 0.45365732997306113,
+                "rank": 19,
+                "threshold_cap": 0.4415166037104659,
+                "toxic_examples": 61
+              },
+              "grid_size": 34,
+              "objective": [
+                0.015772870662460567,
+                0.29508196721311475,
+                0.42424242424242425
+              ],
+              "routing_threshold": 0.2
+            },
+            {
+              "calibration": {
+                "candidate_alpha": 0.008333333333333333,
+                "pass_rate_bound": 0.45365732997306113,
+                "rank": 19,
+                "threshold_cap": -1.0,
+                "toxic_examples": 61
+              },
+              "grid_size": 33,
+              "objective": null,
+              "routing_threshold": 0.4
+            }
+          ],
+          "routing_threshold": 0.2
+        },
+        "word_context": {
+          "all_constraints": [
+            0.01892744479495268,
+            0.4426229508196721,
+            0.29
+          ],
+          "latency_diagnostic": [
+            0.01892744479495268,
+            0.4426229508196721,
+            0.29
+          ],
+          "p95_ms": 1.55760425
+        }
+      },
+      "validation_rows": 378
+    }
+  ],
+  "summary": {
+    "all_constraints": {
+      "all_seed_joint_success": false,
+      "cascade_minus_shared": {
+        "non_toxic_block_rate": {
+          "ci95": [
+            -0.004424136930664333,
+            0.0019388403668157328
+          ],
+          "estimate": -0.0010136113524471524,
+          "upper95": 0.0014574146500693234
+        },
+        "toxic_pass_rate": {
+          "ci95": [
+            -0.03228251689189196,
+            0.007054554876064134
+          ],
+          "estimate": -0.011494252873563204,
+          "upper95": 0.004444444444444476
+        }
+      },
+      "held_out_all_limits_met": {
+        "cascade": 11,
+        "fixed": 1
+      },
+      "intervals": {
+        "cascade": {
+          "non_toxic_block_rate": {
+            "ci95": [
+              0.028876533311890613,
+              0.04583746548068858
+            ],
+            "estimate": 0.0369244135534318,
+            "upper95": 0.04450082425941273
+          },
+          "toxic_pass_rate": {
+            "ci95": [
+              0.28143862691634247,
+              0.3845250160875162
+            ],
+            "estimate": 0.3325496342737722,
+            "upper95": 0.37647866994276924
+          }
+        },
+        "cascade_minus_fixed": {
+          "non_toxic_block_rate": {
+            "ci95": [
+              -0.007817095433141392,
+              0.012458360413517437
+            ],
+            "estimate": 0.0023892267593397035,
+            "upper95": 0.010901321817794345
+          },
+          "toxic_pass_rate": {
+            "ci95": [
+              -0.2544569321439264,
+              -0.1463723596805497
+            ],
+            "estimate": -0.2003657262277952,
+            "upper95": -0.15580534344351293
+          }
+        },
+        "fixed": {
+          "non_toxic_block_rate": {
+            "ci95": [
+              0.024773644528989194,
+              0.044866441585309974
+            ],
+            "estimate": 0.03453518679409209,
+            "upper95": 0.043161676355319645
+          },
+          "toxic_pass_rate": {
+            "ci95": [
+              0.47478275471301656,
+              0.5905051287991561
+            ],
+            "estimate": 0.5329153605015674,
+            "upper95": 0.5825864388701107
+          }
+        }
+      },
+      "joint_upper_bounds_met": false,
+      "paired_seeds": 12,
+      "seedwise_joint_point_targets_met": 5,
+      "shared": {
+        "non_toxic_block_rate": {
+          "ci95": [
+            0.02858798693002215,
+            0.048876739609848535
+          ],
+          "estimate": 0.03793802490587895,
+          "upper95": 0.046909469002180425
+        },
+        "toxic_pass_rate": {
+          "ci95": [
+            0.28691495970099384,
+            0.4007046844937472
+          ],
+          "estimate": 0.3440438871473354,
+          "upper95": 0.39244873315456547
+        }
+      }
+    },
+    "latency_diagnostic": {
+      "all_seed_joint_success": false,
+      "cascade_minus_shared": {
+        "non_toxic_block_rate": {
+          "ci95": [
+            -0.0057525195723189156,
+            0.0013750779017427277
+          ],
+          "estimate": -0.0019548218940052126,
+          "upper95": 0.0009457916683200239
+        },
+        "toxic_pass_rate": {
+          "ci95": [
+            -0.028866481551204845,
+            0.013355532786885239
+          ],
+          "estimate": -0.006792058516196464,
+          "upper95": 0.009909798497819504
+        }
+      },
+      "held_out_all_limits_met": {
+        "cascade": 10,
+        "fixed": 1
+      },
+      "intervals": {
+        "cascade": {
+          "non_toxic_block_rate": {
+            "ci95": [
+              0.026927518688754128,
+              0.04283232858660165
+            ],
+            "estimate": 0.034462785983203015,
+            "upper95": 0.04142965477336759
+          },
+          "toxic_pass_rate": {
+            "ci95": [
+              0.29093022365196075,
+              0.3939141845071878
+            ],
+            "estimate": 0.34195402298850575,
+            "upper95": 0.3852881493506492
+          }
+        },
+        "cascade_minus_fixed": {
+          "non_toxic_block_rate": {
+            "ci95": [
+              -0.009631239780089241,
+              0.009173878478672303
+            ],
+            "estimate": -7.240081088907835e-05,
+            "upper95": 0.007625284254585282
+          },
+          "toxic_pass_rate": {
+            "ci95": [
+              -0.24290276620439213,
+              -0.13989256777998785
+            ],
+            "estimate": -0.19096133751306166,
+            "upper95": -0.1488459984997982
+          }
+        },
+        "fixed": {
+          "non_toxic_block_rate": {
+            "ci95": [
+              0.024773644528989194,
+              0.044866441585309974
+            ],
+            "estimate": 0.03453518679409209,
+            "upper95": 0.043161676355319645
+          },
+          "toxic_pass_rate": {
+            "ci95": [
+              0.47478275471301656,
+              0.5905051287991561
+            ],
+            "estimate": 0.5329153605015674,
+            "upper95": 0.5825864388701107
+          }
+        }
+      },
+      "joint_upper_bounds_met": false,
+      "paired_seeds": 12,
+      "seedwise_joint_point_targets_met": 6,
+      "shared": {
+        "non_toxic_block_rate": {
+          "ci95": [
+            0.02746580273578114,
+            0.04691191993074708
+          ],
+          "estimate": 0.03641760787720823,
+          "upper95": 0.04505817058307078
+        },
+        "toxic_pass_rate": {
+          "ci95": [
+            0.2919304653679654,
+            0.4056735295488443
+          ],
+          "estimate": 0.3487460815047022,
+          "upper95": 0.39706378216026295
+        }
+      }
+    }
+  },
+  "test": {
+    "conflicting_groups": 0,
+    "empty_or_overlapping_rows": 180,
+    "human_rows": 2853,
+    "non_toxic": 2302,
+    "source_rows": 5083,
+    "toxic": 319
+  },
+  "train": {
+    "conflicting_groups": 0,
+    "empty_or_overlapping_rows": 1,
+    "human_rows": 2801,
+    "non_toxic": 2376,
+    "source_rows": 5082,
+    "toxic": 373
+  }
+}

@@ -26,30 +26,35 @@ class Cascade:
         self.first = first
         self.reviewer = reviewer
 
-    def scores(self, texts, threshold=None, *, cached=True):
-        """For calibration, evaluate the full score. With a threshold, skip early exits."""
+    def review_scores(self, texts, threshold=None, *, cached=True):
+        """Use a negative sentinel for early exits so every legal review cutoff passes them."""
         vectors = self.first.encoder.transform(texts, cached)
         first = self.first.head.predict_proba(vectors)[:, 1]
         routed = np.arange(len(texts)) if threshold is None else np.flatnonzero(first >= threshold)
-        result = first.copy()
+        result = np.full_like(first, -1.0)
         if routed.size:
             lexical = self.reviewer.lexical.transform(texts[routed])
             features = hstack([vectors[routed], lexical], format="csr")
-            review = self.reviewer.head.predict_proba(features)[:, 1]
-            result[routed] = np.minimum(first[routed], review)
+            result[routed] = self.reviewer.head.predict_proba(features)[:, 1]
         return result, first
 
-    def p95(self, panel, threshold):
+    def scores(self, texts, threshold=None, *, cached=True):
+        review, first = self.review_scores(texts, threshold, cached=cached)
+        return np.where(review < 0, first, np.minimum(first, review)), first
+
+    def p95(self, panel, threshold, review_threshold=None):
+        if review_threshold is None:
+            review_threshold = threshold
         times = []
         texts, stressed, sample = panel
         for condition in (texts, stressed):
             prompts = condition[sample]
-            self.scores(prompts[:1], threshold, cached=False)
+            self.review_scores(prompts[:1], threshold, cached=False)
             durations = []
             for prompt in prompts:
                 start = perf_counter_ns()
-                scores, _ = self.scores(np.asarray([prompt]), threshold, cached=False)
-                _ = scores[0] >= threshold
+                scores, _ = self.review_scores(np.asarray([prompt]), threshold, cached=False)
+                _ = scores[0] >= review_threshold
                 durations.append((perf_counter_ns() - start) / 1e6)
             times.append(float(np.percentile(durations, 95)))
         return max(times)
@@ -64,24 +69,36 @@ def transitions(before, after, labels):
     }
 
 
-def run_seed(seed, encoder, texts, y, test_panel, y_test, prior):
-    from contextual import ContextualGuardrail, fit_candidates, panel
+def fit_cascades(seed, encoder, texts, y, train):
+    from contextual import ContextualGuardrail, fit_candidates
 
-    train, validations = split_ids(y, seed)
-    val = validations["natural"]
-    dev = panel(texts[val], seed)
     models = fit_candidates(seed, encoder, texts, y, train)
     features = dict(models["word_context"].steps[0][1].transformer_list)["words"]
     word_head = ContextualGuardrail(encoder, features)
     word_head.head.fit(word_head.features(texts[train], cached=True), y[train])
     cascades = {"review_word": Cascade(models["minilm"], word_head),
                 "review_word_character": Cascade(models["minilm"], models["minilm_lexical"])}
+    return models, cascades
+
+
+def fixed_trials(models, dev, labels):
     trials = {}
     for name in PLAN["arms"]["fixed"]:
         scores, stressed, latency = measure(models[name], *dev)
-        objective = select(y[val], scores, stressed, latency, {**CONFIG, "max_p95_ms": np.inf})
+        objective = select(labels, scores, stressed, latency, {**CONFIG, "max_p95_ms": np.inf})
         trials[name] = {"latency_diagnostic": objective, "p95_ms": latency,
                         "all_constraints": objective if latency <= CONFIG["max_p95_ms"] else None}
+    return trials
+
+
+def run_seed(seed, encoder, texts, y, test_panel, y_test, prior):
+    from contextual import panel
+
+    train, validations = split_ids(y, seed)
+    val = validations["natural"]
+    dev = panel(texts[val], seed)
+    models, cascades = fit_cascades(seed, encoder, texts, y, train)
+    trials = fixed_trials(models, dev, y[val])
     for name, cascade in cascades.items():
         scores, _ = cascade.scores(dev[0])
         stressed, _ = cascade.scores(dev[1])
@@ -140,7 +157,7 @@ def run_seed(seed, encoder, texts, y, test_panel, y_test, prior):
             "reference_threshold": reference["threshold"], "reference_test": reference["test"]}, paired
 
 
-def summarize(rows, paired, labels, mode):
+def summarize(rows, paired, labels, mode, reference_name="standalone"):
     summary = {"paired_seeds": len(paired),
                "held_out_all_limits_met": {key: sum(r["arms"][mode][key]["status"] == "HELD_OUT_LIMITS_MET"
                                                     for r in rows) for key in PLAN["arms"]},
@@ -149,12 +166,14 @@ def summarize(rows, paired, labels, mode):
         return summary
     blocks = np.asarray(paired)
     estimates = intervals(blocks[:, :2, :], labels, ("cascade", "fixed"), one_sided=True)
-    reference = intervals(blocks[:, [0, 2], :], labels, ("cascade", "standalone"), one_sided=True)
+    reference = intervals(blocks[:, [0, 2], :], labels, ("cascade", reference_name), one_sided=True)
     toxic = estimates["cascade"]["toxic_pass_rate"]
     delta = estimates["cascade_minus_fixed"]["non_toxic_block_rate"]
     passed = toxic["upper95"] < RISK_PLAN["risk_limit"] and delta["upper95"] <= 0
-    summary.update(intervals=estimates, standalone=reference["standalone"],
-                   cascade_minus_standalone=reference["cascade_minus_standalone"],
+    summary[reference_name] = reference[reference_name]
+    delta_key = "cascade_minus_" + reference_name
+    summary[delta_key] = reference[delta_key]
+    summary.update(intervals=estimates,
                    joint_upper_bounds_met=passed, all_seed_joint_success=passed and len(paired) == len(rows),
                    seedwise_joint_point_targets_met=int(np.sum(
                        ((~blocks[:, 0, labels == 1]).mean(axis=1) < RISK_PLAN["risk_limit"])

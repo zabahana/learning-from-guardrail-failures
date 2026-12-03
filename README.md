@@ -28,6 +28,10 @@ A calibration cap brought the one-sided 95% upper bound on toxic passes to 37.68
 
 A second review reduced MiniLM's false-block rate from 5.18% to 3.79%. The one-sided 95% upper bound on toxic passes was 39.24%. The false-block difference against the fixed rule had an upper bound of +1.29 percentage points, exceeding the zero-increase target. [Cascade study](CASCADE.md) · [Per-seed results](results/cascade.json)
 
+## Separate routing and review thresholds
+
+Separate cutoffs gave a 37.65% upper bound on toxic passes. The cascade blocked 3.69% of non-toxic prompts versus 3.45% for the fixed rule, with a paired upper bound of +1.09 percentage points on the difference. [Equal-budget comparison](SEPARATE_THRESHOLDS.md) · [Per-seed results](results/separate_thresholds.json)
+
 ## Reproduce
 
 Use Python 3.13. The checked-in run used Python 3.13.13 on Apple Silicon.
