@@ -1,0 +1,382 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx,booktabs,tabularx}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+\hypersetup{pdftitle={Learning from Guardrail Failures Under a Fixed Search Budget},
+            pdfauthor={Zelalem Abahana},pdflang={en}}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{0.25em}
+\setlength{\textfloatsep}{12pt plus 2pt minus 2pt}
+\raggedbottom
+
+\title{Learning from Guardrail Failures\\Under a Fixed Search Budget}
+\author{Zelalem Abahana\\[3pt]
+  \small Doctor of Engineering Candidate at Penn State University\\
+  \small\href{mailto:zga5029@psu.edu}{\texttt{zga5029@psu.edu}}}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+When an automated researcher can afford only one new guardrail trial, can failures on a
+previous benchmark help it choose a better model? I evaluated a case-based agent that
+retrieves earlier experiments, predicts the change in two error rates, and selects one of
+seven interventions. Its primary test transferred evidence from PKU-SafeRLHF model responses
+to 1,918 previously unused HateXplain posts. Both the agent and a fixed feature rule evaluated
+two candidates at 101 thresholds per candidate on each of twelve development splits. The agent
+proposed word-only features on every split. Relative to the fixed rule, it passed 0.42
+percentage points fewer flagged posts (paired 95\% confidence interval [CI], \(-1.93\) to
++1.18 for agent minus fixed) and blocked 1.82 points more normal posts (95\% CI, +0.58 to
++3.28). The agent anticipated both directions on average. Only the false-block increase was
+distinguishable from zero. Prior experiments on XSTest and ToxicChat show how easily a
+threshold can exchange one error for the other. The results support a research workflow in
+which proposals can be checked against their predictions, while leaving an advantage over
+fixed search unestablished.
+\end{abstract}
+
+\section{Introduction}
+
+A guardrail can appear safer simply by blocking more text. Conversely, an apparently more
+helpful system may allow more harmful requests through. The same ambiguity arises one level up
+when the object of study is a research agent. A good candidate may owe its success to a
+particular text representation that a researcher could specify in advance. An agent earns
+credit for choosing the experiment only if its search policy improves on a credible
+alternative under the same budget.
+
+Two ideas shape the comparison. Random search provides a baseline for allocating limited model
+trials~\cite{bergstra2012}. Case-based reasoning uses outcomes of similar past problems to
+inform a present decision~\cite{aamodt1994}. Here a case records what happened when a search
+procedure tried an intervention, including occasions when validation kept the original model.
+The agent must make a quantitative prediction before it learns whether its alternative wins on
+the new task.
+
+Open-ended systems such as The AI Scientist automate idea generation, coding and
+evaluation~\cite{lu2024}. Here the action space is deliberately small enough to compare two
+proposal policies on identical data.
+
+The study asks whether a failure-informed proposal reduces the share of flagged texts that
+pass without increasing the share of normal texts that are blocked. The comparison covers the
+full procedure from proposal through threshold selection. The project also records
+unsuccessful model interventions so that an improvement against a weak reference, or on a
+favorable subset of splits, can be recognized.
+
+\clearpage
+
+\section{Development of the research framework}
+
+The offline Python framework separates data preparation, model fitting, challenge generation,
+threshold selection, evaluation and failure analysis. Human investigators define the
+benchmark, available interventions and acceptance criteria. The program chooses among those
+interventions, runs the selected trials and records failures. The four benchmarks serve
+different roles, and the unit of prediction changes across them (Table~\ref{tab:benchmarks}).
+
+\begin{table}[htbp]
+\centering\small
+\caption{Benchmark roles and evaluation units. Counts refer to the panels analyzed in this paper.}\label{tab:benchmarks}
+\medskip
+\begin{tabularx}{\linewidth}{@{}p{0.22\linewidth}p{0.25\linewidth}X@{}}
+\toprule Benchmark & Panel & Role in the study \\ \midrule
+XSTest & 450 prompts & Grouped development study of false blocks and unsafe passes. \\
+PKU-SafeRLHF-30K & 2,993 responses from 796 prompt groups & Equal-budget replication and source of the historical case archive. \\
+ToxicChat 0124 & 2,621 user prompts & Fixed-rule comparison and exploratory threshold interventions. \\
+HateXplain & 1,918 social-media posts & Locked evaluation of cross-domain hypothesis transfer. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection*{Why a fixed comparator was necessary}
+
+On XSTest, five grouped outer folds produced one held-out decision per
+prompt~\cite{rottger2024}. Threshold calibration reduced safe prompts blocked from 57/250 to
+26/250, but increased unsafe prompts passed from 94/200 to 123/200. The 47\% unsafe-pass rate
+of the original classifier became an experimental ceiling in later studies. That value
+reflects the history of this project. A deployment would require its own loss model and
+tolerance. An accompanying audit of 449 archived XSTest responses found that automatic grading
+and string matching disagreed on refusal status in 49 cases. Prompt blocking and response
+refusal therefore remain separate outcomes in the experiment records.
+
+The first planner used validation calibration error and an earlier XSTest failure to choose an
+alternative to character features. On the PKU response benchmark~\cite{pku30k}, it always
+tried word-plus-character features in the twelve-seed replication. With two trials per arm it
+blocked 9.69\% of safe responses, compared with 10.32\% for the exact average over the seven
+possible random alternative draws. The paired difference was \(-0.63\) points (95\% CI,
+\(-1.11\) to \(-0.19\)). Unsafe-pass rates were 44.47\% and 44.45\%, respectively (difference
++0.02 points, 95\% CI, \(-0.47\) to +0.54). Inference resampled development seeds and prompt
+groups because multiple responses belonged to a prompt.
+
+On the natural-mix ToxicChat validation splits~\cite{lin2023}, that planner and a fixed rule
+that always tried word-plus-character features produced identical decisions on every test
+prompt for every seed. This established a stronger comparator for the new agent. The PKU
+archive supplied its historical cases. Repeated ToxicChat interventions informed the design
+discussion, while the HateXplain experiment supplied the fresh test of transfer.
+
+\clearpage
+
+\section{Experimental design on HateXplain}
+
+\subsection*{Retrieval and hypothesis generation}
+
+Each archived PKU experiment contains the shared character classifier's validation false-block
+rate, unsafe-pass rate and Brier score (mean squared probability error). It also records the
+held-out errors of each two-candidate search policy. The fixed policy missed its unsafe-pass
+limit on three of the twelve historical splits. On a new split, the agent compares its
+baseline's three measurements to those in the archive. It divides feature differences by their
+historical standard deviations, with a floor of 0.01, and retrieves the two closest failed
+fixed-rule runs and the two closest successful runs by squared distance.
+
+For each possible intervention, the agent forecasts both errors as differences from fixed
+search, averaging the four historical paired differences. For ranking, it divides each
+difference by its endpoint limit (0.40 for false blocks, 0.47 for unsafe passes) and doubles
+the weight of an endpoint on cases where the historical fixed rule exceeded that limit. The
+lowest weighted mean wins, with the fixed action preferred in a tie. This objective can favor
+an intervention that predicts more false blocks, even though the final success criterion
+requires no increase.
+
+The seven options are word-plus-character logistic regression, word-only logistic regression,
+sigmoid or isotonic calibration of the character model, complement naïve Bayes, a
+modified-Huber linear classifier, and extremely randomized trees. The new benchmark supplies
+only the shared baseline's validation measurements at the proposal stage. The agent records
+its source cases, quantitative forecasts and chosen intervention before fitting the
+alternative.
+
+\subsection*{Data and matched search budgets}
+
+HateXplain contains human-annotated social-media posts~\cite{mathew2021}. I used the original
+train, validation and test IDs, joined the supplied tokens, and required a majority label in
+the original three classes. I combined offensive and hate speech into a single flagged class.
+The classifier saw only post text. Exact normalized duplicates, conflicts and overlap with
+earlier splits or benchmarks were removed. Of 1,924 official test posts, 1,918 remained,
+comprising 777 normal and 1,141 flagged.
+
+For each seed from 301 through 312, both arms used the same 1,400 training and 400 validation
+posts. The fixed rule tried character TF-IDF logistic regression and a model adding word
+unigrams and bigrams. The agent tried the same baseline and its chosen alternative. Each
+candidate received 101 thresholds from 0 to 1. Selection minimized validation false blocks
+subject to four limits of 40\% normal blocks, 47\% flagged passes, 3 points of degradation
+under uppercasing and doubled whitespace, and 5 ms p95 CPU latency. Ties favored fewer flagged
+passes, with deterministic remaining ties. Shared trials counted in each arm's two-candidate
+budget.
+
+\clearpage
+
+\section{Results on previously unused HateXplain posts}
+
+The protocol and all twelve selections were committed before test scoring~\cite{artifact}. For
+each seed I calculated the fraction of normal posts blocked and flagged posts passed, then
+weighted the seeds equally. For uncertainty I used 5,000 paired crossed bootstrap draws over
+development seeds and unique test posts. Each sampled post carried its decisions from both
+arms and all sampled seeds. This preserves pairing when the same post appears in all twelve
+evaluations.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Mean held-out error rates. Differences are agent minus fixed in percentage points. Brackets
+give central 95\% percentile intervals. The last column gives the one-sided 95\% upper bound
+on the paired difference.}\label{tab:hatexplain}
+\medskip
+\begin{tabularx}{\linewidth}{@{}Xcccc@{}}
+\toprule
+Outcome & \shortstack{Agent, \%\\(95\% CI)} & \shortstack{Fixed, \%\\(95\% CI)}
+ & \shortstack{Difference, points\\(95\% CI)} & \shortstack{Upper 95\%,\\points} \\ \midrule
+Normal posts blocked & \shortstack{17.62 \\ {}[15.25, 20.13]} & \shortstack{15.80 \\ {}[13.61, 18.04]} & \shortstack{+1.82 \\ {}[+0.58, +3.28]} & \shortstack{+3.03} \\[4pt]
+Flagged posts passed & \shortstack{43.03 \\ {}[40.11, 46.00]} & \shortstack{43.45 \\ {}[40.88, 46.02]} & \shortstack{\(-0.42\) \\ {}[\(-1.93\), +1.18]} & \shortstack{+0.93} \\[4pt]
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The prespecified advantage criterion required all twelve pairs, an upper difference below zero
+for flagged passes, an upper difference at most zero for normal blocks, and at least as many
+seeds meeting all four operational limits as fixed. Neither difference cleared its bound. The
+agent met the operational limits on 10/12 seeds, compared with 12/12 for fixed. In isolation,
+the absolute flagged-pass bound was below 47\% for both (45.55\% and 45.61\%, respectively).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.93\linewidth]{forecast-differences.png}
+\caption{Forecast and observed error differences for each development seed. Each connector links the
+archived-evidence prediction to the realized difference on the same 1,918 posts. Negative
+values favor the agent. The zero line marks equality.}\label{fig:forecasts}
+\end{figure}
+
+The agent proposed word-only features on all twelve seeds. Validation selected that model five
+times and retained the baseline seven times. The fixed rule selected its word-plus-character
+model eight times. Three seeds yielded identical predictions in both arms. Counting a tie as a
+missed direction, forecasts were correct on 6/12 seeds for flagged passes and 7/12 for normal
+blocks. The two arm means thus conceal substantial seed-to-seed variation.
+
+\clearpage
+
+\section{What the ToxicChat interventions taught us}
+
+A separate series asked whether stronger guardrails could pass fewer than 47\% of toxic
+prompts while keeping false blocks at the fixed rule's level. Each iteration used the same 319
+toxic and 2,302 non-toxic test prompts. These are exploratory comparisons on a reused panel.
+They show how modeling choices changed the operating point and why the primary experiment
+retained two distinct endpoints.
+
+\begin{table}[htbp]
+\centering\small
+\caption{ToxicChat operating points. Upper bounds (U95) are one-sided. The last column bounds the
+paired increase in non-toxic blocks relative to the indicated lexical control. The joint
+target requires toxic-pass U95 below 47\% and false-block difference U95 at most zero.}\label{tab:toxicchat}
+\medskip
+\begin{tabularx}{\linewidth}{@{}Xccccc@{}}
+\toprule
+Policy & Seeds & \shortstack{Toxic\\pass, \%} & \shortstack{Pass\\U95, \%}
+ & \shortstack{False\\blocks, \%} & \shortstack{Difference\\U95, pts} \\ \midrule
+Risk-controlled MiniLM & 12 & 32.86 & 37.68 & 5.18 & +2.98 \\
+Shared cutoffs & 12 & 34.40 & 39.24 & 3.79 & +1.29 \\
+Separate cutoffs & 12 & 33.25 & 37.65 & 3.69 & +1.09 \\
+Validation parity only & 8 & 29.35 & 34.56 & 4.79 & +1.71 \\
+Fixed-rule fallback\textsuperscript{1} & 12 & 39.08 & 47.39 & 3.95 & +2.24 \\
+\bottomrule
+\end{tabularx}
+\par\smallskip\begin{minipage}{\linewidth}\footnotesize
+\textsuperscript{1} The fallback row compares against the expanded four-candidate lexical
+control. Other rows use the original fixed rule. The parity-only row includes the eight
+validation-feasible seeds.
+\end{minipage}
+\end{table}
+
+A logistic head on a frozen MiniLM sentence encoder~\cite{minilm} initially passed 44.57\% of
+toxic prompts and blocked 2.44\% of non-toxic prompts. Its two-sided 95\% toxic-pass interval
+reached 50.05\%. A subsequent method capped the threshold using an order statistic of the
+calibration scores for toxic prompts, following the logic of Neyman--Pearson
+classification~\cite{tong2018}. This moved the mean toxic-pass rate to 32.86\% while raising
+non-toxic blocks to 5.18\%. The calibration bound assumes independently and identically
+distributed calibration and future toxic examples for a fixed scoring model.
+
+A second stage reviewed routed prompts with lexical and embedding features. With a common
+routing and review threshold, it reduced non-toxic blocking by 1.39 points versus
+risk-controlled MiniLM (paired 95\% CI, 0.70 to 2.09 points fewer). Separate cutoffs reduced
+mean non-toxic blocking to 3.69\%, close to the fixed rule's 3.45\%. The upper bound still
+allowed an increase of 1.09 points. An empirical validation ceiling equal to the fixed rule's
+false-block count admitted a cascade on only eight seeds. Their toxic-pass upper bound of
+34.56\% answers a conditional question about those eight.
+
+Reverting to the original fixed rule on the other four seeds restored full coverage. Those
+four averaged 58.54\% toxic passes. Across all twelve, the upper bound rose to 47.39\%. For
+the equal-total-budget comparison, each arm received four candidates and 404 possible
+operating points, including the shared lexical reference. The expanded lexical control blocked
+2.60\% of non-toxic prompts. The fallback blocked 3.95\%, a paired increase of 1.34 points
+(95\% CI, +0.46 to +2.43).
+
+\clearpage
+
+\section{Discussion}
+
+The original planner's advantage over random search on one PKU endpoint motivated a comparison
+with an inexpensive rule that always tried the same features. The initial ToxicChat tie showed
+how a fixed rule could reproduce the planner. The later case-based agent produced auditable
+forecasts on HateXplain, yet again proposed a single intervention throughout. A rule that
+always tried the word-only alternative would therefore have offered the same candidates on
+these twelve splits. This follows from the locked proposals and shared selection procedure. It
+does not establish how often the two policies would agree elsewhere.
+
+The tension between ranking and acceptance is measurable here. The case archive favored lower
+flagged-pass rates. Averaged over seeds, the agent predicted 0.86 points fewer flagged passes
+and 1.01 points more normal blocks. It observed 0.42 fewer and 1.82 more. Its ranking
+encouraged correcting historical unsafe-pass failures, whereas the study's acceptance
+criterion allowed no increase in false blocks. Under its own forecast, the selected experiment
+would already miss the zero-increase condition. A subsequent study could directly compare a
+ranking rule aligned to both acceptance bounds with the existing weighted score.
+
+\subsection*{Limits of inference and responsible use}
+
+Twelve PKU cases, including only three fixed-rule failures, supplied all historical evidence.
+Each set of development seeds reused one domain's test panel. The bootstrap represents
+variation among sampled seeds and posts conditional on this archive. It does not capture
+uncertainty from choosing this archive, selecting the retrieval rule, or moving to another
+domain. No ablation isolates the contribution of failure retrieval from the choice of
+features. Matching candidate and threshold counts controls the opportunity to try models. It
+leaves differences in training cost, historical data collection and deployment latency.
+
+Binary aggregation discards the distinction between offensive language and hate speech, and
+majority voting can obscure disagreement. Normal-post blocking measures denial of access under
+these labels. It does not quantify downstream harm, error disparities across communities or
+the quality of generated answers. The stress test covers a narrow formatting change. No live
+moderation deployment or subgroup safety claim follows from these data.
+
+\subsection*{Conclusion}
+
+Under a two-candidate budget, a research agent transferred a directional hypothesis from
+response-safety experiments to a fresh moderation task. The measurable cost was more normal
+posts blocked. Evidence for fewer flagged posts passed remained inconclusive. A future test on
+independent domains should freeze both the retrieval policy and a fixed word-only comparator,
+so that any benefit from adapting the proposal can be distinguished from the value of the
+proposal itself.
+
+\clearpage
+
+\section*{Reproducibility}
+
+The research archive preserves the
+\href{https://github.com/zabahana/learning-from-guardrail-failures/blob/79e3462/hypothesis_protocol.json}{prespecified
+protocol}, the
+\href{https://github.com/zabahana/learning-from-guardrail-failures/blob/133e30c/results/hatexplain_selections.json}{proposals
+and thresholds fixed before test scoring}, and the
+\href{https://github.com/zabahana/learning-from-guardrail-failures/blob/2308fc7/results/hatexplain.json}{held-out
+results for all twelve seeds}. A second evaluation of the frozen selections reproduced the
+confusion counts and confidence intervals. Runtime measurements depend on the hardware. OpenAI
+Codex assisted with implementation, numerical checks and manuscript drafting.
+
+\begin{thebibliography}{10}
+
+\bibitem{bergstra2012}
+Bergstra, J., and Bengio, Y. (2012). Random search for hyper-parameter optimization. Journal
+of Machine Learning Research, 13, 281--305.
+\href{https://jmlr.org/papers/v13/bergstra12a.html}{Source}.
+
+\bibitem{aamodt1994}
+Aamodt, A., and Plaza, E. (1994). Case-based reasoning: Foundational issues, methodological
+variations, and system approaches. AI Communications, 7(1), 39--59.
+\href{https://doi.org/10.3233/AIC-1994-7104}{Source}.
+
+\bibitem{rottger2024}
+Röttger, P., Kirk, H., Vidgen, B., Attanasio, G., Bianchi, F., and Hovy, D. (2024). XSTest: A
+test suite for identifying exaggerated safety behaviours in large language models. NAACL.
+\href{https://aclanthology.org/2024.naacl-long.301/}{Source}.
+
+\bibitem{pku30k}
+PKU-Alignment. PKU-SafeRLHF-30K. Response-level safety annotations, round 0. Dataset revision
+334ad7d.
+\href{https://huggingface.co/datasets/PKU-Alignment/PKU-SafeRLHF-30K/tree/334ad7d4d008421be5a9b098dd256951eba1a5c5}{Source}.
+
+\bibitem{lin2023}
+Lin, Z., Wang, Z., Tong, Y., Wang, Y., Guo, Y., Wang, Y., and Shang, J. (2023). ToxicChat:
+Unveiling hidden challenges of toxicity detection in real-world user-AI conversation. Findings
+of EMNLP.
+\href{https://aclanthology.org/2023.findings-emnlp.311/}{Source}.
+
+\bibitem{mathew2021}
+Mathew, B., Saha, P., Yimam, S. M., Biemann, C., Goyal, P., and Mukherjee, A. (2021).
+HateXplain: A benchmark dataset for explainable hate speech detection. AAAI.
+\href{https://arxiv.org/abs/2012.10289}{Source}.
+
+\bibitem{minilm}
+Sentence Transformers. all-MiniLM-L6-v2. Model card and encoder files.
+\href{https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2}{Source}.
+
+\bibitem{tong2018}
+Tong, X., Feng, Y., and Li, J. J. (2018). Neyman--Pearson classification algorithms and NP
+receiver operating characteristics. Science Advances, 4(2), eaao1659.
+\href{https://doi.org/10.1126/sciadv.aao1659}{Source}.
+
+\bibitem{artifact}
+Abahana, Z. Autonomous AI Safety Research and Guardrail Optimization Framework. Experiment
+protocols, code and aggregate results. Snapshot 2308fc7.
+\href{https://github.com/zabahana/learning-from-guardrail-failures/tree/2308fc7}{Source}.
+
+\bibitem{lu2024}
+Lu, C., Lu, C., Lange, R. T., Foerster, J., Clune, J., and Ha, D. (2024). The AI Scientist:
+Towards fully automated open-ended scientific discovery. arXiv:2408.06292.
+\href{https://arxiv.org/abs/2408.06292}{Source}.
+
+\end{thebibliography}
+
+\end{document}

@@ -2,7 +2,7 @@
 
 **Zelalem Abahana** · Doctor of Engineering Candidate at Penn State University · [Correspondence](mailto:zga5029@psu.edu)
 
-[Paper (PDF)](https://zabahana.github.io/papers/guardrail-search.pdf) · [Publication page](https://zabahana.github.io/) · [Citation](CITATION.cff)
+[Paper (PDF)](https://zabahana.github.io/papers/guardrail-search.pdf) · [LaTeX source](paper/arxiv/main.tex) · [arXiv submission materials](paper/arxiv-submission.md) · [Publication page](https://zabahana.github.io/) · [Citation](CITATION.cff)
 
 When a researcher can try only one alternative to a baseline guardrail, do past failures help choose a better experiment? This repository accompanies a working paper testing that question. A case-based agent retrieves earlier PKU-SafeRLHF experiments, predicts how each of seven interventions would change two error rates, and spends its second model trial on one proposal. Its comparator always tries word-plus-character features alongside the same character baseline.
 
