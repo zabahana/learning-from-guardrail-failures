@@ -1,0 +1,10 @@
+{
+  "parent_commit": "3aabd36ac18f21dac27148dd97cc174f84c07ddc",
+  "validation_archive": "results/false_block_constraint.json",
+  "archive_sha256": "ddbc2f767828d902c0d0ae4ee5b74bef82e39bfccaccfa2757c87cc0c589a122",
+  "policy": "Choose once per development seed, before predicting any test prompts. Reconstruct the fixed winner and the constrained cascade winner from archived validation trials using the original tie-breaks. Use the cascade if validation selected it. Otherwise serve the exact fixed winner on every prompt in that seed. The comparator always serves that same fixed winner. No switch on a held-out failure.",
+  "parity_gate": "Inherit the parent's empirical false-block count gate on the same validation examples, including the original toxic-risk, robustness and latency constraints. No new statistical gate on validation; perform inference on held-out predictions.",
+  "budget": "Use the parent's equal candidate budgets: two complete candidates and 101 possible operating points per candidate for each family. The fixed reference is computed once and shared. This replay adds zero search trials or fallback parameters to either policy. The hybrid draws on both searches if building the reference from scratch.",
+  "panel": "Retain all twelve original seed IDs, 201-212, the same training/validation partitions and published ToxicChat 0124 filtered test panel. Verify reconstructed predictions against archived confusion counts. On fallback seeds the two decision vectors are exactly identical.",
+  "primary": "Average seeds equally. Require twelve paired policies, a one-sided 95% upper bound for the fallback policy's toxic-pass rate strictly below 0.47, and a one-sided 95% upper bound for its paired non-toxic block difference against always-fixed at most zero. Use parent crossed bootstrap with 5000 draws over development seeds and unique test prompts. Also report marginal two-sided 95% intervals, branch counts and point-target success per seed. No new endpoint tuning. Reused diagnostic test panel."
+}
