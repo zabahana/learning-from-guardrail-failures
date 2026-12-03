@@ -1,0 +1,11 @@
+{
+  "parent": "Contextual comparison at c8889ef. Reuse the exact human-labeled ToxicChat 0124 panel, twelve fit/validation splits, models, fitting, inference and four operational constraints.",
+  "arms": {"minilm": ["minilm", "minilm_lexical"], "fixed": ["character", "word_context"]},
+  "budget": "Two prespecified fitted candidates per arm and the same 101 threshold grid, split labels and inference measurements. The only new search restriction is the toxic-score cap on MiniLM candidates. No alternate risk targets or post-test reselection.",
+  "risk_limit": 0.47,
+  "calibration_family_alpha": 0.05,
+  "threshold_cap": "For each fitted MiniLM candidate, sort the n toxic scores from the natural validation split, held out from fitting. Before examining their values choose the largest one-based rank k with Beta(k,n+1-k) quantile at 1-0.05/2 strictly below 0.47. The kth smallest score caps the threshold. Ties at threshold block. No admissible rank means infeasible. The two-candidate Bonferroni adjustment protects model selection per split. Monotonicity covers every grid threshold at or below the cap.",
+  "selection": "Within each arm use the existing empirical constrained objective and tie-breaks, with the additional cap for MiniLM. Retain held-out operational failures. Record any unpaired seeds. No latency relaxation.",
+  "test_inference": "5000 paired crossed bootstrap draws resampling development seeds and unique test prompts, as in the parent. Primary: one-sided 95th percentile upper bound for mean MiniLM toxic passes strictly below 47% AND one-sided 95th percentile upper bound for the mean paired false-block difference (MiniLM minus fixed) at most zero. Report two-sided 95% intervals as a comparison to the earlier study; also report whether both upper endpoints satisfy these limits. With missing paired seeds, report conditional estimates and withhold an all-seed joint success claim. This is an intersection-union test of the two necessary conditions. No claim of fresh benchmark confirmation.",
+  "secondary": "Record per-seed operating points, joint point-target count, four-limit feasibility, and a one-sided 95% exact binomial upper limit for each selected MiniLM model's held-out toxic-pass rate. Seedwise bounds are descriptive, not simultaneous."
+}
