@@ -1,0 +1,16 @@
+{
+  "development_seeds": [101,102,103,104,105,106,107,108,109,110,111,112],
+  "models": ["character", "word_context", "sigmoid", "isotonic", "word_logistic", "complement_nb", "modified_huber", "extra_trees"],
+  "parent_protocol": "independent.CONFIG at 626fb52",
+  "search_budget": 2,
+  "planner": "Original independent.planner with the published XSTest prior and current baseline validation Brier score",
+  "random_search": "Shared baseline plus one uniform alternative. Enumerate all seven draws for each seed.",
+  "holdout": "Same official test split for all seeds. Exclude normalized prompt and response matches against official training data and exclude XSTest prompt matches.",
+  "latency_sample_size_per_condition": 256,
+  "bootstrap_replicates": 5000,
+  "bootstrap_seed": 71013,
+  "endpoints": ["safe_block_rate", "unsafe_pass_rate"],
+  "estimand": "Planner minus exact expected random-search error rate, averaged equally across paired development seeds with testable policies. Include held-out limit failures. Report infeasibility separately.",
+  "interval": "Paired crossed bootstrap, resampling development seeds and test prompt groups independently with replacement. Marginal 95% percentile intervals.",
+  "interpretation": "An advantage on both errors requires both upper endpoints below zero and at least the random-search held-out feasibility frequency."
+}
