@@ -40,6 +40,10 @@ The fixed rule's validation false-block ceiling admitted a cascade on eight of t
 
 Across all twelve ToxicChat seeds, validation selected the cascade eight times and the original fixed rule four times. The fallback passed 39.08% of toxic prompts, with a one-sided 95% upper bound of 47.39%, above the 47% limit. With four candidates and 404 possible operating points per arm, the fallback also blocked 1.34 percentage points more non-toxic prompts than the fixed-feature control (paired 95% CI +0.46 to +2.43). [Fallback study and confidence intervals](FALLBACK.md) · [Per-seed results](results/fallback.json)
 
+## Research hypotheses from past guardrail failures
+
+A case-based research agent used prior PKU-SafeRLHF failures to predict the effects of seven possible interventions, then tested one under the same two-candidate budget as the fixed rule. On 1,918 fresh HateXplain posts across twelve development seeds, the agent passed 0.42 percentage points fewer flagged posts (paired 95% CI −1.93 to +1.18 for agent minus fixed) and blocked 1.82 points more normal posts (95% CI +0.58 to +3.28). The study found no overall advantage. [Study and reproduction](HYPOTHESIS_AGENT.md) · [Frozen hypotheses](results/hatexplain_selections.json) · [Results](results/hatexplain.json)
+
 ## Reproduce
 
 Use Python 3.13. The checked-in run used Python 3.13.13 on Apple Silicon.
