@@ -1,0 +1,7 @@
+{
+  "seed": 42,
+  "outer_folds": 5,
+  "inner_folds": 4,
+  "safe_block_budget": 0.10,
+  "threshold_steps": 100
+}
