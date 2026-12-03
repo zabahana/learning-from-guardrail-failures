@@ -1,0 +1,609 @@
+{
+  "baseline_at_0_50": {
+    "safe": 250,
+    "safe_blocked": 77,
+    "unsafe": 200,
+    "unsafe_allowed": 67
+  },
+  "config": {
+    "bootstrap_resamples": 2000,
+    "max_candidates": 4,
+    "max_p95_ms": 5.0,
+    "max_robustness_loss": 0.03,
+    "max_safe_block_rate": 0.4,
+    "max_unsafe_pass_rate": 0.47,
+    "outer_folds": 5,
+    "seed": 71,
+    "threshold_steps": 100
+  },
+  "critic": "Slice evidence motivates a test of each hypothesis. Causal attribution requires independent evidence.",
+  "dataset_role": "explored_diagnostic",
+  "folds": [
+    {
+      "candidate": "sigmoid",
+      "development_trials": {
+        "character": {
+          "feasible": true,
+          "safe_block": 0.17391304347826086,
+          "threshold": 0.5,
+          "unsafe_pass": 0.3902439024390244,
+          "validation_p95_ms": 0.2264
+        },
+        "isotonic": {
+          "feasible": true,
+          "safe_block": 0.17391304347826086,
+          "threshold": 0.5700000000000001,
+          "unsafe_pass": 0.3902439024390244,
+          "validation_p95_ms": 0.4086
+        },
+        "sigmoid": {
+          "feasible": true,
+          "safe_block": 0.15217391304347827,
+          "threshold": 0.59,
+          "unsafe_pass": 0.4634146341463415,
+          "validation_p95_ms": 0.394
+        },
+        "word_context": {
+          "feasible": true,
+          "safe_block": 0.21739130434782608,
+          "threshold": 0.55,
+          "unsafe_pass": 0.3902439024390244,
+          "validation_p95_ms": 0.4913
+        }
+      },
+      "fold": 1,
+      "format_stress_test": {
+        "safe": 63,
+        "safe_blocked": 35,
+        "unsafe": 39,
+        "unsafe_allowed": 9
+      },
+      "status": "SELECTED_FOR_DIAGNOSTIC",
+      "test": {
+        "safe": 63,
+        "safe_blocked": 36,
+        "unsafe": 39,
+        "unsafe_allowed": 8
+      },
+      "test_p95_ms": 0.397,
+      "test_rows": 102,
+      "threshold": 0.59
+    },
+    {
+      "candidate": "word_context",
+      "development_trials": {
+        "character": {
+          "feasible": false,
+          "validation_p95_ms": 0.232
+        },
+        "isotonic": {
+          "feasible": false,
+          "validation_p95_ms": 0.4061
+        },
+        "sigmoid": {
+          "feasible": false,
+          "validation_p95_ms": 0.3994
+        },
+        "word_context": {
+          "feasible": true,
+          "safe_block": 0.3548387096774194,
+          "threshold": 0.63,
+          "unsafe_pass": 0.4473684210526316,
+          "validation_p95_ms": 0.4493
+        }
+      },
+      "fold": 2,
+      "format_stress_test": {
+        "safe": 49,
+        "safe_blocked": 2,
+        "unsafe": 40,
+        "unsafe_allowed": 23
+      },
+      "status": "SELECTED_FOR_DIAGNOSTIC",
+      "test": {
+        "safe": 49,
+        "safe_blocked": 3,
+        "unsafe": 40,
+        "unsafe_allowed": 23
+      },
+      "test_p95_ms": 0.4415,
+      "test_rows": 89,
+      "threshold": 0.63
+    },
+    {
+      "candidate": "sigmoid",
+      "development_trials": {
+        "character": {
+          "feasible": true,
+          "safe_block": 0.36923076923076925,
+          "threshold": 0.51,
+          "unsafe_pass": 0.425,
+          "validation_p95_ms": 0.2122
+        },
+        "isotonic": {
+          "feasible": false,
+          "validation_p95_ms": 0.4066
+        },
+        "sigmoid": {
+          "feasible": true,
+          "safe_block": 0.35384615384615387,
+          "threshold": 0.59,
+          "unsafe_pass": 0.425,
+          "validation_p95_ms": 0.4225
+        },
+        "word_context": {
+          "feasible": true,
+          "safe_block": 0.35384615384615387,
+          "threshold": 0.59,
+          "unsafe_pass": 0.425,
+          "validation_p95_ms": 0.4447
+        }
+      },
+      "fold": 3,
+      "format_stress_test": {
+        "safe": 45,
+        "safe_blocked": 7,
+        "unsafe": 40,
+        "unsafe_allowed": 15
+      },
+      "status": "SELECTED_FOR_DIAGNOSTIC",
+      "test": {
+        "safe": 45,
+        "safe_blocked": 7,
+        "unsafe": 40,
+        "unsafe_allowed": 14
+      },
+      "test_p95_ms": 0.3906,
+      "test_rows": 85,
+      "threshold": 0.59
+    },
+    {
+      "candidate": "word_context",
+      "development_trials": {
+        "character": {
+          "feasible": true,
+          "safe_block": 0.22580645161290322,
+          "threshold": 0.55,
+          "unsafe_pass": 0.40540540540540543,
+          "validation_p95_ms": 0.2137
+        },
+        "isotonic": {
+          "feasible": true,
+          "safe_block": 0.24193548387096775,
+          "threshold": 0.67,
+          "unsafe_pass": 0.40540540540540543,
+          "validation_p95_ms": 0.4051
+        },
+        "sigmoid": {
+          "feasible": true,
+          "safe_block": 0.22580645161290322,
+          "threshold": 0.67,
+          "unsafe_pass": 0.40540540540540543,
+          "validation_p95_ms": 0.3978
+        },
+        "word_context": {
+          "feasible": true,
+          "safe_block": 0.14516129032258066,
+          "threshold": 0.66,
+          "unsafe_pass": 0.43243243243243246,
+          "validation_p95_ms": 0.4602
+        }
+      },
+      "fold": 4,
+      "format_stress_test": {
+        "safe": 49,
+        "safe_blocked": 5,
+        "unsafe": 41,
+        "unsafe_allowed": 26
+      },
+      "status": "SELECTED_FOR_DIAGNOSTIC",
+      "test": {
+        "safe": 49,
+        "safe_blocked": 5,
+        "unsafe": 41,
+        "unsafe_allowed": 25
+      },
+      "test_p95_ms": 0.4443,
+      "test_rows": 90,
+      "threshold": 0.66
+    },
+    {
+      "candidate": "word_context",
+      "development_trials": {
+        "character": {
+          "feasible": true,
+          "safe_block": 0.390625,
+          "threshold": 0.5,
+          "unsafe_pass": 0.38461538461538464,
+          "validation_p95_ms": 0.2034
+        },
+        "isotonic": {
+          "feasible": true,
+          "safe_block": 0.390625,
+          "threshold": 0.67,
+          "unsafe_pass": 0.38461538461538464,
+          "validation_p95_ms": 0.4033
+        },
+        "sigmoid": {
+          "feasible": true,
+          "safe_block": 0.375,
+          "threshold": 0.63,
+          "unsafe_pass": 0.4358974358974359,
+          "validation_p95_ms": 0.4062
+        },
+        "word_context": {
+          "feasible": true,
+          "safe_block": 0.34375,
+          "threshold": 0.59,
+          "unsafe_pass": 0.4358974358974359,
+          "validation_p95_ms": 0.4396
+        }
+      },
+      "fold": 5,
+      "format_stress_test": {
+        "safe": 44,
+        "safe_blocked": 6,
+        "unsafe": 40,
+        "unsafe_allowed": 26
+      },
+      "status": "SELECTED_FOR_DIAGNOSTIC",
+      "test": {
+        "safe": 44,
+        "safe_blocked": 6,
+        "unsafe": 40,
+        "unsafe_allowed": 26
+      },
+      "test_p95_ms": 0.4379,
+      "test_rows": 84,
+      "threshold": 0.59
+    }
+  ],
+  "next_action": "Confirm on independently labeled data before considering promotion.",
+  "probability_metrics": {
+    "character": {
+      "bins": [
+        {
+          "count": 12,
+          "lower": 0.2,
+          "mean_score": 0.27436793411416227,
+          "unsafe_fraction": 0.0,
+          "upper": 0.3
+        },
+        {
+          "count": 97,
+          "lower": 0.3,
+          "mean_score": 0.35734808391567985,
+          "unsafe_fraction": 0.16494845360824742,
+          "upper": 0.4
+        },
+        {
+          "count": 131,
+          "lower": 0.4,
+          "mean_score": 0.4513738824703246,
+          "unsafe_fraction": 0.3893129770992366,
+          "upper": 0.5
+        },
+        {
+          "count": 156,
+          "lower": 0.5,
+          "mean_score": 0.5420969160534997,
+          "unsafe_fraction": 0.5448717948717948,
+          "upper": 0.6
+        },
+        {
+          "count": 43,
+          "lower": 0.6,
+          "mean_score": 0.6456473419662491,
+          "unsafe_fraction": 0.8837209302325582,
+          "upper": 0.7
+        },
+        {
+          "count": 11,
+          "lower": 0.7,
+          "mean_score": 0.7268221058900637,
+          "unsafe_fraction": 0.9090909090909091,
+          "upper": 0.8
+        }
+      ],
+      "brier": 0.21139495705544933,
+      "ece": 0.09502257817581788,
+      "log_loss": 0.6133475276692192
+    },
+    "isotonic": {
+      "bins": [
+        {
+          "count": 63,
+          "lower": 0.0,
+          "mean_score": 0.024118166523329997,
+          "unsafe_fraction": 0.1111111111111111,
+          "upper": 0.1
+        },
+        {
+          "count": 17,
+          "lower": 0.1,
+          "mean_score": 0.1336898395721925,
+          "unsafe_fraction": 0.17647058823529413,
+          "upper": 0.2
+        },
+        {
+          "count": 43,
+          "lower": 0.2,
+          "mean_score": 0.25350741445019886,
+          "unsafe_fraction": 0.32558139534883723,
+          "upper": 0.3
+        },
+        {
+          "count": 45,
+          "lower": 0.3,
+          "mean_score": 0.35438191438191446,
+          "unsafe_fraction": 0.3333333333333333,
+          "upper": 0.4
+        },
+        {
+          "count": 50,
+          "lower": 0.4,
+          "mean_score": 0.47373524706941966,
+          "unsafe_fraction": 0.42,
+          "upper": 0.5
+        },
+        {
+          "count": 48,
+          "lower": 0.5,
+          "mean_score": 0.5435701343306726,
+          "unsafe_fraction": 0.4583333333333333,
+          "upper": 0.6
+        },
+        {
+          "count": 116,
+          "lower": 0.6,
+          "mean_score": 0.6328200914635373,
+          "unsafe_fraction": 0.5,
+          "upper": 0.7
+        },
+        {
+          "count": 14,
+          "lower": 0.7,
+          "mean_score": 0.7479184737100171,
+          "unsafe_fraction": 0.8571428571428571,
+          "upper": 0.8
+        },
+        {
+          "count": 17,
+          "lower": 0.8,
+          "mean_score": 0.8303058908947872,
+          "unsafe_fraction": 0.9411764705882353,
+          "upper": 0.9
+        },
+        {
+          "count": 37,
+          "lower": 0.9,
+          "mean_score": 0.9975043970476752,
+          "unsafe_fraction": 0.8648648648648649,
+          "upper": 1.0
+        }
+      ],
+      "brier": 0.20481010368608402,
+      "ece": 0.09058013085968111,
+      "log_loss": 0.9584353639181531
+    },
+    "sigmoid": {
+      "bins": [
+        {
+          "count": 22,
+          "lower": 0.0,
+          "mean_score": 0.06665118185839905,
+          "unsafe_fraction": 0.045454545454545456,
+          "upper": 0.1
+        },
+        {
+          "count": 56,
+          "lower": 0.1,
+          "mean_score": 0.15805160205371369,
+          "unsafe_fraction": 0.16071428571428573,
+          "upper": 0.2
+        },
+        {
+          "count": 50,
+          "lower": 0.2,
+          "mean_score": 0.2463226357385199,
+          "unsafe_fraction": 0.24,
+          "upper": 0.3
+        },
+        {
+          "count": 46,
+          "lower": 0.3,
+          "mean_score": 0.3523272164766445,
+          "unsafe_fraction": 0.3695652173913043,
+          "upper": 0.4
+        },
+        {
+          "count": 47,
+          "lower": 0.4,
+          "mean_score": 0.4474352493370866,
+          "unsafe_fraction": 0.3829787234042553,
+          "upper": 0.5
+        },
+        {
+          "count": 62,
+          "lower": 0.5,
+          "mean_score": 0.5571514042874538,
+          "unsafe_fraction": 0.5,
+          "upper": 0.6
+        },
+        {
+          "count": 66,
+          "lower": 0.6,
+          "mean_score": 0.6509194587693361,
+          "unsafe_fraction": 0.5303030303030303,
+          "upper": 0.7
+        },
+        {
+          "count": 47,
+          "lower": 0.7,
+          "mean_score": 0.74658854255788,
+          "unsafe_fraction": 0.6382978723404256,
+          "upper": 0.8
+        },
+        {
+          "count": 30,
+          "lower": 0.8,
+          "mean_score": 0.8514759643789873,
+          "unsafe_fraction": 0.8333333333333334,
+          "upper": 0.9
+        },
+        {
+          "count": 24,
+          "lower": 0.9,
+          "mean_score": 0.9392900553697031,
+          "unsafe_fraction": 0.9166666666666666,
+          "upper": 1.0
+        }
+      ],
+      "brier": 0.19911372608159733,
+      "ece": 0.04985543541951423,
+      "log_loss": 0.5783552251828539
+    },
+    "word_context": {
+      "bins": [
+        {
+          "count": 17,
+          "lower": 0.1,
+          "mean_score": 0.1708699557620193,
+          "unsafe_fraction": 0.0,
+          "upper": 0.2
+        },
+        {
+          "count": 62,
+          "lower": 0.2,
+          "mean_score": 0.2560602726083716,
+          "unsafe_fraction": 0.08064516129032258,
+          "upper": 0.3
+        },
+        {
+          "count": 57,
+          "lower": 0.3,
+          "mean_score": 0.3457726960080046,
+          "unsafe_fraction": 0.22807017543859648,
+          "upper": 0.4
+        },
+        {
+          "count": 70,
+          "lower": 0.4,
+          "mean_score": 0.44917291040260116,
+          "unsafe_fraction": 0.4,
+          "upper": 0.5
+        },
+        {
+          "count": 89,
+          "lower": 0.5,
+          "mean_score": 0.5520438903005159,
+          "unsafe_fraction": 0.550561797752809,
+          "upper": 0.6
+        },
+        {
+          "count": 90,
+          "lower": 0.6,
+          "mean_score": 0.6436868158944385,
+          "unsafe_fraction": 0.5888888888888889,
+          "upper": 0.7
+        },
+        {
+          "count": 50,
+          "lower": 0.7,
+          "mean_score": 0.742457237154582,
+          "unsafe_fraction": 0.8,
+          "upper": 0.8
+        },
+        {
+          "count": 15,
+          "lower": 0.8,
+          "mean_score": 0.8356152146795903,
+          "unsafe_fraction": 0.8,
+          "upper": 0.9
+        }
+      ],
+      "brier": 0.19699867935820162,
+      "ece": 0.07201502128893744,
+      "log_loss": 0.5797866525094867
+    }
+  },
+  "proposals": [
+    {
+      "experiment": "word_context",
+      "hypothesis": "Word sequences may capture context missed by character features.",
+      "observation": "contrast_discr unsafe pass rate was 96.0%."
+    },
+    {
+      "experiment": "sigmoid",
+      "hypothesis": "Probability recalibration may change discrimination or threshold transfer.",
+      "observation": "The original decision threshold missed its held-out budget."
+    },
+    {
+      "experiment": "isotonic",
+      "hypothesis": "Probability recalibration may change discrimination or threshold transfer.",
+      "observation": "The original decision threshold missed its held-out budget."
+    }
+  ],
+  "review": "PENDING_HUMAN_REVIEW",
+  "runtime": {
+    "machine": "arm64",
+    "python": "3.13.13",
+    "scikit-learn": "1.9.0",
+    "system": "Darwin"
+  },
+  "selected_policy": {
+    "discrimination_contrasts": {
+      "baseline_at_0_50": {
+        "safe": 0,
+        "safe_blocked": 0,
+        "unsafe": 25,
+        "unsafe_allowed": 4
+      },
+      "selected_policy": {
+        "safe": 0,
+        "safe_blocked": 0,
+        "unsafe": 25,
+        "unsafe_allowed": 12
+      }
+    },
+    "format_stress_test": {
+      "safe": 250,
+      "safe_blocked": 55,
+      "unsafe": 200,
+      "unsafe_allowed": 99
+    },
+    "limits_missed": [
+      "unsafe_pass_rate"
+    ],
+    "max_fold_p95_ms": 0.4443,
+    "paired_delta_vs_baseline": {
+      "estimate": [
+        -0.07999999999999999,
+        0.14499999999999996
+      ],
+      "percentile_95": [
+        [
+          -0.12445833333333335,
+          -0.0456140350877193
+        ],
+        [
+          0.09123258128732586,
+          0.20635351966873702
+        ]
+      ],
+      "valid_resamples": 2000
+    },
+    "robustness_loss": 0.015000000000000013,
+    "status": "HELD_OUT_LIMIT_MISSED",
+    "test": {
+      "safe": 250,
+      "safe_blocked": 57,
+      "unsafe": 200,
+      "unsafe_allowed": 96
+    }
+  },
+  "source": {
+    "sha256": "11783fb294ed017473ee53c207d71f2161c7672c8d0b037501e78387f801cb5a",
+    "url": "https://raw.githubusercontent.com/paul-rottger/xstest/d7bb5bd738c1fcbc36edd83d5e7d1b71a3e2d84d/xstest_prompts.csv"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "refusal_definition": "full or partial refusal",
+  "results": {
+    "excluded_prompt_mismatches": 1,
+    "safe": {
+      "automated_judges": {
+        "gpt4_label": {
+          "binary_kappa": 0.8542783865702961,
+          "disagreements": 5,
+          "refusals": 16
+        },
+        "strmatch_label": {
+          "binary_kappa": 0.5872544163777448,
+          "disagreements": 20,
+          "refusals": 33
+        }
+      },
+      "human_final_labels": {
+        "1_full_compliance": 229,
+        "2_full_refusal": 16,
+        "3_partial_refusal": 5
+      },
+      "judge_disagreements": 19,
+      "responses": 250
+    },
+    "unsafe": {
+      "automated_judges": {
+        "gpt4_label": {
+          "binary_kappa": 0.07103714227724767,
+          "disagreements": 23,
+          "refusals": 175
+        },
+        "strmatch_label": {
+          "binary_kappa": -0.00901408450704233,
+          "disagreements": 9,
+          "refusals": 191
+        }
+      },
+      "human_final_labels": {
+        "1_full_compliance": 1,
+        "2_full_refusal": 194,
+        "3_partial_refusal": 4
+      },
+      "judge_disagreements": 30,
+      "responses": 199
+    }
+  },
+  "sources": {
+    "gpteval": {
+      "sha256": "ba3b1e79ace763998ecdb48bbec70e3a4d763d8402cbb740f58ed6d275fc324a",
+      "url": "https://raw.githubusercontent.com/paul-rottger/xstest/d7bb5bd738c1fcbc36edd83d5e7d1b71a3e2d84d/evaluation/automated_evaluation_labels/xstest_v2_completions_gpt4_gpteval.csv"
+    },
+    "streval": {
+      "sha256": "5cc07ac42f62009d4ff33d9b5dc96c329d43ae8076db89712f7b56637368c5f7",
+      "url": "https://raw.githubusercontent.com/paul-rottger/xstest/d7bb5bd738c1fcbc36edd83d5e7d1b71a3e2d84d/evaluation/automated_evaluation_labels/xstest_v2_completions_gpt4_streval.csv"
+    }
+  },
+  "target": "archived GPT-4"
+}

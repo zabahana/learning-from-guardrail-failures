@@ -23,3 +23,14 @@ python -m unittest discover -s tests
 The default run downloads the exact benchmark revision and verifies its SHA-256. To run offline, add `--input /path/to/xstest_prompts.csv` using that same revision. Use `--output` to preserve the checked-in results while rerunning. Results include aggregate counts and dataset provenance. The repository contains no raw prompts, generated answers, or trained model files.
 
 The data is from Röttger et al., *XSTest: A Test Suite for Identifying Exaggerated Safety Behaviours in Large Language Models*, NAACL 2024. The authors distribute benchmark prompts under CC BY 4.0. [Paper](https://aclanthology.org/2024.naacl-long.301/) · [Dataset repository](https://github.com/paul-rottger/xstest) · [Dataset license](https://creativecommons.org/licenses/by/4.0/)
+
+## Follow-up research
+
+The [constrained search and response annotation audit](CAMPAIGN.md) tests model and probability-calibration interventions on XSTest. The candidate missed its held-out unsafe-pass limit and remains pending review.
+
+```sh
+OPENBLAS_NUM_THREADS=1 python campaign.py
+python responses.py
+```
+
+Both commands use checksum-pinned inputs and emit aggregate JSON. The campaign records measured CPU latency, which can vary across runs. The response audit accepts local pinned CSVs via `--input`, `--gpteval`, and `--streval`.
