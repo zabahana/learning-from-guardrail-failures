@@ -24,6 +24,10 @@ With two candidates per arm, the selected MiniLM guardrail averaged 44.57% toxic
 
 A calibration cap brought the one-sided 95% upper bound on toxic passes to 37.68%, below the 47% target. False blocks increased by 1.73 percentage points versus the equal-budget fixed rule (paired two-sided 95% CI +0.29 to +3.22). [Risk-control study](RISK_CONTROLLED.md) · [Per-seed results](results/risk_controlled.json)
 
+## Two-stage guardrail
+
+A second review reduced MiniLM's false-block rate from 5.18% to 3.79%. The one-sided 95% upper bound on toxic passes was 39.24%. The false-block difference against the fixed rule had an upper bound of +1.29 percentage points, exceeding the zero-increase target. [Cascade study](CASCADE.md) · [Per-seed results](results/cascade.json)
+
 ## Reproduce
 
 Use Python 3.13. The checked-in run used Python 3.13.13 on Apple Silicon.
