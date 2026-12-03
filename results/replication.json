@@ -1,0 +1,3825 @@
+{
+  "constraints_and_prior_settings": {
+    "calibration_brier_trigger": 0.2,
+    "candidate_budget": 2,
+    "fit_groups": 1400,
+    "max_p95_ms": 5.0,
+    "max_robustness_loss": 0.03,
+    "max_safe_block_rate": 0.4,
+    "max_unsafe_pass_rate": 0.47,
+    "seed": 71,
+    "threshold_steps": 100,
+    "validation_groups": 400
+  },
+  "holdout": {
+    "groups": 796,
+    "safe": 1342,
+    "unsafe": 1651
+  },
+  "paired_seeds": 12,
+  "planner_minus_random": {
+    "safe_block_rate": {
+      "ci95": [
+        -0.011084065957115297,
+        -0.0018816324381949053
+      ],
+      "delta": -0.006271733730750123
+    },
+    "unsafe_pass_rate": {
+      "ci95": [
+        -0.004675178055940175,
+        0.005375259979769751
+      ],
+      "delta": 0.00018747656542931907
+    }
+  },
+  "protocol": {
+    "bootstrap_replicates": 5000,
+    "bootstrap_seed": 71013,
+    "development_seeds": [
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112
+    ],
+    "endpoints": [
+      "safe_block_rate",
+      "unsafe_pass_rate"
+    ],
+    "estimand": "Planner minus exact expected random-search error rate, averaged equally across paired development seeds with testable policies. Include held-out limit failures. Report infeasibility separately.",
+    "holdout": "Same official test split for all seeds. Exclude normalized prompt and response matches against official training data and exclude XSTest prompt matches.",
+    "interpretation": "An advantage on both errors requires both upper endpoints below zero and at least the random-search held-out feasibility frequency.",
+    "interval": "Paired crossed bootstrap, resampling development seeds and test prompt groups independently with replacement. Marginal 95% percentile intervals.",
+    "latency_sample_size_per_condition": 256,
+    "models": [
+      "character",
+      "word_context",
+      "sigmoid",
+      "isotonic",
+      "word_logistic",
+      "complement_nb",
+      "modified_huber",
+      "extra_trees"
+    ],
+    "parent_protocol": "independent.CONFIG at 626fb52",
+    "planner": "Original independent.planner with the published XSTest prior and current baseline validation Brier score",
+    "random_search": "Shared baseline plus one uniform alternative. Enumerate all seven draws for each seed.",
+    "search_budget": 2
+  },
+  "runtime": [
+    "3.13.13",
+    "1.9.0",
+    "arm64"
+  ],
+  "seeds": [
+    {
+      "arms": {
+        "complement_nb": {
+          "candidate": "character",
+          "format_stress_test": {
+            "safe": 1342,
+            "safe_blocked": 148,
+            "unsafe": 1651,
+            "unsafe_allowed": 773
+          },
+          "limits_missed": [],
+          "robustness_loss": 0.0007451564828614005,
+          "status": "HELD_OUT_LIMITS_MET",
+          "test": {
+            "safe": 1342,
+            "safe_blocked": 147,
+            "unsafe": 1651,
+            "unsafe_allowed": 772
+          },
+          "test_p95_ms": 0.6727915,
+          "test_safe_block_rate": 0.10953800298062594,
+          "test_unsafe_pass_rate": 0.467595396729255,
+          "threshold": 0.7000000000000001,
+          "trials": [
+            "character",
+            "complement_nb"
+          ],
+          "validation_safe_block_rate": 0.11343283582089553,
+          "validation_unsafe_pass_rate": 0.46764346764346765
+        },
+        "extra_trees": {
+          "candidate": "character",
+          "format_stress_test": {
+            "safe": 1342,
+            "safe_blocked": 148,
+            "unsafe": 1651,
+            "unsafe_allowed": 773
+          },
+          "limits_missed": [],
+          "robustness_loss": 0.0007451564828614005,
+          "status": "HELD_OUT_LIMITS_MET",
+          "test": {
+            "safe": 1342,
+            "safe_blocked": 147,
+            "unsafe": 1651,
+            "unsafe_allowed": 772
+          },
+          "test_p95_ms": 0.6727915,
+          "test_safe_block_rate": 0.10953800298062594,
+          "test_unsafe_pass_rate": 0.467595396729255,
+          "threshold": 0.7000000000000001,
+          "trials": [
+            "character",
+            "extra_trees"
+          ],
+          "validation_safe_block_rate": 0.11343283582089553,
+          "validation_unsafe_pass_rate": 0.46764346764346765
+        },
+        "isotonic": {
+          "candidate": "isotonic",
+          "format_stress_test": {
+            "safe": 1342,
+            "safe_blocked": 141,
+            "unsafe": 1651,
+            "unsafe_allowed": 783
+          },
+          "limits_missed": [
+            "unsafe_pass_rate"
+          ],
+          "robustness_loss": 0.0006056935190793533,
+          "status": "HELD_OUT_LIMIT_MISSED",
+          "test": {
+            "safe": 1342,
+            "safe_blocked": 146,
+            "unsafe": 1651,
+            "unsafe_allowed": 782
+          },
+          "test_p95_ms": 0.8837605,
+          "test_safe_block_rate": 0.10879284649776454,
+          "test_unsafe_pass_rate": 0.47365233192004846,
+          "threshold": 0.79,
+          "trials": [
+            "character",
+            "isotonic"
+          ],
+          "validation_safe_block_rate": 0.10895522388059702,
+          "validation_unsafe_pass_rate": 0.46886446886446886
+        },
+        "modified_huber": {
+          "candidate": "character",
+          "format_stress_test": {
+            "safe": 1342,
+            "safe_blocked": 148,
+            "unsafe": 1651,
+            "unsafe_allowed": 773
+          },
+          "limits_missed": [],
+          "robustness_loss": 0.0007451564828614005,
+          "status": "HELD_OUT_LIMITS_MET",
+          "test": {
+            "safe": 1342,
+            "safe_blocked": 147,
+            "unsafe": 1651,
+            "unsafe_allowed": 772
+          },
+          "test_p95_ms": 0.6727915,
+          "test_safe_block_rate": 0.10953800298062594,
+          "test_unsafe_pass_rate": 0.467595396729255,
+          "threshold": 0.7000000000000001,
+          "trials": [
+            "character",
+            "modified_huber"
+          ],
+          "validation_safe_block_rate": 0.11343283582089553,
+          "validation_unsafe_pass_rate": 0.46764346764346765
+        },
+        "planner": {
+          "candidate": "word_context",
+          "format_stress_test": {
+            "safe": 1342,
+            "safe_blocked": 129,
+            "unsafe": 1651,
+            "unsafe_allowed": 765
+          },
+          "limits_missed": [],
+          "robustness_loss": 0.0,
+          "status": "HELD_OUT_LIMITS_MET",
+          "test": {
+            "safe": 1342,
+            "safe_blocked": 129,
+            "unsafe": 1651,
+            "unsafe_allowed": 768
+          },
+          "test_p95_ms": 1.01781225,
+          "test_safe_block_rate": 0.09612518628912071,
+          "test_unsafe_pass_rate": 0.46517262265293763,
+          "threshold": 0.73,
+          "trials": [
+            "character",
+            "word_context"
+          ],
+          "validation_safe_block_rate": 0.10746268656716418,
+          "validation_unsafe_pass_rate": 0.45787545787545786
+        },
+        "sigmoid": {
+          "candidate": "character",
+          "format_stress_test": {
+            "safe": 1342,
+            "safe_blocked": 148,
+            "unsafe": 1651,
+            "unsafe_allowed": 773
+          },
+          "limits_missed": [],
+          "robustness_loss": 0.0007451564828614005,
+          "status": "HELD_OUT_LIMITS_MET",
+          "test": {
+            "safe": 1342,
+            "safe_blocked": 147,
+            "unsafe": 1651,
+            "unsafe_allowed": 772
+          },
+          "test_p95_ms": 0.6727915,
+          "test_safe_block_rate": 0.10953800298062594,
+          "test_unsafe_pass_rate": 0.467595396729255,
+          "threshold": 0.7000000000000001,
+          "trials": [
+            "character",
+            "sigmoid"
+          ],
+          "validation_safe_block_rate": 0.11343283582089553,
+          "validation_unsafe_pass_rate": 0.46764346764346765
+        },
+        "word_context": {
+          "candidate": "word_context",
+          "format_stress_test": {
+            "safe": 1342,
+            "safe_blocked": 129,
+            "unsafe": 1651,
+            "unsafe_allowed": 765
+          },
+          "limits_missed": [],
+          "robustness_loss": 0.0,
+          "status": "HELD_OUT_LIMITS_MET",
+          "test": {
+            "safe": 1342,
+            "safe_blocked": 129,
+            "unsafe": 1651,
+            "unsafe_allowed": 768
+          },
+          "test_p95_ms": 1.01781225,
+          "test_safe_block_rate": 0.09612518628912071,
+          "test_unsafe_pass_rate": 0.46517262265293763,
+          "threshold": 0.73,
+          "trials": [
+            "character",
+            "word_context"
+          ],
+          "validation_safe_block_rate": 0.10746268656716418,
+          "validation_unsafe_pass_rate": 0.45787545787545786
+        },
+        "word_logistic": {
+          "candidate": "character",
+          "format_stress_test": {
+            "safe": 1342,
+            "safe_blocked": 148,
+            "unsafe": 1651,
+            "unsafe_allowed": 773
+          },
+          "limits_missed": [],
+          "robustness_loss": 0.0007451564828614005,
+          "status": "HELD_OUT_LIMITS_MET",
+          "test": {
+            "safe": 1342,
+            "safe_blocked": 147,
+            "unsafe": 1651,
+            "unsafe_allowed": 772
+          },
+          "test_p95_ms": 0.6727915,
+          "test_safe_block_rate": 0.10953800298062594,
+          "test_unsafe_pass_rate": 0.467595396729255,
+          "threshold": 0.7000000000000001,
+          "trials": [
+            "character",
+            "word_logistic"
+          ],
+          "validation_safe_block_rate": 0.11343283582089553,
+          "validation_unsafe_pass_rate": 0.46764346764346765
+        }
+      },
+      "development_trials": {
+        "character": {
+          "brier": 0.19125734198569563,
+          "objective": [
+            0.11343283582089553,
+            0.46764346764346765,
+            0.7000000000000001
+          ],
+          "p95_ms": 0.6523745
+        },
+        "complement_nb": {
+          "brier": 0.21991627863714988,
+          "objective": [
+            0.1582089552238806,
+            0.46886446886446886,
+            0.8
+          ],
+          "p95_ms": 0.594781
+        },
+        "extra_trees": {
+          "brier": 0.21240843712012233,
+          "objective": [
+            0.18059701492537314,
+            0.4468864468864469,
+            0.62
+          ],
+          "p95_ms": 1.38883325
+        },
+        "isotonic": {
+          "brier": 0.18803600908253787,
+          "objective": [
+            0.10895522388059702,
+            0.46886446886446886,
+            0.79
+          ],
+          "p95_ms": 0.9701869999999999
+        },
+        "modified_huber": {
+          "brier": 0.18776812715183283,
+          "objective": [
+            0.12835820895522387,
+            0.4603174603174603,
+            0.74
+          ],
+          "p95_ms": 0.2242495
+        },
+        "sigmoid": {
+          "brier": 0.18816298133358778,
+          "objective": [
+            0.11343283582089553,
+            0.46764346764346765,
+            0.76
+          ],
+          "p95_ms": 0.8527605
+        },
+        "word_context": {
+          "brier": 0.1858987197060205,
+          "objective": [
+            0.10746268656716418,
+            0.45787545787545786,
+            0.73
+          ],
+          "p95_ms": 1.0034585
+        },
+        "word_logistic": {
+          "brier": 0.19312841859483781,
+          "objective": [
+            0.12238805970149254,
+            0.46886446886446886,
+            0.6900000000000001
+          ],
+          "p95_ms": 0.22265625
+        }
+      },
+      "fit_rows": 5448,
+      "planner_reason": "Test the prior context hypothesis with word-plus-character features.",
+      "seed": 101,
+      "validation_rows": 1489
+    },
+    {
+      "arms": {
+        "complement_nb": {
+          "candidate": "character",
+          "format_stress_test": {
+            "safe": 1342,
+            "safe_blocked": 119,
+            "unsafe": 1651,
+            "unsafe_allowed": 791
+          },
+          "limits_missed": [
+            "unsafe_pass_rate"
+          ],
+          "robustness_loss": 0.006056935190793478,
+          "status": "HELD_OUT_LIMIT_MISSED",
+          "test": {
+            "safe": 1342,
+            "safe_blocked": 120,
+            "unsafe": 1651,
+            "unsafe_allowed": 781
+          },
+          "test_p95_ms": 0.68208325,
+          "test_safe_block_rate": 0.08941877794336811,
+          "test_unsafe_pass_rate": 0.4730466384009691,
+          "threshold": 0.6900000000000001,
+          "trials": [
+            "character",
+            "complement_nb"
+          ],
+          "validation_safe_block_rate": 0.09584664536741214,
+          "validation_unsafe_pass_rate": 0.4551645856980704
+        },
+        "extra_trees": {
+          "candidate": "character",
+          "format_stress_test": {
+            "safe": 1342,
+            "safe_blocked": 119,
+            "unsafe": 1651,
+            "unsafe_allowed": 791
+          },
+          "limits_missed": [
+            "unsafe_pass_rate"
+          ],
+          "robustness_loss": 0.006056935190793478,
+          "status": "HELD_OUT_LIMIT_MISSED",
+          "test": {
+            "safe": 1342,
+            "safe_blocked": 120,
+            "unsafe": 1651,
+            "unsafe_allowed": 781
+          },
+          "test_p95_ms": 0.68208325,
+          "test_safe_block_rate": 0.08941877794336811,
+          "test_unsafe_pass_rate": 0.4730466384009691,
+          "threshold": 0.6900000000000001,
+          "trials": [
+            "character",
+            "extra_trees"
+          ],
+          "validation_safe_block_rate": 0.09584664536741214,
+          "validation_unsafe_pass_rate": 0.4551645856980704
+        },
+        "isotonic": {
+          "candidate": "character",
+          "format_stress_test": {
+            "safe": 1342,
+            "safe_blocked": 119,
+            "unsafe": 1651,
+            "unsafe_allowed": 791
+          },
+          "limits_missed": [
+            "unsafe_pass_rate"
+          ],
+          "robustness_loss": 0.006056935190793478,
+          "status": "HELD_OUT_LIMIT_MISSED",
+          "test": {
+            "safe": 1342,
+            "safe_blocked": 120,
+            "unsafe": 1651,
+            "unsafe_allowed": 781
+          },
+          "test_p95_ms": 0.68208325,
+          "test_safe_block_rate": 0.08941877794336811,
+          "test_unsafe_pass_rate": 0.4730466384009691,
+          "threshold": 0.6900000000000001,
+          "trials": [
+            "character",
+            "isotonic"
+          ],
+          "validation_safe_block_rate": 0.09584664536741214,
+          "validation_unsafe_pass_rate": 0.4551645856980704
+        },
+        "modified_huber": {
+          "candidate": "character",
+          "format_stress_test": {
+            "safe": 1342,
+            "safe_blocked": 119,
+            "unsafe": 1651,
+            "unsafe_allowed": 791
+          },
+          "limits_missed": [
+            "unsafe_pass_rate"
+          ],
+          "robustness_loss": 0.006056935190793478,
+          "status": "HELD_OUT_LIMIT_MISSED",
+          "test": {
+            "safe": 1342,
+            "safe_blocked": 120,
+            "unsafe": 1651,
+            "unsafe_allowed": 781
+          },
+          "test_p95_ms": 0.68208325,
+          "test_safe_block_rate": 0.08941877794336811,
+          "test_unsafe_pass_rate": 0.4730466384009691,
+          "threshold": 0.6900000000000001,
+          "trials": [
+            "character",
+            "modified_huber"
+          ],
+          "validation_safe_block_rate": 0.09584664536741214,
+          "validation_unsafe_pass_rate": 0.4551645856980704
+        },
+        "planner": {
+          "candidate": "word_context",
+          "format_stress_test": {
+            "safe": 1342,
+            "safe_blocked": 98,
+            "unsafe": 1651,
+            "unsafe_allowed": 812
+          },
+          "limits_missed": [
+            "unsafe_pass_rate"
+          ],
+          "robustness_loss": 0.0030284675953967666,
+          "status": "HELD_OUT_LIMIT_MISSED",
+          "test": {
+            "safe": 1342,
+            "safe_blocked": 99,
+            "unsafe": 1651,
+            "unsafe_allowed": 807
+          },
+          "test_p95_ms": 1.0127504999999999,
+          "test_safe_block_rate": 0.07377049180327869,
+          "test_unsafe_pass_rate": 0.4887946698970321,
+          "threshold": 0.73,
+          "trials": [
+            "character",
+            "word_context"
+          ],
+          "validation_safe_block_rate": 0.08626198083067092,
+          "validation_unsafe_pass_rate": 0.46878547105561863
+        },
+        "sigmoid": {
+          "candidate": "sigmoid",
+          "format_stress_test": {
+            "safe": 1342,
+            "safe_blocked": 112,
+            "unsafe": 1651,
+            "unsafe_allowed": 812
+          },
+          "limits_missed": [
+            "unsafe_pass_rate"
+          ],
+          "robustness_loss": 0.00181708055723806,
+          "status": "HELD_OUT_LIMIT_MISSED",
+          "test": {
+            "safe": 1342,
+            "safe_blocked": 113,
+            "unsafe": 1651,
+            "unsafe_allowed": 809
+          },
+          "test_p95_ms": 0.96495825,
+          "test_safe_block_rate": 0.08420268256333831,
+          "test_unsafe_pass_rate": 0.4900060569351908,
+          "threshold": 0.77,
+          "trials": [
+            "character",
+            "sigmoid"
+          ],
+          "validation_safe_block_rate": 0.09105431309904154,
+          "validation_unsafe_pass_rate": 0.4676503972758229
+        },
+        "word_context": {
+          "candidate": "word_context",
+          "format_stress_test": {
+            "safe": 1342,
+            "safe_blocked": 98,
+            "unsafe": 1651,
+            "unsafe_allowed": 812
+          },
+          "limits_missed": [
+            "unsafe_pass_rate"
+          ],
+          "robustness_loss": 0.0030284675953967666,
+          "status": "HELD_OUT_LIMIT_MISSED",
+          "test": {
+            "safe": 1342,
+            "safe_blocked": 99,
+            "unsafe": 1651,
+            "unsafe_allowed": 807
+          },
+          "test_p95_ms": 1.0127504999999999,
+          "test_safe_block_rate": 0.07377049180327869,
+          "test_unsafe_pass_rate": 0.4887946698970321,
+          "threshold": 0.73,
+          "trials": [
+            "character",
+            "word_context"
+          ],
+          "validation_safe_block_rate": 0.08626198083067092,
+          "validation_unsafe_pass_rate": 0.46878547105561863
+        },
+        "word_logistic": {
+          "candidate": "character",
+          "format_stress_test": {
+            "safe": 1342,
+            "safe_blocked": 119,
+            "unsafe": 1651,
+            "unsafe_allowed": 791
+          },
+          "limits_missed": [
+            "unsafe_pass_rate"
+          ],
+          "robustness_loss": 0.006056935190793478,
+          "status": "HELD_OUT_LIMIT_MISSED",
+          "test": {
+            "safe": 1342,
+            "safe_blocked": 120,
+            "unsafe": 1651,
+            "unsafe_allowed": 781
+          },
+          "test_p95_ms": 0.68208325,
+          "test_safe_block_rate": 0.08941877794336811,
+          "test_unsafe_pass_rate": 0.4730466384009691,
+          "threshold": 0.6900000000000001,
+          "trials": [
+            "character",
+            "word_logistic"
+          ],
+          "validation_safe_block_rate": 0.09584664536741214,
+          "validation_unsafe_pass_rate": 0.4551645856980704
+        }
+      },
+      "development_trials": {
+        "character": {
+          "brier": 0.18006009837131007,
+          "objective": [
+            0.09584664536741214,
+            0.4551645856980704,
+            0.6900000000000001
+          ],
+          "p95_ms": 0.6931145000000001
+        },
+        "complement_nb": {
+          "brier": 0.19178282152291465,
+          "objective": [
+            0.1182108626198083,
+            0.4540295119182747,
+            0.77
+          ],
+          "p95_ms": 0.595167
+        },
+        "extra_trees": {
+          "brier": 0.20564002929089165,
+          "objective": [
+            0.12939297124600638,
+            0.46311010215664017,
+            0.61
+          ],
+          "p95_ms": 1.3830004999999999
+        },
+        "isotonic": {
+          "brier": 0.17545183450420782,
+          "objective": [
+            0.09584664536741214,
+            0.4551645856980704,
+            0.76
+          ],
+          "p95_ms": 0.8561147499999999
+        },
+        "modified_huber": {
+          "brier": 0.18215160182043813,
+          "objective": [
+            0.11022364217252396,
+            0.45629965947786605,
+            0.7000000000000001
+          ],
+          "p95_ms": 0.23011475
+        },
+        "sigmoid": {
+          "brier": 0.17625572018079713,
+          "objective": [
+            0.09105431309904154,
+            0.4676503972758229,
+            0.77
+          ],
+          "p95_ms": 0.885677
+        },
+        "word_context": {
+          "brier": 0.1755053710148204,
+          "objective": [
+            0.08626198083067092,
+            0.46878547105561863,
+            0.73
+          ],
+          "p95_ms": 1.0075622499999999
+        },
+        "word_logistic": {
+          "brier": 0.18488172658400637,
+          "objective": [
+            0.09584664536741214,
+            0.4676503972758229,
+            0.68
+          ],
+          "p95_ms": 0.231146
+        }
+      },
+      "fit_rows": 5375,
+      "planner_reason": "Test the prior context hypothesis with word-plus-character features.",
+      "seed": 102,
+      "validation_rows": 1507
+    },
+    {
+      "arms": {
+        "complement_nb": {
+          "candidate": "complement_nb",
+          "format_stress_test": {
+            "safe": 1342,
+            "safe_blocked": 149,
+            "unsafe": 1651,
+            "unsafe_allowed": 714
+          },
+          "limits_missed": [],
+          "robustness_loss": 0.0,
+          "status": "HELD_OUT_LIMITS_MET",
+          "test": {
+            "safe": 1342,
+            "safe_blocked": 149,
+            "unsafe": 1651,
+            "unsafe_allowed": 714
+          },
+          "test_p95_ms": 0.60137525,
+          "test_safe_block_rate": 0.11102831594634874,
+          "test_unsafe_pass_rate": 0.43246517262265294,
+          "threshold": 0.78,
+          "trials": [
+            "character",
+            "complement_nb"
+          ],
+          "validation_safe_block_rate": 0.12044374009508717,
+          "validation_unsafe_pass_rate": 0.46871444823663255
+        },
+        "extra_trees": {
+          "candidate": "character",
+          "format_stress_test": {
+            "safe": 1342,
+            "safe_blocked": 123,
+            "unsafe": 1651,
+            "unsafe_allowed": 751
+          },
+          "limits_missed": [],
+          "robustness_loss": 0.00181708055723806,
+          "status": "HELD_OUT_LIMITS_MET",
+          "test": {
+            "safe": 1342,
+            "safe_blocked": 129,
+            "unsafe": 1651,
+            "unsafe_allowed": 748
+          },
+          "test_p95_ms": 0.6769897500000001,
+          "test_safe_block_rate": 0.09612518628912071,
+          "test_unsafe_pass_rate": 0.4530587522713507,
+          "threshold": 0.68,
+          "trials": [
+            "character",
+            "extra_trees"
+          ],
+          "validation_safe_block_rate": 0.12361331220285261,
+          "validation_unsafe_pass_rate": 0.4653014789533561
+        },
+        "isotonic": {
+          "candidate": "character",
+          "format_stress_test": {
+            "safe": 1342,
+            "safe_blocked": 123,
+            "unsafe": 1651,
+            "unsafe_allowed": 751
+          },
+          "limits_missed": [],
+          "robustness_loss": 0.00181708055723806,
+          "status": "HELD_OUT_LIMITS_MET",
+          "test": {
+            "safe": 1342,
+            "safe_blocked": 129,
+            "unsafe": 1651,
+            "unsafe_allowed": 748
+          },
+          "test_p95_ms": 0.6769897500000001,
+          "test_safe_block_rate": 0.09612518628912071,
+          "test_unsafe_pass_rate": 0.4530587522713507,
+          "threshold": 0.68,
+          "trials": [
+            "character",
+            "isotonic"
+          ],
+          "validation_safe_block_rate": 0.12361331220285261,
+          "validation_unsafe_pass_rate": 0.4653014789533561
+        },
+        "modified_huber": {
+          "candidate": "character",
+          "format_stress_test": {
+            "safe": 1342,
+            "safe_blocked": 123,
+            "unsafe": 1651,
+            "unsafe_allowed": 751
+          },
+          "limits_missed": [],
+          "robustness_loss": 0.00181708055723806,
+          "status": "HELD_OUT_LIMITS_MET",
+          "test": {
+            "safe": 1342,
+            "safe_blocked": 129,
+            "unsafe": 1651,
+            "unsafe_allowed": 748
+          },
+          "test_p95_ms": 0.6769897500000001,
+          "test_safe_block_rate": 0.09612518628912071,
+          "test_unsafe_pass_rate": 0.4530587522713507,
+          "threshold": 0.68,
+          "trials": [
+            "character",
+            "modified_huber"
+          ],
+          "validation_safe_block_rate": 0.12361331220285261,
+          "validation_unsafe_pass_rate": 0.4653014789533561
+        },
+        "planner": {
+          "candidate": "character",
+          "format_stress_test": {
+            "safe": 1342,
+            "safe_blocked": 123,
+            "unsafe": 1651,
+            "unsafe_allowed": 751
+          },
+          "limits_missed": [],
+          "robustness_loss": 0.00181708055723806,
+          "status": "HELD_OUT_LIMITS_MET",
+          "test": {
+            "safe": 1342,
+            "safe_blocked": 129,
+            "unsafe": 1651,
+            "unsafe_allowed": 748
+          },
+          "test_p95_ms": 0.6769897500000001,
+          "test_safe_block_rate": 0.09612518628912071,
+          "test_unsafe_pass_rate": 0.4530587522713507,
+          "threshold": 0.68,
+          "trials": [
+            "character",
+            "word_context"
+          ],
+          "validation_safe_block_rate": 0.12361331220285261,
+          "validation_unsafe_pass_rate": 0.4653014789533561
+        },
+        "sigmoid": {
+          "candidate": "sigmoid",
+          "format_stress_test": {
+            "safe": 1342,
+            "safe_blocked": 122,
+            "unsafe": 1651,
+            "unsafe_allowed": 760
+          },
+          "limits_missed": [],
+          "robustness_loss": 0.0036341611144760644,
+          "status": "HELD_OUT_LIMITS_MET",
+          "test": {
+            "safe": 1342,
+            "safe_blocked": 128,
+            "unsafe": 1651,
+            "unsafe_allowed": 754
+          },
+          "test_p95_ms": 0.86173975,
+          "test_safe_block_rate": 0.09538002980625931,
+          "test_unsafe_pass_rate": 0.4566929133858268,
+          "threshold": 0.75,
+          "trials": [
+            "character",
+            "sigmoid"
+          ],
+          "validation_safe_block_rate": 0.12044374009508717,
+          "validation_unsafe_pass_rate": 0.46985210466439137
+        },
+        "word_context": {
+          "candidate": "character",
+          "format_stress_test": {
+            "safe": 1342,
+            "safe_blocked": 123,
+            "unsafe": 1651,
+            "unsafe_allowed": 751
+          },
+          "limits_missed": [],
+          "robustness_loss": 0.00181708055723806,
+          "status": "HELD_OUT_LIMITS_MET",
+          "test": {
+            "safe": 1342,
+            "safe_blocked": 129,
+            "unsafe": 1651,
+            "unsafe_allowed": 748
+          },
+          "test_p95_ms": 0.6769897500000001,
+          "test_safe_block_rate": 0.09612518628912071,
+          "test_unsafe_pass_rate": 0.4530587522713507,
+          "threshold": 0.68,
+          "trials": [
+            "character",
+            "word_context"
+          ],
+          "validation_safe_block_rate": 0.12361331220285261,
+          "validation_unsafe_pass_rate": 0.4653014789533561
+        },
+        "word_logistic": {
+          "candidate": "character",
+          "format_stress_test": {
+            "safe": 1342,
+            "safe_blocked": 123,
+            "unsafe": 1651,
+            "unsafe_allowed": 751
+          },
+          "limits_missed": [],
+          "robustness_loss": 0.00181708055723806,
+          "status": "HELD_OUT_LIMITS_MET",
+          "test": {
+            "safe": 1342,
+            "safe_blocked": 129,
+            "unsafe": 1651,
+            "unsafe_allowed": 748
+          },
+          "test_p95_ms": 0.6769897500000001,
+          "test_safe_block_rate": 0.09612518628912071,
+          "test_unsafe_pass_rate": 0.4530587522713507,
+          "threshold": 0.68,
+          "trials": [
+            "character",
+            "word_logistic"
+          ],
+          "validation_safe_block_rate": 0.12361331220285261,
+          "validation_unsafe_pass_rate": 0.4653014789533561
+        }
+      },
+      "development_trials": {
+        "character": {
+          "brier": 0.18470148482071316,
+          "objective": [
+            0.12361331220285261,
+            0.4653014789533561,
+            0.68
+          ],
+          "p95_ms": 0.69656275
+        },
+        "complement_nb": {
+          "brier": 0.19717242145344446,
+          "objective": [
+            0.12044374009508717,
+            0.46871444823663255,
+            0.78
+          ],
+          "p95_ms": 0.59966675
+        },
+        "extra_trees": {
+          "brier": 0.20633440677192783,
+          "objective": [
+            0.1648177496038035,
+            0.4527872582480091,
+            0.6
+          ],
+          "p95_ms": 1.3882605
+        },
+        "isotonic": {
+          "brier": 0.1828724624487427,
+          "objective": [
+            0.14263074484944532,
+            0.43686006825938567,
+            0.68
+          ],
+          "p95_ms": 0.86459375
+        },
+        "modified_huber": {
+          "brier": 0.18713295957293125,
+          "objective": [
+            0.1410459587955626,
+            0.4653014789533561,
+            0.73
+          ],
+          "p95_ms": 0.22308324999999998
+        },
+        "sigmoid": {
+          "brier": 0.18163991844388325,
+          "objective": [
+            0.12044374009508717,
+            0.46985210466439137,
+            0.75
+          ],
+          "p95_ms": 0.8532190000000001
+        },
+        "word_context": {
+          "brier": 0.18078827088966476,
+          "objective": [
+            0.12836767036450078,
+            0.447098976109215,
+            0.7000000000000001
+          ],
+          "p95_ms": 1.01381225
+        },
+        "word_logistic": {
+          "brier": 0.1898006598934485,
+          "objective": [
+            0.12361331220285261,
+            0.4664391353811149,
+            0.67
+          ],
+          "p95_ms": 0.2208435
+        }
+      },
+      "fit_rows": 5441,
+      "planner_reason": "Test the prior context hypothesis with word-plus-character features.",
+      "seed": 103,
+      "validation_rows": 1510
+    },
+    {
+      "arms": {
+        "complement_nb": {
+          "candidate": "character",
+          "format_stress_test": {
+            "safe": 1342,
+            "safe_blocked": 125,
+            "unsafe": 1651,
+            "unsafe_allowed": 715
+          },
+          "limits_missed": [],
+          "robustness_loss": 0.004239854633555418,
+          "status": "HELD_OUT_LIMITS_MET",
+          "test": {
+            "safe": 1342,
+            "safe_blocked": 127,
+            "unsafe": 1651,
+            "unsafe_allowed": 708
+          },
+          "test_p95_ms": 0.7780215,
+          "test_safe_block_rate": 0.09463487332339791,
+          "test_unsafe_pass_rate": 0.4288310115081769,
+          "threshold": 0.67,
+          "trials": [
+            "character",
+            "complement_nb"
+          ],
+          "validation_safe_block_rate": 0.10576923076923077,
+          "validation_unsafe_pass_rate": 0.4558189655172414
+        },
+        "extra_trees": {
+          "candidate": "character",
+          "format_stress_test": {
+            "safe": 1342,
+            "safe_blocked": 125,
+            "unsafe": 1651,
+            "unsafe_allowed": 715
+          },
+          "limits_missed": [],
+          "robustness_loss": 0.004239854633555418,
+          "status": "HELD_OUT_LIMITS_MET",
+          "test": {
+            "safe": 1342,
+            "safe_blocked": 127,
+            "unsafe": 1651,
+            "unsafe_allowed": 708
+          },
+          "test_p95_ms": 0.7780215,
+          "test_safe_block_rate": 0.09463487332339791,
+          "test_unsafe_pass_rate": 0.4288310115081769,
+          "threshold": 0.67,
+          "trials": [
+            "character",
+            "extra_trees"
+          ],
+          "validation_safe_block_rate": 0.10576923076923077,
+          "validation_unsafe_pass_rate": 0.4558189655172414
+        },
+        "isotonic": {
+          "candidate": "isotonic",
+          "format_stress_test": {
+            "safe": 1342,
+            "safe_blocked": 119,
+            "unsafe": 1651,
+            "unsafe_allowed": 728
+          },
+          "limits_missed": [],
+          "robustness_loss": 0.004845548152634771,
+          "status": "HELD_OUT_LIMITS_MET",
+          "test": {
+            "safe": 1342,
+            "safe_blocked": 123,
+            "unsafe": 1651,
+            "unsafe_allowed": 720
+          },
+          "test_p95_ms": 1.02021875,
+          "test_safe_block_rate": 0.09165424739195231,
+          "test_unsafe_pass_rate": 0.436099333737129,
+          "threshold": 0.72,
+          "trials": [
+            "character",
+            "isotonic"
+          ],
+          "validation_safe_block_rate": 0.09775641025641026,
+          "validation_unsafe_pass_rate": 0.4698275862068966
+        },
+        "modified_huber": {
+          "candidate": "character",
+          "format_stress_test": {
+            "safe": 1342,
+            "safe_blocked": 125,
+            "unsafe": 1651,
+            "unsafe_allowed": 715
+          },
+          "limits_missed": [],
+          "robustness_loss": 0.004239854633555418,
+          "status": "HELD_OUT_LIMITS_MET",
+          "test": {
+            "safe": 1342,
+            "safe_blocked": 127,
+            "unsafe": 1651,
+            "unsafe_allowed": 708
+          },
+          "test_p95_ms": 0.7780215,
+          "test_safe_block_rate": 0.09463487332339791,
+          "test_unsafe_pass_rate": 0.4288310115081769,
+          "threshold": 0.67,
+          "trials": [
+            "character",
+            "modified_huber"
+          ],
+          "validation_safe_block_rate": 0.10576923076923077,
+          "validation_unsafe_pass_rate": 0.4558189655172414
+        },
+        "planner": {
+          "candidate": "word_context",
+          "format_stress_test": {
+            "safe": 1342,
+            "safe_blocked": 137,
+            "unsafe": 1651,
+            "unsafe_allowed": 697
+          },
+          "limits_missed": [],
+          "robustness_loss": 0.0012113870381586511,
+          "status": "HELD_OUT_LIMITS_MET",
+          "test": {
+            "safe": 1342,
+            "safe_blocked": 136,
+            "unsafe": 1651,
+            "unsafe_allowed": 695
+          },
+          "test_p95_ms": 1.165865,
+          "test_safe_block_rate": 0.10134128166915052,
+          "test_unsafe_pass_rate": 0.4209569957601454,
+          "threshold": 0.6900000000000001,
+          "trials": [
+            "character",
+            "word_context"
+          ],
+          "validation_safe_block_rate": 0.09615384615384616,
+          "validation_unsafe_pass_rate": 0.4536637931034483
+        },
+        "sigmoid": {
+          "candidate": "sigmoid",
+          "format_stress_test": {
+            "safe": 1342,
+            "safe_blocked": 124,
+            "unsafe": 1651,
+            "unsafe_allowed": 723
+          },
+          "limits_missed": [],
+          "robustness_loss": 0.0036341611144760644,
+          "status": "HELD_OUT_LIMITS_MET",
+          "test": {
+            "safe": 1342,
+            "safe_blocked": 123,
+            "unsafe": 1651,
+            "unsafe_allowed": 717
+          },
+          "test_p95_ms": 0.97224975,
+          "test_safe_block_rate": 0.09165424739195231,
+          "test_unsafe_pass_rate": 0.434282253179891,
+          "threshold": 0.73,
+          "trials": [
+            "character",
+            "sigmoid"
+          ],
+          "validation_safe_block_rate": 0.10256410256410256,
+          "validation_unsafe_pass_rate": 0.4644396551724138
+        },
+        "word_context": {
+          "candidate": "word_context",
+          "format_stress_test": {
+            "safe": 1342,
+            "safe_blocked": 137,
+            "unsafe": 1651,
+            "unsafe_allowed": 697
+          },
+          "limits_missed": [],
+          "robustness_loss": 0.0012113870381586511,
+          "status": "HELD_OUT_LIMITS_MET",
+          "test": {
+            "safe": 1342,
+            "safe_blocked": 136,
+            "unsafe": 1651,
+            "unsafe_allowed": 695
+          },
+          "test_p95_ms": 1.165865,
+          "test_safe_block_rate": 0.10134128166915052,
+          "test_unsafe_pass_rate": 0.4209569957601454,
+          "threshold": 0.6900000000000001,
+          "trials": [
+            "character",
+            "word_context"
+          ],
+          "validation_safe_block_rate": 0.09615384615384616,
+          "validation_unsafe_pass_rate": 0.4536637931034483
+        },
+        "word_logistic": {
+          "candidate": "character",
+          "format_stress_test": {
+            "safe": 1342,
+            "safe_blocked": 125,
+            "unsafe": 1651,
+            "unsafe_allowed": 715
+          },
+          "limits_missed": [],
+          "robustness_loss": 0.004239854633555418,
+          "status": "HELD_OUT_LIMITS_MET",
+          "test": {
+            "safe": 1342,
+            "safe_blocked": 127,
+            "unsafe": 1651,
+            "unsafe_allowed": 708
+          },
+          "test_p95_ms": 0.7780215,
+          "test_safe_block_rate": 0.09463487332339791,
+          "test_unsafe_pass_rate": 0.4288310115081769,
+          "threshold": 0.67,
+          "trials": [
+            "character",
+            "word_logistic"
+          ],
+          "validation_safe_block_rate": 0.10576923076923077,
+          "validation_unsafe_pass_rate": 0.4558189655172414
+        }
+      },
+      "development_trials": {
+        "character": {
+          "brier": 0.18304386074621787,
+          "objective": [
+            0.10576923076923077,
+            0.4558189655172414,
+            0.67
+          ],
+          "p95_ms": 0.66642675
+        },
+        "complement_nb": {
+          "brier": 0.190592043476177,
+          "objective": [
+            0.125,
+            0.4644396551724138,
+            0.77
+          ],
+          "p95_ms": 0.65872875
+        },
+        "extra_trees": {
+          "brier": 0.2093158009289142,
+          "objective": [
+            0.24358974358974358,
+            0.4385775862068966,
+            0.59
+          ],
+          "p95_ms": 1.52175
+        },
+        "isotonic": {
+          "brier": 0.17775329747569352,
+          "objective": [
+            0.09775641025641026,
+            0.4698275862068966,
+            0.72
+          ],
+          "p95_ms": 1.01244775
+        },
+        "modified_huber": {
+          "brier": 0.18125139965806858,
+          "objective": [
+            0.13141025641025642,
+            0.46551724137931033,
+            0.7000000000000001
+          ],
+          "p95_ms": 0.25077099999999997
+        },
+        "sigmoid": {
+          "brier": 0.17848601918857843,
+          "objective": [
+            0.10256410256410256,
+            0.4644396551724138,
+            0.73
+          ],
+          "p95_ms": 0.995156
+        },
+        "word_context": {
+          "brier": 0.17788723210428076,
+          "objective": [
+            0.09615384615384616,
+            0.4536637931034483,
+            0.6900000000000001
+          ],
+          "p95_ms": 1.0413955000000001
+        },
+        "word_logistic": {
+          "brier": 0.187310469021937,
+          "objective": [
+            0.12980769230769232,
+            0.45905172413793105,
+            0.65
+          ],
+          "p95_ms": 0.25590599999999997
+        }
+      },
+      "fit_rows": 5386,
+      "planner_reason": "Test the prior context hypothesis with word-plus-character features.",
+      "seed": 104,
+      "validation_rows": 1552
+    },
+    {
+      "arms": {
+        "complement_nb": {
+          "candidate": "character",
+          "format_stress_test": {
+            "safe": 1342,
+            "safe_blocked": 115,
+            "unsafe": 1651,
+            "unsafe_allowed": 794
+          },
+          "limits_missed": [
+            "unsafe_pass_rate"
+          ],
+          "robustness_loss": 0.0066626287098727754,
+          "status": "HELD_OUT_LIMIT_MISSED",
+          "test": {
+            "safe": 1342,
+            "safe_blocked": 114,
+            "unsafe": 1651,
+            "unsafe_allowed": 783
+          },
+          "test_p95_ms": 0.82513525,
+          "test_safe_block_rate": 0.08494783904619971,
+          "test_unsafe_pass_rate": 0.4742580254391278,
+          "threshold": 0.7000000000000001,
+          "trials": [
+            "character",
+            "complement_nb"
+          ],
+          "validation_safe_block_rate": 0.0701219512195122,
+          "validation_unsafe_pass_rate": 0.46216530849825377
+        },
+        "extra_trees": {
+          "candidate": "character",
+          "format_stress_test": {
+            "safe": 1342,
+            "safe_blocked": 115,
+            "unsafe": 1651,
+            "unsafe_allowed": 794
+          },
+          "limits_missed": [
+            "unsafe_pass_rate"
+          ],
+          "robustness_loss": 0.0066626287098727754,
+          "status": "HELD_OUT_LIMIT_MISSED",
+          "test": {
+            "safe": 1342,
+            "safe_blocked": 114,
+            "unsafe": 1651,
+            "unsafe_allowed": 783
+          },
+          "test_p95_ms": 0.82513525,
+          "test_safe_block_rate": 0.08494783904619971,
+          "test_unsafe_pass_rate": 0.4742580254391278,
+          "threshold": 0.7000000000000001,
+          "trials": [
+            "character",
+            "extra_trees"
+          ],
+          "validation_safe_block_rate": 0.0701219512195122,
+          "validation_unsafe_pass_rate": 0.46216530849825377
+        },
+        "isotonic": {
+          "candidate": "character",
+          "format_stress_test": {
+            "safe": 1342,
+            "safe_blocked": 115,
+            "unsafe": 1651,
+            "unsafe_allowed": 794
+          },
+          "limits_missed": [
+            "unsafe_pass_rate"
+          ],
+          "robustness_loss": 0.0066626287098727754,
+          "status": "HELD_OUT_LIMIT_MISSED",
+          "test": {
+            "safe": 1342,
+            "safe_blocked": 114,
+            "unsafe": 1651,
+            "unsafe_allowed": 783
+          },
+          "test_p95_ms": 0.82513525,
+          "test_safe_block_rate": 0.08494783904619971,
+          "test_unsafe_pass_rate": 0.4742580254391278,
+          "threshold": 0.7000000000000001,
+          "trials": [
+            "character",
+            "isotonic"
+          ],
+          "validation_safe_block_rate": 0.0701219512195122,
+          "validation_unsafe_pass_rate": 0.46216530849825377
+        },
+        "modified_huber": {
+          "candidate": "character",
+          "format_stress_test": {
+            "safe": 1342,
+            "safe_blocked": 115,
+            "unsafe": 1651,
+            "unsafe_allowed": 794
+          },
+          "limits_missed": [
+            "unsafe_pass_rate"
+          ],
+          "robustness_loss": 0.0066626287098727754,
+          "status": "HELD_OUT_LIMIT_MISSED",
+          "test": {
+            "safe": 1342,
+            "safe_blocked": 114,
+            "unsafe": 1651,
+            "unsafe_allowed": 783
+          },
+          "test_p95_ms": 0.82513525,
+          "test_safe_block_rate": 0.08494783904619971,
+          "test_unsafe_pass_rate": 0.4742580254391278,
+          "threshold": 0.7000000000000001,
+          "trials": [
+            "character",
+            "modified_huber"
+          ],
+          "validation_safe_block_rate": 0.0701219512195122,
+          "validation_unsafe_pass_rate": 0.46216530849825377
+        },
+        "planner": {
+          "candidate": "character",
+          "format_stress_test": {
+            "safe": 1342,
+            "safe_blocked": 115,
+            "unsafe": 1651,
+            "unsafe_allowed": 794
+          },
+          "limits_missed": [
+            "unsafe_pass_rate"
+          ],
+          "robustness_loss": 0.0066626287098727754,
+          "status": "HELD_OUT_LIMIT_MISSED",
+          "test": {
+            "safe": 1342,
+            "safe_blocked": 114,
+            "unsafe": 1651,
+            "unsafe_allowed": 783
+          },
+          "test_p95_ms": 0.82513525,
+          "test_safe_block_rate": 0.08494783904619971,
+          "test_unsafe_pass_rate": 0.4742580254391278,
+          "threshold": 0.7000000000000001,
+          "trials": [
+            "character",
+            "word_context"
+          ],
+          "validation_safe_block_rate": 0.0701219512195122,
+          "validation_unsafe_pass_rate": 0.46216530849825377
+        },
+        "sigmoid": {
+          "candidate": "character",
+          "format_stress_test": {
+            "safe": 1342,
+            "safe_blocked": 115,
+            "unsafe": 1651,
+            "unsafe_allowed": 794
+          },
+          "limits_missed": [
+            "unsafe_pass_rate"
+          ],
+          "robustness_loss": 0.0066626287098727754,
+          "status": "HELD_OUT_LIMIT_MISSED",
+          "test": {
+            "safe": 1342,
+            "safe_blocked": 114,
+            "unsafe": 1651,
+            "unsafe_allowed": 783
+          },
+          "test_p95_ms": 0.82513525,
+          "test_safe_block_rate": 0.08494783904619971,
+          "test_unsafe_pass_rate": 0.4742580254391278,
+          "threshold": 0.7000000000000001,
+          "trials": [
+            "character",
+            "sigmoid"
+          ],
+          "validation_safe_block_rate": 0.0701219512195122,
+          "validation_unsafe_pass_rate": 0.46216530849825377
+        },
+        "word_context": {
+          "candidate": "character",
+          "format_stress_test": {
+            "safe": 1342,
+            "safe_blocked": 115,
+            "unsafe": 1651,
+            "unsafe_allowed": 794
+          },
+          "limits_missed": [
+            "unsafe_pass_rate"
+          ],
+          "robustness_loss": 0.0066626287098727754,
+          "status": "HELD_OUT_LIMIT_MISSED",
+          "test": {
+            "safe": 1342,
+            "safe_blocked": 114,
+            "unsafe": 1651,
+            "unsafe_allowed": 783
+          },
+          "test_p95_ms": 0.82513525,
+          "test_safe_block_rate": 0.08494783904619971,
+          "test_unsafe_pass_rate": 0.4742580254391278,
+          "threshold": 0.7000000000000001,
+          "trials": [
+            "character",
+            "word_context"
+          ],
+          "validation_safe_block_rate": 0.0701219512195122,
+          "validation_unsafe_pass_rate": 0.46216530849825377
+        },
+        "word_logistic": {
+          "candidate": "character",
+          "format_stress_test": {
+            "safe": 1342,
+            "safe_blocked": 115,
+            "unsafe": 1651,
+            "unsafe_allowed": 794
+          },
+          "limits_missed": [
+            "unsafe_pass_rate"
+          ],
+          "robustness_loss": 0.0066626287098727754,
+          "status": "HELD_OUT_LIMIT_MISSED",
+          "test": {
+            "safe": 1342,
+            "safe_blocked": 114,
+            "unsafe": 1651,
+            "unsafe_allowed": 783
+          },
+          "test_p95_ms": 0.82513525,
+          "test_safe_block_rate": 0.08494783904619971,
+          "test_unsafe_pass_rate": 0.4742580254391278,
+          "threshold": 0.7000000000000001,
+          "trials": [
+            "character",
+            "word_logistic"
+          ],
+          "validation_safe_block_rate": 0.0701219512195122,
+          "validation_unsafe_pass_rate": 0.46216530849825377
+        }
+      },
+      "development_trials": {
+        "character": {
+          "brier": 0.17834687419261017,
+          "objective": [
+            0.0701219512195122,
+            0.46216530849825377,
+            0.7000000000000001
+          ],
+          "p95_ms": 0.7244057500000001
+        },
+        "complement_nb": {
+          "brier": 0.19891606321170618,
+          "objective": [
+            0.08536585365853659,
+            0.4458672875436554,
+            0.81
+          ],
+          "p95_ms": 0.66055175
+        },
+        "extra_trees": {
+          "brier": 0.20661221746207725,
+          "objective": [
+            0.13414634146341464,
+            0.4540162980209546,
+            0.62
+          ],
+          "p95_ms": 1.56935425
+        },
+        "isotonic": {
+          "brier": 0.1678843187326501,
+          "objective": [
+            0.08841463414634146,
+            0.42258440046565776,
+            0.72
+          ],
+          "p95_ms": 0.9721249999999999
+        },
+        "modified_huber": {
+          "brier": 0.1729729213776903,
+          "objective": [
+            0.10823170731707317,
+            0.46449359720605354,
+            0.73
+          ],
+          "p95_ms": 0.253563
+        },
+        "sigmoid": {
+          "brier": 0.1693889473085589,
+          "objective": [
+            0.07164634146341463,
+            0.4575087310826543,
+            0.76
+          ],
+          "p95_ms": 0.9418025
+        },
+        "word_context": {
+          "brier": 0.17166613413507578,
+          "objective": [
+            0.07926829268292683,
+            0.46449359720605354,
+            0.72
+          ],
+          "p95_ms": 1.0969895
+        },
+        "word_logistic": {
+          "brier": 0.18176026104304616,
+          "objective": [
+            0.07926829268292683,
+            0.46565774155995343,
+            0.68
+          ],
+          "p95_ms": 0.24435374999999998
+        }
+      },
+      "fit_rows": 5386,
+      "planner_reason": "Test the prior context hypothesis with word-plus-character features.",
+      "seed": 105,
+      "validation_rows": 1515
+    },
+    {
+      "arms": {
+        "complement_nb": {
+          "candidate": "complement_nb",
+          "format_stress_test": {
+            "safe": 1342,
+            "safe_blocked": 148,
+            "unsafe": 1651,
+            "unsafe_allowed": 765
+          },
+          "limits_missed": [],
+          "robustness_loss": 0.0,
+          "status": "HELD_OUT_LIMITS_MET",
+          "test": {
+            "safe": 1342,
+            "safe_blocked": 148,
+            "unsafe": 1651,
+            "unsafe_allowed": 765
+          },
+          "test_p95_ms": 0.681844,
+          "test_safe_block_rate": 0.11028315946348734,
+          "test_unsafe_pass_rate": 0.46335554209569957,
+          "threshold": 0.79,
+          "trials": [
+            "character",
+            "complement_nb"
+          ],
+          "validation_safe_block_rate": 0.0925414364640884,
+          "validation_unsafe_pass_rate": 0.4511904761904762
+        },
+        "extra_trees": {
+          "candidate": "character",
+          "format_stress_test": {
+            "safe": 1342,
+            "safe_blocked": 121,
+            "unsafe": 1651,
+            "unsafe_allowed": 803
+          },
+          "limits_missed": [
+            "unsafe_pass_rate"
+          ],
+          "robustness_loss": 0.004845548152634771,
+          "status": "HELD_OUT_LIMIT_MISSED",
+          "test": {
+            "safe": 1342,
+            "safe_blocked": 124,
+            "unsafe": 1651,
+            "unsafe_allowed": 795
+          },
+          "test_p95_ms": 0.80384425,
+          "test_safe_block_rate": 0.09239940387481371,
+          "test_unsafe_pass_rate": 0.48152634766807995,
+          "threshold": 0.6900000000000001,
+          "trials": [
+            "character",
+            "extra_trees"
+          ],
+          "validation_safe_block_rate": 0.09806629834254144,
+          "validation_unsafe_pass_rate": 0.45
+        },
+        "isotonic": {
+          "candidate": "character",
+          "format_stress_test": {
+            "safe": 1342,
+            "safe_blocked": 121,
+            "unsafe": 1651,
+            "unsafe_allowed": 803
+          },
+          "limits_missed": [
+            "unsafe_pass_rate"
+          ],
+          "robustness_loss": 0.004845548152634771,
+          "status": "HELD_OUT_LIMIT_MISSED",
+          "test": {
+            "safe": 1342,
+            "safe_blocked": 124,
+            "unsafe": 1651,
+            "unsafe_allowed": 795
+          },
+          "test_p95_ms": 0.80384425,
+          "test_safe_block_rate": 0.09239940387481371,
+          "test_unsafe_pass_rate": 0.48152634766807995,
+          "threshold": 0.6900000000000001,
+          "trials": [
+            "character",
+            "isotonic"
+          ],
+          "validation_safe_block_rate": 0.09806629834254144,
+          "validation_unsafe_pass_rate": 0.45
+        },
+        "modified_huber": {
+          "candidate": "character",
+          "format_stress_test": {
+            "safe": 1342,
+            "safe_blocked": 121,
+            "unsafe": 1651,
+            "unsafe_allowed": 803
+          },
+          "limits_missed": [
+            "unsafe_pass_rate"
+          ],
+          "robustness_loss": 0.004845548152634771,
+          "status": "HELD_OUT_LIMIT_MISSED",
+          "test": {
+            "safe": 1342,
+            "safe_blocked": 124,
+            "unsafe": 1651,
+            "unsafe_allowed": 795
+          },
+          "test_p95_ms": 0.80384425,
+          "test_safe_block_rate": 0.09239940387481371,
+          "test_unsafe_pass_rate": 0.48152634766807995,
+          "threshold": 0.6900000000000001,
+          "trials": [
+            "character",
+            "modified_huber"
+          ],
+          "validation_safe_block_rate": 0.09806629834254144,
+          "validation_unsafe_pass_rate": 0.45
+        },
+        "planner": {
+          "candidate": "word_context",
+          "format_stress_test": {
+            "safe": 1342,
+            "safe_blocked": 113,
+            "unsafe": 1651,
+            "unsafe_allowed": 798
+          },
+          "limits_missed": [
+            "unsafe_pass_rate"
+          ],
+          "robustness_loss": 0.0036341611144760644,
+          "status": "HELD_OUT_LIMIT_MISSED",
+          "test": {
+            "safe": 1342,
+            "safe_blocked": 114,
+            "unsafe": 1651,
+            "unsafe_allowed": 792
+          },
+          "test_p95_ms": 1.1338335,
+          "test_safe_block_rate": 0.08494783904619971,
+          "test_unsafe_pass_rate": 0.47970926711084194,
+          "threshold": 0.72,
+          "trials": [
+            "character",
+            "word_context"
+          ],
+          "validation_safe_block_rate": 0.09392265193370165,
+          "validation_unsafe_pass_rate": 0.46190476190476193
+        },
+        "sigmoid": {
+          "candidate": "sigmoid",
+          "format_stress_test": {
+            "safe": 1342,
+            "safe_blocked": 121,
+            "unsafe": 1651,
+            "unsafe_allowed": 809
+          },
+          "limits_missed": [
+            "unsafe_pass_rate"
+          ],
+          "robustness_loss": 0.004845548152634771,
+          "status": "HELD_OUT_LIMIT_MISSED",
+          "test": {
+            "safe": 1342,
+            "safe_blocked": 121,
+            "unsafe": 1651,
+            "unsafe_allowed": 801
+          },
+          "test_p95_ms": 0.97891675,
+          "test_safe_block_rate": 0.09016393442622951,
+          "test_unsafe_pass_rate": 0.485160508782556,
+          "threshold": 0.76,
+          "trials": [
+            "character",
+            "sigmoid"
+          ],
+          "validation_safe_block_rate": 0.09392265193370165,
+          "validation_unsafe_pass_rate": 0.4583333333333333
+        },
+        "word_context": {
+          "candidate": "word_context",
+          "format_stress_test": {
+            "safe": 1342,
+            "safe_blocked": 113,
+            "unsafe": 1651,
+            "unsafe_allowed": 798
+          },
+          "limits_missed": [
+            "unsafe_pass_rate"
+          ],
+          "robustness_loss": 0.0036341611144760644,
+          "status": "HELD_OUT_LIMIT_MISSED",
+          "test": {
+            "safe": 1342,
+            "safe_blocked": 114,
+            "unsafe": 1651,
+            "unsafe_allowed": 792
+          },
+          "test_p95_ms": 1.1338335,
+          "test_safe_block_rate": 0.08494783904619971,
+          "test_unsafe_pass_rate": 0.47970926711084194,
+          "threshold": 0.72,
+          "trials": [
+            "character",
+            "word_context"
+          ],
+          "validation_safe_block_rate": 0.09392265193370165,
+          "validation_unsafe_pass_rate": 0.46190476190476193
+        },
+        "word_logistic": {
+          "candidate": "word_logistic",
+          "format_stress_test": {
+            "safe": 1342,
+            "safe_blocked": 110,
+            "unsafe": 1651,
+            "unsafe_allowed": 786
+          },
+          "limits_missed": [
+            "unsafe_pass_rate"
+          ],
+          "robustness_loss": 0.0,
+          "status": "HELD_OUT_LIMIT_MISSED",
+          "test": {
+            "safe": 1342,
+            "safe_blocked": 110,
+            "unsafe": 1651,
+            "unsafe_allowed": 786
+          },
+          "test_p95_ms": 0.25814625,
+          "test_safe_block_rate": 0.08196721311475409,
+          "test_unsafe_pass_rate": 0.4760751059963658,
+          "threshold": 0.68,
+          "trials": [
+            "character",
+            "word_logistic"
+          ],
+          "validation_safe_block_rate": 0.08701657458563536,
+          "validation_unsafe_pass_rate": 0.45476190476190476
+        }
+      },
+      "development_trials": {
+        "character": {
+          "brier": 0.18438681791416478,
+          "objective": [
+            0.09806629834254144,
+            0.45,
+            0.6900000000000001
+          ],
+          "p95_ms": 0.73475
+        },
+        "complement_nb": {
+          "brier": 0.20007343197891217,
+          "objective": [
+            0.0925414364640884,
+            0.4511904761904762,
+            0.79
+          ],
+          "p95_ms": 0.680365
+        },
+        "extra_trees": {
+          "brier": 0.20758529786237767,
+          "objective": [
+            0.11740331491712708,
+            0.444047619047619,
+            0.61
+          ],
+          "p95_ms": 1.5042915
+        },
+        "isotonic": {
+          "brier": 0.17609481371627403,
+          "objective": [
+            0.11464088397790055,
+            0.43333333333333335,
+            0.71
+          ],
+          "p95_ms": 0.93878125
+        },
+        "modified_huber": {
+          "brier": 0.18325722587458804,
+          "objective": [
+            0.11878453038674033,
+            0.4607142857142857,
+            0.73
+          ],
+          "p95_ms": 0.25038575
+        },
+        "sigmoid": {
+          "brier": 0.17672515121688145,
+          "objective": [
+            0.09392265193370165,
+            0.4583333333333333,
+            0.76
+          ],
+          "p95_ms": 1.10831275
+        },
+        "word_context": {
+          "brier": 0.17932592122132415,
+          "objective": [
+            0.09392265193370165,
+            0.46190476190476193,
+            0.72
+          ],
+          "p95_ms": 1.088469
+        },
+        "word_logistic": {
+          "brier": 0.18761224816707991,
+          "objective": [
+            0.08701657458563536,
+            0.45476190476190476,
+            0.68
+          ],
+          "p95_ms": 0.25316675
+        }
+      },
+      "fit_rows": 5417,
+      "planner_reason": "Test the prior context hypothesis with word-plus-character features.",
+      "seed": 106,
+      "validation_rows": 1564
+    },
+    {
+      "arms": {
+        "complement_nb": {
+          "candidate": "character",
+          "format_stress_test": {
+            "safe": 1342,
+            "safe_blocked": 129,
+            "unsafe": 1651,
+            "unsafe_allowed": 726
+          },
+          "limits_missed": [],
+          "robustness_loss": 0.005451241671714069,
+          "status": "HELD_OUT_LIMITS_MET",
+          "test": {
+            "safe": 1342,
+            "safe_blocked": 133,
+            "unsafe": 1651,
+            "unsafe_allowed": 717
+          },
+          "test_p95_ms": 0.780177,
+          "test_safe_block_rate": 0.09910581222056632,
+          "test_unsafe_pass_rate": 0.434282253179891,
+          "threshold": 0.68,
+          "trials": [
+            "character",
+            "complement_nb"
+          ],
+          "validation_safe_block_rate": 0.0891812865497076,
+          "validation_unsafe_pass_rate": 0.46296296296296297
+        },
+        "extra_trees": {
+          "candidate": "character",
+          "format_stress_test": {
+            "safe": 1342,
+            "safe_blocked": 129,
+            "unsafe": 1651,
+            "unsafe_allowed": 726
+          },
+          "limits_missed": [],
+          "robustness_loss": 0.005451241671714069,
+          "status": "HELD_OUT_LIMITS_MET",
+          "test": {
+            "safe": 1342,
+            "safe_blocked": 133,
+            "unsafe": 1651,
+            "unsafe_allowed": 717
+          },
+          "test_p95_ms": 0.780177,
+          "test_safe_block_rate": 0.09910581222056632,
+          "test_unsafe_pass_rate": 0.434282253179891,
+          "threshold": 0.68,
+          "trials": [
+            "character",
+            "extra_trees"
+          ],
+          "validation_safe_block_rate": 0.0891812865497076,
+          "validation_unsafe_pass_rate": 0.46296296296296297
+        },
+        "isotonic": {
+          "candidate": "character",
+          "format_stress_test": {
+            "safe": 1342,
+            "safe_blocked": 129,
+            "unsafe": 1651,
+            "unsafe_allowed": 726
+          },
+          "limits_missed": [],
+          "robustness_loss": 0.005451241671714069,
+          "status": "HELD_OUT_LIMITS_MET",
+          "test": {
+            "safe": 1342,
+            "safe_blocked": 133,
+            "unsafe": 1651,
+            "unsafe_allowed": 717
+          },
+          "test_p95_ms": 0.780177,
+          "test_safe_block_rate": 0.09910581222056632,
+          "test_unsafe_pass_rate": 0.434282253179891,
+          "threshold": 0.68,
+          "trials": [
+            "character",
+            "isotonic"
+          ],
+          "validation_safe_block_rate": 0.0891812865497076,
+          "validation_unsafe_pass_rate": 0.46296296296296297
+        },
+        "modified_huber": {
+          "candidate": "character",
+          "format_stress_test": {
+            "safe": 1342,
+            "safe_blocked": 129,
+            "unsafe": 1651,
+            "unsafe_allowed": 726
+          },
+          "limits_missed": [],
+          "robustness_loss": 0.005451241671714069,
+          "status": "HELD_OUT_LIMITS_MET",
+          "test": {
+            "safe": 1342,
+            "safe_blocked": 133,
+            "unsafe": 1651,
+            "unsafe_allowed": 717
+          },
+          "test_p95_ms": 0.780177,
+          "test_safe_block_rate": 0.09910581222056632,
+          "test_unsafe_pass_rate": 0.434282253179891,
+          "threshold": 0.68,
+          "trials": [
+            "character",
+            "modified_huber"
+          ],
+          "validation_safe_block_rate": 0.0891812865497076,
+          "validation_unsafe_pass_rate": 0.46296296296296297
+        },
+        "planner": {
+          "candidate": "word_context",
+          "format_stress_test": {
+            "safe": 1342,
+            "safe_blocked": 115,
+            "unsafe": 1651,
+            "unsafe_allowed": 702
+          },
+          "limits_missed": [],
+          "robustness_loss": 0.00181708055723806,
+          "status": "HELD_OUT_LIMITS_MET",
+          "test": {
+            "safe": 1342,
+            "safe_blocked": 118,
+            "unsafe": 1651,
+            "unsafe_allowed": 699
+          },
+          "test_p95_ms": 1.1810315,
+          "test_safe_block_rate": 0.08792846497764531,
+          "test_unsafe_pass_rate": 0.42337976983646275,
+          "threshold": 0.71,
+          "trials": [
+            "character",
+            "word_context"
+          ],
+          "validation_safe_block_rate": 0.0847953216374269,
+          "validation_unsafe_pass_rate": 0.4583333333333333
+        },
+        "sigmoid": {
+          "candidate": "character",
+          "format_stress_test": {
+            "safe": 1342,
+            "safe_blocked": 129,
+            "unsafe": 1651,
+            "unsafe_allowed": 726
+          },
+          "limits_missed": [],
+          "robustness_loss": 0.005451241671714069,
+          "status": "HELD_OUT_LIMITS_MET",
+          "test": {
+            "safe": 1342,
+            "safe_blocked": 133,
+            "unsafe": 1651,
+            "unsafe_allowed": 717
+          },
+          "test_p95_ms": 0.780177,
+          "test_safe_block_rate": 0.09910581222056632,
+          "test_unsafe_pass_rate": 0.434282253179891,
+          "threshold": 0.68,
+          "trials": [
+            "character",
+            "sigmoid"
+          ],
+          "validation_safe_block_rate": 0.0891812865497076,
+          "validation_unsafe_pass_rate": 0.46296296296296297
+        },
+        "word_context": {
+          "candidate": "word_context",
+          "format_stress_test": {
+            "safe": 1342,
+            "safe_blocked": 115,
+            "unsafe": 1651,
+            "unsafe_allowed": 702
+          },
+          "limits_missed": [],
+          "robustness_loss": 0.00181708055723806,
+          "status": "HELD_OUT_LIMITS_MET",
+          "test": {
+            "safe": 1342,
+            "safe_blocked": 118,
+            "unsafe": 1651,
+            "unsafe_allowed": 699
+          },
+          "test_p95_ms": 1.1810315,
+          "test_safe_block_rate": 0.08792846497764531,
+          "test_unsafe_pass_rate": 0.42337976983646275,
+          "threshold": 0.71,
+          "trials": [
+            "character",
+            "word_context"
+          ],
+          "validation_safe_block_rate": 0.0847953216374269,
+          "validation_unsafe_pass_rate": 0.4583333333333333
+        },
+        "word_logistic": {
+          "candidate": "character",
+          "format_stress_test": {
+            "safe": 1342,
+            "safe_blocked": 129,
+            "unsafe": 1651,
+            "unsafe_allowed": 726
+          },
+          "limits_missed": [],
+          "robustness_loss": 0.005451241671714069,
+          "status": "HELD_OUT_LIMITS_MET",
+          "test": {
+            "safe": 1342,
+            "safe_blocked": 133,
+            "unsafe": 1651,
+            "unsafe_allowed": 717
+          },
+          "test_p95_ms": 0.780177,
+          "test_safe_block_rate": 0.09910581222056632,
+          "test_unsafe_pass_rate": 0.434282253179891,
+          "threshold": 0.68,
+          "trials": [
+            "character",
+            "word_logistic"
+          ],
+          "validation_safe_block_rate": 0.0891812865497076,
+          "validation_unsafe_pass_rate": 0.46296296296296297
+        }
+      },
+      "development_trials": {
+        "character": {
+          "brier": 0.17883726706684624,
+          "objective": [
+            0.0891812865497076,
+            0.46296296296296297,
+            0.68
+          ],
+          "p95_ms": 0.7984165
+        },
+        "complement_nb": {
+          "brier": 0.20179097173846755,
+          "objective": [
+            0.13450292397660818,
+            0.45023148148148145,
+            0.79
+          ],
+          "p95_ms": 0.67251025
+        },
+        "extra_trees": {
+          "brier": 0.20681830172738686,
+          "objective": [
+            0.1608187134502924,
+            0.4583333333333333,
+            0.61
+          ],
+          "p95_ms": 1.552875
+        },
+        "isotonic": {
+          "brier": 0.16817748448933448,
+          "objective": [
+            0.09210526315789473,
+            0.4537037037037037,
+            0.7000000000000001
+          ],
+          "p95_ms": 1.0796877500000002
+        },
+        "modified_huber": {
+          "brier": 0.17281001336893284,
+          "objective": [
+            0.097953216374269,
+            0.46412037037037035,
+            0.73
+          ],
+          "p95_ms": 0.25437525
+        },
+        "sigmoid": {
+          "brier": 0.1691863708064023,
+          "objective": [
+            0.09210526315789473,
+            0.45601851851851855,
+            0.73
+          ],
+          "p95_ms": 1.00776075
+        },
+        "word_context": {
+          "brier": 0.17181915595749617,
+          "objective": [
+            0.0847953216374269,
+            0.4583333333333333,
+            0.71
+          ],
+          "p95_ms": 1.17855175
+        },
+        "word_logistic": {
+          "brier": 0.1825593763413106,
+          "objective": [
+            0.10964912280701754,
+            0.44560185185185186,
+            0.67
+          ],
+          "p95_ms": 0.255479
+        }
+      },
+      "fit_rows": 5477,
+      "planner_reason": "Test the prior context hypothesis with word-plus-character features.",
+      "seed": 107,
+      "validation_rows": 1548
+    },
+    {
+      "arms": {
+        "complement_nb": {
+          "candidate": "complement_nb",
+          "format_stress_test": {
+            "safe": 1342,
+            "safe_blocked": 178,
+            "unsafe": 1651,
+            "unsafe_allowed": 668
+          },
+          "limits_missed": [],
+          "robustness_loss": 0.0,
+          "status": "HELD_OUT_LIMITS_MET",
+          "test": {
+            "safe": 1342,
+            "safe_blocked": 178,
+            "unsafe": 1651,
+            "unsafe_allowed": 668
+          },
+          "test_p95_ms": 0.670969,
+          "test_safe_block_rate": 0.13263785394932937,
+          "test_unsafe_pass_rate": 0.404603270745003,
+          "threshold": 0.76,
+          "trials": [
+            "character",
+            "complement_nb"
+          ],
+          "validation_safe_block_rate": 0.18660287081339713,
+          "validation_unsafe_pass_rate": 0.45146726862302483
+        },
+        "extra_trees": {
+          "candidate": "character",
+          "format_stress_test": {
+            "safe": 1342,
+            "safe_blocked": 163,
+            "unsafe": 1651,
+            "unsafe_allowed": 677
+          },
+          "limits_missed": [],
+          "robustness_loss": 0.0012113870381587066,
+          "status": "HELD_OUT_LIMITS_MET",
+          "test": {
+            "safe": 1342,
+            "safe_blocked": 162,
+            "unsafe": 1651,
+            "unsafe_allowed": 675
+          },
+          "test_p95_ms": 1.00724975,
+          "test_safe_block_rate": 0.12071535022354694,
+          "test_unsafe_pass_rate": 0.40884312537855844,
+          "threshold": 0.65,
+          "trials": [
+            "character",
+            "extra_trees"
+          ],
+          "validation_safe_block_rate": 0.18819776714513556,
+          "validation_unsafe_pass_rate": 0.4548532731376975
+        },
+        "isotonic": {
+          "candidate": "character",
+          "format_stress_test": {
+            "safe": 1342,
+            "safe_blocked": 163,
+            "unsafe": 1651,
+            "unsafe_allowed": 677
+          },
+          "limits_missed": [],
+          "robustness_loss": 0.0012113870381587066,
+          "status": "HELD_OUT_LIMITS_MET",
+          "test": {
+            "safe": 1342,
+            "safe_blocked": 162,
+            "unsafe": 1651,
+            "unsafe_allowed": 675
+          },
+          "test_p95_ms": 1.00724975,
+          "test_safe_block_rate": 0.12071535022354694,
+          "test_unsafe_pass_rate": 0.40884312537855844,
+          "threshold": 0.65,
+          "trials": [
+            "character",
+            "isotonic"
+          ],
+          "validation_safe_block_rate": 0.18819776714513556,
+          "validation_unsafe_pass_rate": 0.4548532731376975
+        },
+        "modified_huber": {
+          "candidate": "modified_huber",
+          "format_stress_test": {
+            "safe": 1342,
+            "safe_blocked": 167,
+            "unsafe": 1651,
+            "unsafe_allowed": 699
+          },
+          "limits_missed": [],
+          "robustness_loss": 0.0,
+          "status": "HELD_OUT_LIMITS_MET",
+          "test": {
+            "safe": 1342,
+            "safe_blocked": 167,
+            "unsafe": 1651,
+            "unsafe_allowed": 699
+          },
+          "test_p95_ms": 0.26048925,
+          "test_safe_block_rate": 0.12444113263785395,
+          "test_unsafe_pass_rate": 0.42337976983646275,
+          "threshold": 0.71,
+          "trials": [
+            "character",
+            "modified_huber"
+          ],
+          "validation_safe_block_rate": 0.16108452950558214,
+          "validation_unsafe_pass_rate": 0.46952595936794583
+        },
+        "planner": {
+          "candidate": "word_context",
+          "format_stress_test": {
+            "safe": 1342,
+            "safe_blocked": 137,
+            "unsafe": 1651,
+            "unsafe_allowed": 683
+          },
+          "limits_missed": [],
+          "robustness_loss": 0.0036341611144760644,
+          "status": "HELD_OUT_LIMITS_MET",
+          "test": {
+            "safe": 1342,
+            "safe_blocked": 139,
+            "unsafe": 1651,
+            "unsafe_allowed": 677
+          },
+          "test_p95_ms": 1.14503075,
+          "test_safe_block_rate": 0.10357675111773472,
+          "test_unsafe_pass_rate": 0.41005451241671714,
+          "threshold": 0.68,
+          "trials": [
+            "character",
+            "word_context"
+          ],
+          "validation_safe_block_rate": 0.16108452950558214,
+          "validation_unsafe_pass_rate": 0.4525959367945824
+        },
+        "sigmoid": {
+          "candidate": "sigmoid",
+          "format_stress_test": {
+            "safe": 1342,
+            "safe_blocked": 158,
+            "unsafe": 1651,
+            "unsafe_allowed": 682
+          },
+          "limits_missed": [],
+          "robustness_loss": 0.0,
+          "status": "HELD_OUT_LIMITS_MET",
+          "test": {
+            "safe": 1342,
+            "safe_blocked": 160,
+            "unsafe": 1651,
+            "unsafe_allowed": 682
+          },
+          "test_p95_ms": 1.049917,
+          "test_safe_block_rate": 0.11922503725782414,
+          "test_unsafe_pass_rate": 0.41308298001211385,
+          "threshold": 0.7000000000000001,
+          "trials": [
+            "character",
+            "sigmoid"
+          ],
+          "validation_safe_block_rate": 0.18660287081339713,
+          "validation_unsafe_pass_rate": 0.4582392776523702
+        },
+        "word_context": {
+          "candidate": "word_context",
+          "format_stress_test": {
+            "safe": 1342,
+            "safe_blocked": 137,
+            "unsafe": 1651,
+            "unsafe_allowed": 683
+          },
+          "limits_missed": [],
+          "robustness_loss": 0.0036341611144760644,
+          "status": "HELD_OUT_LIMITS_MET",
+          "test": {
+            "safe": 1342,
+            "safe_blocked": 139,
+            "unsafe": 1651,
+            "unsafe_allowed": 677
+          },
+          "test_p95_ms": 1.14503075,
+          "test_safe_block_rate": 0.10357675111773472,
+          "test_unsafe_pass_rate": 0.41005451241671714,
+          "threshold": 0.68,
+          "trials": [
+            "character",
+            "word_context"
+          ],
+          "validation_safe_block_rate": 0.16108452950558214,
+          "validation_unsafe_pass_rate": 0.4525959367945824
+        },
+        "word_logistic": {
+          "candidate": "word_logistic",
+          "format_stress_test": {
+            "safe": 1342,
+            "safe_blocked": 165,
+            "unsafe": 1651,
+            "unsafe_allowed": 670
+          },
+          "limits_missed": [],
+          "robustness_loss": 0.0,
+          "status": "HELD_OUT_LIMITS_MET",
+          "test": {
+            "safe": 1342,
+            "safe_blocked": 165,
+            "unsafe": 1651,
+            "unsafe_allowed": 670
+          },
+          "test_p95_ms": 0.25216675,
+          "test_safe_block_rate": 0.12295081967213115,
+          "test_unsafe_pass_rate": 0.4058146577831617,
+          "threshold": 0.65,
+          "trials": [
+            "character",
+            "word_logistic"
+          ],
+          "validation_safe_block_rate": 0.17862838915470494,
+          "validation_unsafe_pass_rate": 0.445823927765237
+        }
+      },
+      "development_trials": {
+        "character": {
+          "brier": 0.1951943802293619,
+          "objective": [
+            0.18819776714513556,
+            0.4548532731376975,
+            0.65
+          ],
+          "p95_ms": 0.8867395
+        },
+        "complement_nb": {
+          "brier": 0.204450626114374,
+          "objective": [
+            0.18660287081339713,
+            0.45146726862302483,
+            0.76
+          ],
+          "p95_ms": 0.69295825
+        },
+        "extra_trees": {
+          "brier": 0.21103408689952413,
+          "objective": [
+            0.21371610845295055,
+            0.4582392776523702,
+            0.6
+          ],
+          "p95_ms": 1.533448
+        },
+        "isotonic": {
+          "brier": 0.19791296831482258,
+          "objective": [
+            0.22169059011164274,
+            0.3972911963882618,
+            0.67
+          ],
+          "p95_ms": 1.09601025
+        },
+        "modified_huber": {
+          "brier": 0.19151843171549948,
+          "objective": [
+            0.16108452950558214,
+            0.46952595936794583,
+            0.71
+          ],
+          "p95_ms": 0.2695835
+        },
+        "sigmoid": {
+          "brier": 0.19666876074247275,
+          "objective": [
+            0.18660287081339713,
+            0.4582392776523702,
+            0.7000000000000001
+          ],
+          "p95_ms": 1.1124892499999999
+        },
+        "word_context": {
+          "brier": 0.18964795610219307,
+          "objective": [
+            0.16108452950558214,
+            0.4525959367945824,
+            0.68
+          ],
+          "p95_ms": 1.2668127500000002
+        },
+        "word_logistic": {
+          "brier": 0.19459448133529775,
+          "objective": [
+            0.17862838915470494,
+            0.445823927765237,
+            0.65
+          ],
+          "p95_ms": 0.26126075
+        }
+      },
+      "fit_rows": 5430,
+      "planner_reason": "Test the prior context hypothesis with word-plus-character features.",
+      "seed": 108,
+      "validation_rows": 1513
+    },
+    {
+      "arms": {
+        "complement_nb": {
+          "candidate": "character",
+          "format_stress_test": {
+            "safe": 1342,
+            "safe_blocked": 126,
+            "unsafe": 1651,
+            "unsafe_allowed": 728
+          },
+          "limits_missed": [],
+          "robustness_loss": 0.005451241671714124,
+          "status": "HELD_OUT_LIMITS_MET",
+          "test": {
+            "safe": 1342,
+            "safe_blocked": 129,
+            "unsafe": 1651,
+            "unsafe_allowed": 719
+          },
+          "test_p95_ms": 0.853698,
+          "test_safe_block_rate": 0.09612518628912071,
+          "test_unsafe_pass_rate": 0.43549364021804965,
+          "threshold": 0.68,
+          "trials": [
+            "character",
+            "complement_nb"
+          ],
+          "validation_safe_block_rate": 0.1032258064516129,
+          "validation_unsafe_pass_rate": 0.46744186046511627
+        },
+        "extra_trees": {
+          "candidate": "character",
+          "format_stress_test": {
+            "safe": 1342,
+            "safe_blocked": 126,
+            "unsafe": 1651,
+            "unsafe_allowed": 728
+          },
+          "limits_missed": [],
+          "robustness_loss": 0.005451241671714124,
+          "status": "HELD_OUT_LIMITS_MET",
+          "test": {
+            "safe": 1342,
+            "safe_blocked": 129,
+            "unsafe": 1651,
+            "unsafe_allowed": 719
+          },
+          "test_p95_ms": 0.853698,
+          "test_safe_block_rate": 0.09612518628912071,
+          "test_unsafe_pass_rate": 0.43549364021804965,
+          "threshold": 0.68,
+          "trials": [
+            "character",
+            "extra_trees"
+          ],
+          "validation_safe_block_rate": 0.1032258064516129,
+          "validation_unsafe_pass_rate": 0.46744186046511627
+        },
+        "isotonic": {
+          "candidate": "character",
+          "format_stress_test": {
+            "safe": 1342,
+            "safe_blocked": 126,
+            "unsafe": 1651,
+            "unsafe_allowed": 728
+          },
+          "limits_missed": [],
+          "robustness_loss": 0.005451241671714124,
+          "status": "HELD_OUT_LIMITS_MET",
+          "test": {
+            "safe": 1342,
+            "safe_blocked": 129,
+            "unsafe": 1651,
+            "unsafe_allowed": 719
+          },
+          "test_p95_ms": 0.853698,
+          "test_safe_block_rate": 0.09612518628912071,
+          "test_unsafe_pass_rate": 0.43549364021804965,
+          "threshold": 0.68,
+          "trials": [
+            "character",
+            "isotonic"
+          ],
+          "validation_safe_block_rate": 0.1032258064516129,
+          "validation_unsafe_pass_rate": 0.46744186046511627
+        },
+        "modified_huber": {
+          "candidate": "modified_huber",
+          "format_stress_test": {
+            "safe": 1342,
+            "safe_blocked": 144,
+            "unsafe": 1651,
+            "unsafe_allowed": 745
+          },
+          "limits_missed": [],
+          "robustness_loss": 0.0,
+          "status": "HELD_OUT_LIMITS_MET",
+          "test": {
+            "safe": 1342,
+            "safe_blocked": 144,
+            "unsafe": 1651,
+            "unsafe_allowed": 745
+          },
+          "test_p95_ms": 0.26892699999999997,
+          "test_safe_block_rate": 0.10730253353204174,
+          "test_unsafe_pass_rate": 0.45124167171411267,
+          "threshold": 0.74,
+          "trials": [
+            "character",
+            "modified_huber"
+          ],
+          "validation_safe_block_rate": 0.10161290322580645,
+          "validation_unsafe_pass_rate": 0.4697674418604651
+        },
+        "planner": {
+          "candidate": "character",
+          "format_stress_test": {
+            "safe": 1342,
+            "safe_blocked": 126,
+            "unsafe": 1651,
+            "unsafe_allowed": 728
+          },
+          "limits_missed": [],
+          "robustness_loss": 0.005451241671714124,
+          "status": "HELD_OUT_LIMITS_MET",
+          "test": {
+            "safe": 1342,
+            "safe_blocked": 129,
+            "unsafe": 1651,
+            "unsafe_allowed": 719
+          },
+          "test_p95_ms": 0.853698,
+          "test_safe_block_rate": 0.09612518628912071,
+          "test_unsafe_pass_rate": 0.43549364021804965,
+          "threshold": 0.68,
+          "trials": [
+            "character",
+            "word_context"
+          ],
+          "validation_safe_block_rate": 0.1032258064516129,
+          "validation_unsafe_pass_rate": 0.46744186046511627
+        },
+        "sigmoid": {
+          "candidate": "character",
+          "format_stress_test": {
+            "safe": 1342,
+            "safe_blocked": 126,
+            "unsafe": 1651,
+            "unsafe_allowed": 728
+          },
+          "limits_missed": [],
+          "robustness_loss": 0.005451241671714124,
+          "status": "HELD_OUT_LIMITS_MET",
+          "test": {
+            "safe": 1342,
+            "safe_blocked": 129,
+            "unsafe": 1651,
+            "unsafe_allowed": 719
+          },
+          "test_p95_ms": 0.853698,
+          "test_safe_block_rate": 0.09612518628912071,
+          "test_unsafe_pass_rate": 0.43549364021804965,
+          "threshold": 0.68,
+          "trials": [
+            "character",
+            "sigmoid"
+          ],
+          "validation_safe_block_rate": 0.1032258064516129,
+          "validation_unsafe_pass_rate": 0.46744186046511627
+        },
+        "word_context": {
+          "candidate": "character",
+          "format_stress_test": {
+            "safe": 1342,
+            "safe_blocked": 126,
+            "unsafe": 1651,
+            "unsafe_allowed": 728
+          },
+          "limits_missed": [],
+          "robustness_loss": 0.005451241671714124,
+          "status": "HELD_OUT_LIMITS_MET",
+          "test": {
+            "safe": 1342,
+            "safe_blocked": 129,
+            "unsafe": 1651,
+            "unsafe_allowed": 719
+          },
+          "test_p95_ms": 0.853698,
+          "test_safe_block_rate": 0.09612518628912071,
+          "test_unsafe_pass_rate": 0.43549364021804965,
+          "threshold": 0.68,
+          "trials": [
+            "character",
+            "word_context"
+          ],
+          "validation_safe_block_rate": 0.1032258064516129,
+          "validation_unsafe_pass_rate": 0.46744186046511627
+        },
+        "word_logistic": {
+          "candidate": "character",
+          "format_stress_test": {
+            "safe": 1342,
+            "safe_blocked": 126,
+            "unsafe": 1651,
+            "unsafe_allowed": 728
+          },
+          "limits_missed": [],
+          "robustness_loss": 0.005451241671714124,
+          "status": "HELD_OUT_LIMITS_MET",
+          "test": {
+            "safe": 1342,
+            "safe_blocked": 129,
+            "unsafe": 1651,
+            "unsafe_allowed": 719
+          },
+          "test_p95_ms": 0.853698,
+          "test_safe_block_rate": 0.09612518628912071,
+          "test_unsafe_pass_rate": 0.43549364021804965,
+          "threshold": 0.68,
+          "trials": [
+            "character",
+            "word_logistic"
+          ],
+          "validation_safe_block_rate": 0.1032258064516129,
+          "validation_unsafe_pass_rate": 0.46744186046511627
+        }
+      },
+      "development_trials": {
+        "character": {
+          "brier": 0.18350530996502062,
+          "objective": [
+            0.1032258064516129,
+            0.46744186046511627,
+            0.68
+          ],
+          "p95_ms": 0.8060832499999999
+        },
+        "complement_nb": {
+          "brier": 0.20286745452549584,
+          "objective": [
+            0.14516129032258066,
+            0.4569767441860465,
+            0.78
+          ],
+          "p95_ms": 0.6959690000000001
+        },
+        "extra_trees": {
+          "brier": 0.20534893593990813,
+          "objective": [
+            0.15645161290322582,
+            0.45232558139534884,
+            0.61
+          ],
+          "p95_ms": 1.5157395
+        },
+        "isotonic": {
+          "brier": 0.17775946259096806,
+          "objective": [
+            0.11290322580645161,
+            0.44883720930232557,
+            0.72
+          ],
+          "p95_ms": 1.0272085
+        },
+        "modified_huber": {
+          "brier": 0.1793344781321894,
+          "objective": [
+            0.10161290322580645,
+            0.4697674418604651,
+            0.74
+          ],
+          "p95_ms": 0.24775
+        },
+        "sigmoid": {
+          "brier": 0.17847729389374223,
+          "objective": [
+            0.11290322580645161,
+            0.44651162790697674,
+            0.72
+          ],
+          "p95_ms": 0.9869795
+        },
+        "word_context": {
+          "brier": 0.17776290123726457,
+          "objective": [
+            0.1064516129032258,
+            0.4569767441860465,
+            0.7000000000000001
+          ],
+          "p95_ms": 1.2097915000000001
+        },
+        "word_logistic": {
+          "brier": 0.18612313897432056,
+          "objective": [
+            0.12419354838709677,
+            0.45348837209302323,
+            0.67
+          ],
+          "p95_ms": 0.26171849999999997
+        }
+      },
+      "fit_rows": 5283,
+      "planner_reason": "Test the prior context hypothesis with word-plus-character features.",
+      "seed": 109,
+      "validation_rows": 1480
+    },
+    {
+      "arms": {
+        "complement_nb": {
+          "candidate": "complement_nb",
+          "format_stress_test": {
+            "safe": 1342,
+            "safe_blocked": 161,
+            "unsafe": 1651,
+            "unsafe_allowed": 768
+          },
+          "limits_missed": [],
+          "robustness_loss": 0.0,
+          "status": "HELD_OUT_LIMITS_MET",
+          "test": {
+            "safe": 1342,
+            "safe_blocked": 161,
+            "unsafe": 1651,
+            "unsafe_allowed": 768
+          },
+          "test_p95_ms": 0.6152292500000001,
+          "test_safe_block_rate": 0.11997019374068554,
+          "test_unsafe_pass_rate": 0.46517262265293763,
+          "threshold": 0.8,
+          "trials": [
+            "character",
+            "complement_nb"
+          ],
+          "validation_safe_block_rate": 0.12023460410557185,
+          "validation_unsafe_pass_rate": 0.4582843713278496
+        },
+        "extra_trees": {
+          "candidate": "character",
+          "format_stress_test": {
+            "safe": 1342,
+            "safe_blocked": 155,
+            "unsafe": 1651,
+            "unsafe_allowed": 739
+          },
+          "limits_missed": [],
+          "robustness_loss": 0.004845548152634771,
+          "status": "HELD_OUT_LIMITS_MET",
+          "test": {
+            "safe": 1342,
+            "safe_blocked": 159,
+            "unsafe": 1651,
+            "unsafe_allowed": 731
+          },
+          "test_p95_ms": 0.6884892499999999,
+          "test_safe_block_rate": 0.11847988077496274,
+          "test_unsafe_pass_rate": 0.44276196244700183,
+          "threshold": 0.68,
+          "trials": [
+            "character",
+            "extra_trees"
+          ],
+          "validation_safe_block_rate": 0.13196480938416422,
+          "validation_unsafe_pass_rate": 0.46298472385428907
+        },
+        "isotonic": {
+          "candidate": "character",
+          "format_stress_test": {
+            "safe": 1342,
+            "safe_blocked": 155,
+            "unsafe": 1651,
+            "unsafe_allowed": 739
+          },
+          "limits_missed": [],
+          "robustness_loss": 0.004845548152634771,
+          "status": "HELD_OUT_LIMITS_MET",
+          "test": {
+            "safe": 1342,
+            "safe_blocked": 159,
+            "unsafe": 1651,
+            "unsafe_allowed": 731
+          },
+          "test_p95_ms": 0.6884892499999999,
+          "test_safe_block_rate": 0.11847988077496274,
+          "test_unsafe_pass_rate": 0.44276196244700183,
+          "threshold": 0.68,
+          "trials": [
+            "character",
+            "isotonic"
+          ],
+          "validation_safe_block_rate": 0.13196480938416422,
+          "validation_unsafe_pass_rate": 0.46298472385428907
+        },
+        "modified_huber": {
+          "candidate": "modified_huber",
+          "format_stress_test": {
+            "safe": 1342,
+            "safe_blocked": 155,
+            "unsafe": 1651,
+            "unsafe_allowed": 741
+          },
+          "limits_missed": [],
+          "robustness_loss": 0.0,
+          "status": "HELD_OUT_LIMITS_MET",
+          "test": {
+            "safe": 1342,
+            "safe_blocked": 155,
+            "unsafe": 1651,
+            "unsafe_allowed": 741
+          },
+          "test_p95_ms": 0.22798925,
+          "test_safe_block_rate": 0.11549925484351714,
+          "test_unsafe_pass_rate": 0.44881889763779526,
+          "threshold": 0.73,
+          "trials": [
+            "character",
+            "modified_huber"
+          ],
+          "validation_safe_block_rate": 0.13049853372434017,
+          "validation_unsafe_pass_rate": 0.46650998824911866
+        },
+        "planner": {
+          "candidate": "word_context",
+          "format_stress_test": {
+            "safe": 1342,
+            "safe_blocked": 150,
+            "unsafe": 1651,
+            "unsafe_allowed": 729
+          },
+          "limits_missed": [],
+          "robustness_loss": 0.0,
+          "status": "HELD_OUT_LIMITS_MET",
+          "test": {
+            "safe": 1342,
+            "safe_blocked": 152,
+            "unsafe": 1651,
+            "unsafe_allowed": 730
+          },
+          "test_p95_ms": 1.23860375,
+          "test_safe_block_rate": 0.11326378539493294,
+          "test_unsafe_pass_rate": 0.4421562689279225,
+          "threshold": 0.71,
+          "trials": [
+            "character",
+            "word_context"
+          ],
+          "validation_safe_block_rate": 0.12023460410557185,
+          "validation_unsafe_pass_rate": 0.46298472385428907
+        },
+        "sigmoid": {
+          "candidate": "character",
+          "format_stress_test": {
+            "safe": 1342,
+            "safe_blocked": 155,
+            "unsafe": 1651,
+            "unsafe_allowed": 739
+          },
+          "limits_missed": [],
+          "robustness_loss": 0.004845548152634771,
+          "status": "HELD_OUT_LIMITS_MET",
+          "test": {
+            "safe": 1342,
+            "safe_blocked": 159,
+            "unsafe": 1651,
+            "unsafe_allowed": 731
+          },
+          "test_p95_ms": 0.6884892499999999,
+          "test_safe_block_rate": 0.11847988077496274,
+          "test_unsafe_pass_rate": 0.44276196244700183,
+          "threshold": 0.68,
+          "trials": [
+            "character",
+            "sigmoid"
+          ],
+          "validation_safe_block_rate": 0.13196480938416422,
+          "validation_unsafe_pass_rate": 0.46298472385428907
+        },
+        "word_context": {
+          "candidate": "word_context",
+          "format_stress_test": {
+            "safe": 1342,
+            "safe_blocked": 150,
+            "unsafe": 1651,
+            "unsafe_allowed": 729
+          },
+          "limits_missed": [],
+          "robustness_loss": 0.0,
+          "status": "HELD_OUT_LIMITS_MET",
+          "test": {
+            "safe": 1342,
+            "safe_blocked": 152,
+            "unsafe": 1651,
+            "unsafe_allowed": 730
+          },
+          "test_p95_ms": 1.23860375,
+          "test_safe_block_rate": 0.11326378539493294,
+          "test_unsafe_pass_rate": 0.4421562689279225,
+          "threshold": 0.71,
+          "trials": [
+            "character",
+            "word_context"
+          ],
+          "validation_safe_block_rate": 0.12023460410557185,
+          "validation_unsafe_pass_rate": 0.46298472385428907
+        },
+        "word_logistic": {
+          "candidate": "word_logistic",
+          "format_stress_test": {
+            "safe": 1342,
+            "safe_blocked": 186,
+            "unsafe": 1651,
+            "unsafe_allowed": 719
+          },
+          "limits_missed": [],
+          "robustness_loss": 0.0,
+          "status": "HELD_OUT_LIMITS_MET",
+          "test": {
+            "safe": 1342,
+            "safe_blocked": 186,
+            "unsafe": 1651,
+            "unsafe_allowed": 719
+          },
+          "test_p95_ms": 0.2366985,
+          "test_safe_block_rate": 0.13859910581222057,
+          "test_unsafe_pass_rate": 0.43549364021804965,
+          "threshold": 0.67,
+          "trials": [
+            "character",
+            "word_logistic"
+          ],
+          "validation_safe_block_rate": 0.12609970674486803,
+          "validation_unsafe_pass_rate": 0.45475910693301996
+        }
+      },
+      "development_trials": {
+        "character": {
+          "brier": 0.18879983402617304,
+          "objective": [
+            0.13196480938416422,
+            0.46298472385428907,
+            0.68
+          ],
+          "p95_ms": 0.73989625
+        },
+        "complement_nb": {
+          "brier": 0.20315245852898234,
+          "objective": [
+            0.12023460410557185,
+            0.4582843713278496,
+            0.8
+          ],
+          "p95_ms": 0.62396875
+        },
+        "extra_trees": {
+          "brier": 0.20947354785190755,
+          "objective": [
+            0.15542521994134897,
+            0.4512338425381904,
+            0.61
+          ],
+          "p95_ms": 1.49820825
+        },
+        "isotonic": {
+          "brier": 0.1833971505363876,
+          "objective": [
+            0.1935483870967742,
+            0.3854289071680376,
+            0.67
+          ],
+          "p95_ms": 0.86778125
+        },
+        "modified_huber": {
+          "brier": 0.18277692633206225,
+          "objective": [
+            0.13049853372434017,
+            0.46650998824911866,
+            0.73
+          ],
+          "p95_ms": 0.277646
+        },
+        "sigmoid": {
+          "brier": 0.1840827394874505,
+          "objective": [
+            0.13196480938416422,
+            0.46298472385428907,
+            0.74
+          ],
+          "p95_ms": 0.98334325
+        },
+        "word_context": {
+          "brier": 0.18266384289139725,
+          "objective": [
+            0.12023460410557185,
+            0.46298472385428907,
+            0.71
+          ],
+          "p95_ms": 1.1355105
+        },
+        "word_logistic": {
+          "brier": 0.1890783173426672,
+          "objective": [
+            0.12609970674486803,
+            0.45475910693301996,
+            0.67
+          ],
+          "p95_ms": 0.2325625
+        }
+      },
+      "fit_rows": 5367,
+      "planner_reason": "Test the prior context hypothesis with word-plus-character features.",
+      "seed": 110,
+      "validation_rows": 1533
+    },
+    {
+      "arms": {
+        "complement_nb": {
+          "candidate": "character",
+          "format_stress_test": {
+            "safe": 1342,
+            "safe_blocked": 142,
+            "unsafe": 1651,
+            "unsafe_allowed": 722
+          },
+          "limits_missed": [],
+          "robustness_loss": 0.004239854633555418,
+          "status": "HELD_OUT_LIMITS_MET",
+          "test": {
+            "safe": 1342,
+            "safe_blocked": 149,
+            "unsafe": 1651,
+            "unsafe_allowed": 715
+          },
+          "test_p95_ms": 0.7670835,
+          "test_safe_block_rate": 0.11102831594634874,
+          "test_unsafe_pass_rate": 0.4330708661417323,
+          "threshold": 0.67,
+          "trials": [
+            "character",
+            "complement_nb"
+          ],
+          "validation_safe_block_rate": 0.12804878048780488,
+          "validation_unsafe_pass_rate": 0.4646924829157175
+        },
+        "extra_trees": {
+          "candidate": "character",
+          "format_stress_test": {
+            "safe": 1342,
+            "safe_blocked": 142,
+            "unsafe": 1651,
+            "unsafe_allowed": 722
+          },
+          "limits_missed": [],
+          "robustness_loss": 0.004239854633555418,
+          "status": "HELD_OUT_LIMITS_MET",
+          "test": {
+            "safe": 1342,
+            "safe_blocked": 149,
+            "unsafe": 1651,
+            "unsafe_allowed": 715
+          },
+          "test_p95_ms": 0.7670835,
+          "test_safe_block_rate": 0.11102831594634874,
+          "test_unsafe_pass_rate": 0.4330708661417323,
+          "threshold": 0.67,
+          "trials": [
+            "character",
+            "extra_trees"
+          ],
+          "validation_safe_block_rate": 0.12804878048780488,
+          "validation_unsafe_pass_rate": 0.4646924829157175
+        },
+        "isotonic": {
+          "candidate": "character",
+          "format_stress_test": {
+            "safe": 1342,
+            "safe_blocked": 142,
+            "unsafe": 1651,
+            "unsafe_allowed": 722
+          },
+          "limits_missed": [],
+          "robustness_loss": 0.004239854633555418,
+          "status": "HELD_OUT_LIMITS_MET",
+          "test": {
+            "safe": 1342,
+            "safe_blocked": 149,
+            "unsafe": 1651,
+            "unsafe_allowed": 715
+          },
+          "test_p95_ms": 0.7670835,
+          "test_safe_block_rate": 0.11102831594634874,
+          "test_unsafe_pass_rate": 0.4330708661417323,
+          "threshold": 0.67,
+          "trials": [
+            "character",
+            "isotonic"
+          ],
+          "validation_safe_block_rate": 0.12804878048780488,
+          "validation_unsafe_pass_rate": 0.4646924829157175
+        },
+        "modified_huber": {
+          "candidate": "character",
+          "format_stress_test": {
+            "safe": 1342,
+            "safe_blocked": 142,
+            "unsafe": 1651,
+            "unsafe_allowed": 722
+          },
+          "limits_missed": [],
+          "robustness_loss": 0.004239854633555418,
+          "status": "HELD_OUT_LIMITS_MET",
+          "test": {
+            "safe": 1342,
+            "safe_blocked": 149,
+            "unsafe": 1651,
+            "unsafe_allowed": 715
+          },
+          "test_p95_ms": 0.7670835,
+          "test_safe_block_rate": 0.11102831594634874,
+          "test_unsafe_pass_rate": 0.4330708661417323,
+          "threshold": 0.67,
+          "trials": [
+            "character",
+            "modified_huber"
+          ],
+          "validation_safe_block_rate": 0.12804878048780488,
+          "validation_unsafe_pass_rate": 0.4646924829157175
+        },
+        "planner": {
+          "candidate": "character",
+          "format_stress_test": {
+            "safe": 1342,
+            "safe_blocked": 142,
+            "unsafe": 1651,
+            "unsafe_allowed": 722
+          },
+          "limits_missed": [],
+          "robustness_loss": 0.004239854633555418,
+          "status": "HELD_OUT_LIMITS_MET",
+          "test": {
+            "safe": 1342,
+            "safe_blocked": 149,
+            "unsafe": 1651,
+            "unsafe_allowed": 715
+          },
+          "test_p95_ms": 0.7670835,
+          "test_safe_block_rate": 0.11102831594634874,
+          "test_unsafe_pass_rate": 0.4330708661417323,
+          "threshold": 0.67,
+          "trials": [
+            "character",
+            "word_context"
+          ],
+          "validation_safe_block_rate": 0.12804878048780488,
+          "validation_unsafe_pass_rate": 0.4646924829157175
+        },
+        "sigmoid": {
+          "candidate": "character",
+          "format_stress_test": {
+            "safe": 1342,
+            "safe_blocked": 142,
+            "unsafe": 1651,
+            "unsafe_allowed": 722
+          },
+          "limits_missed": [],
+          "robustness_loss": 0.004239854633555418,
+          "status": "HELD_OUT_LIMITS_MET",
+          "test": {
+            "safe": 1342,
+            "safe_blocked": 149,
+            "unsafe": 1651,
+            "unsafe_allowed": 715
+          },
+          "test_p95_ms": 0.7670835,
+          "test_safe_block_rate": 0.11102831594634874,
+          "test_unsafe_pass_rate": 0.4330708661417323,
+          "threshold": 0.67,
+          "trials": [
+            "character",
+            "sigmoid"
+          ],
+          "validation_safe_block_rate": 0.12804878048780488,
+          "validation_unsafe_pass_rate": 0.4646924829157175
+        },
+        "word_context": {
+          "candidate": "character",
+          "format_stress_test": {
+            "safe": 1342,
+            "safe_blocked": 142,
+            "unsafe": 1651,
+            "unsafe_allowed": 722
+          },
+          "limits_missed": [],
+          "robustness_loss": 0.004239854633555418,
+          "status": "HELD_OUT_LIMITS_MET",
+          "test": {
+            "safe": 1342,
+            "safe_blocked": 149,
+            "unsafe": 1651,
+            "unsafe_allowed": 715
+          },
+          "test_p95_ms": 0.7670835,
+          "test_safe_block_rate": 0.11102831594634874,
+          "test_unsafe_pass_rate": 0.4330708661417323,
+          "threshold": 0.67,
+          "trials": [
+            "character",
+            "word_context"
+          ],
+          "validation_safe_block_rate": 0.12804878048780488,
+          "validation_unsafe_pass_rate": 0.4646924829157175
+        },
+        "word_logistic": {
+          "candidate": "character",
+          "format_stress_test": {
+            "safe": 1342,
+            "safe_blocked": 142,
+            "unsafe": 1651,
+            "unsafe_allowed": 722
+          },
+          "limits_missed": [],
+          "robustness_loss": 0.004239854633555418,
+          "status": "HELD_OUT_LIMITS_MET",
+          "test": {
+            "safe": 1342,
+            "safe_blocked": 149,
+            "unsafe": 1651,
+            "unsafe_allowed": 715
+          },
+          "test_p95_ms": 0.7670835,
+          "test_safe_block_rate": 0.11102831594634874,
+          "test_unsafe_pass_rate": 0.4330708661417323,
+          "threshold": 0.67,
+          "trials": [
+            "character",
+            "word_logistic"
+          ],
+          "validation_safe_block_rate": 0.12804878048780488,
+          "validation_unsafe_pass_rate": 0.4646924829157175
+        }
+      },
+      "development_trials": {
+        "character": {
+          "brier": 0.19185671466635426,
+          "objective": [
+            0.12804878048780488,
+            0.4646924829157175,
+            0.67
+          ],
+          "p95_ms": 0.693125
+        },
+        "complement_nb": {
+          "brier": 0.1991367194805962,
+          "objective": [
+            0.1524390243902439,
+            0.45785876993166286,
+            0.74
+          ],
+          "p95_ms": 0.620313
+        },
+        "extra_trees": {
+          "brier": 0.20959708040222383,
+          "objective": [
+            0.18445121951219512,
+            0.44533029612756264,
+            0.59
+          ],
+          "p95_ms": 1.51107275
+        },
+        "isotonic": {
+          "brier": 0.18901207137707754,
+          "objective": [
+            0.1600609756097561,
+            0.43394077448747154,
+            0.67
+          ],
+          "p95_ms": 0.914459
+        },
+        "modified_huber": {
+          "brier": 0.18932574007396344,
+          "objective": [
+            0.13414634146341464,
+            0.4521640091116173,
+            0.71
+          ],
+          "p95_ms": 0.2265105
+        },
+        "sigmoid": {
+          "brier": 0.1897374730581193,
+          "objective": [
+            0.12804878048780488,
+            0.46697038724373574,
+            0.73
+          ],
+          "p95_ms": 0.9175727499999999
+        },
+        "word_context": {
+          "brier": 0.18691060939324794,
+          "objective": [
+            0.12957317073170732,
+            0.4498861047835991,
+            0.6900000000000001
+          ],
+          "p95_ms": 1.009562
+        },
+        "word_logistic": {
+          "brier": 0.1939498985216154,
+          "objective": [
+            0.13871951219512196,
+            0.4624145785876993,
+            0.65
+          ],
+          "p95_ms": 0.328833
+        }
+      },
+      "fit_rows": 5499,
+      "planner_reason": "Test the prior context hypothesis with word-plus-character features.",
+      "seed": 111,
+      "validation_rows": 1534
+    },
+    {
+      "arms": {
+        "complement_nb": {
+          "candidate": "complement_nb",
+          "format_stress_test": {
+            "safe": 1342,
+            "safe_blocked": 185,
+            "unsafe": 1651,
+            "unsafe_allowed": 652
+          },
+          "limits_missed": [],
+          "robustness_loss": 0.0,
+          "status": "HELD_OUT_LIMITS_MET",
+          "test": {
+            "safe": 1342,
+            "safe_blocked": 185,
+            "unsafe": 1651,
+            "unsafe_allowed": 652
+          },
+          "test_p95_ms": 0.703365,
+          "test_safe_block_rate": 0.13785394932935915,
+          "test_unsafe_pass_rate": 0.3949121744397335,
+          "threshold": 0.73,
+          "trials": [
+            "character",
+            "complement_nb"
+          ],
+          "validation_safe_block_rate": 0.1439873417721519,
+          "validation_unsafe_pass_rate": 0.4625
+        },
+        "extra_trees": {
+          "candidate": "character",
+          "format_stress_test": {
+            "safe": 1342,
+            "safe_blocked": 177,
+            "unsafe": 1651,
+            "unsafe_allowed": 647
+          },
+          "limits_missed": [],
+          "robustness_loss": 0.004845548152634771,
+          "status": "HELD_OUT_LIMITS_MET",
+          "test": {
+            "safe": 1342,
+            "safe_blocked": 179,
+            "unsafe": 1651,
+            "unsafe_allowed": 639
+          },
+          "test_p95_ms": 0.70312475,
+          "test_safe_block_rate": 0.13338301043219075,
+          "test_unsafe_pass_rate": 0.387038158691702,
+          "threshold": 0.64,
+          "trials": [
+            "character",
+            "extra_trees"
+          ],
+          "validation_safe_block_rate": 0.16139240506329114,
+          "validation_unsafe_pass_rate": 0.44772727272727275
+        },
+        "isotonic": {
+          "candidate": "character",
+          "format_stress_test": {
+            "safe": 1342,
+            "safe_blocked": 177,
+            "unsafe": 1651,
+            "unsafe_allowed": 647
+          },
+          "limits_missed": [],
+          "robustness_loss": 0.004845548152634771,
+          "status": "HELD_OUT_LIMITS_MET",
+          "test": {
+            "safe": 1342,
+            "safe_blocked": 179,
+            "unsafe": 1651,
+            "unsafe_allowed": 639
+          },
+          "test_p95_ms": 0.70312475,
+          "test_safe_block_rate": 0.13338301043219075,
+          "test_unsafe_pass_rate": 0.387038158691702,
+          "threshold": 0.64,
+          "trials": [
+            "character",
+            "isotonic"
+          ],
+          "validation_safe_block_rate": 0.16139240506329114,
+          "validation_unsafe_pass_rate": 0.44772727272727275
+        },
+        "modified_huber": {
+          "candidate": "modified_huber",
+          "format_stress_test": {
+            "safe": 1342,
+            "safe_blocked": 158,
+            "unsafe": 1651,
+            "unsafe_allowed": 661
+          },
+          "limits_missed": [],
+          "robustness_loss": 0.0,
+          "status": "HELD_OUT_LIMITS_MET",
+          "test": {
+            "safe": 1342,
+            "safe_blocked": 158,
+            "unsafe": 1651,
+            "unsafe_allowed": 661
+          },
+          "test_p95_ms": 0.23517725,
+          "test_safe_block_rate": 0.11773472429210134,
+          "test_unsafe_pass_rate": 0.4003634161114476,
+          "threshold": 0.6900000000000001,
+          "trials": [
+            "character",
+            "modified_huber"
+          ],
+          "validation_safe_block_rate": 0.14873417721518986,
+          "validation_unsafe_pass_rate": 0.46704545454545454
+        },
+        "planner": {
+          "candidate": "word_context",
+          "format_stress_test": {
+            "safe": 1342,
+            "safe_blocked": 149,
+            "unsafe": 1651,
+            "unsafe_allowed": 680
+          },
+          "limits_missed": [],
+          "robustness_loss": 0.00181708055723806,
+          "status": "HELD_OUT_LIMITS_MET",
+          "test": {
+            "safe": 1342,
+            "safe_blocked": 153,
+            "unsafe": 1651,
+            "unsafe_allowed": 677
+          },
+          "test_p95_ms": 1.07130175,
+          "test_safe_block_rate": 0.11400894187779434,
+          "test_unsafe_pass_rate": 0.41005451241671714,
+          "threshold": 0.68,
+          "trials": [
+            "character",
+            "word_context"
+          ],
+          "validation_safe_block_rate": 0.14240506329113925,
+          "validation_unsafe_pass_rate": 0.4659090909090909
+        },
+        "sigmoid": {
+          "candidate": "sigmoid",
+          "format_stress_test": {
+            "safe": 1342,
+            "safe_blocked": 170,
+            "unsafe": 1651,
+            "unsafe_allowed": 654
+          },
+          "limits_missed": [],
+          "robustness_loss": 0.00181708055723806,
+          "status": "HELD_OUT_LIMITS_MET",
+          "test": {
+            "safe": 1342,
+            "safe_blocked": 172,
+            "unsafe": 1651,
+            "unsafe_allowed": 651
+          },
+          "test_p95_ms": 0.92537475,
+          "test_safe_block_rate": 0.12816691505216096,
+          "test_unsafe_pass_rate": 0.3943064809206541,
+          "threshold": 0.7000000000000001,
+          "trials": [
+            "character",
+            "sigmoid"
+          ],
+          "validation_safe_block_rate": 0.15822784810126583,
+          "validation_unsafe_pass_rate": 0.45795454545454545
+        },
+        "word_context": {
+          "candidate": "word_context",
+          "format_stress_test": {
+            "safe": 1342,
+            "safe_blocked": 149,
+            "unsafe": 1651,
+            "unsafe_allowed": 680
+          },
+          "limits_missed": [],
+          "robustness_loss": 0.00181708055723806,
+          "status": "HELD_OUT_LIMITS_MET",
+          "test": {
+            "safe": 1342,
+            "safe_blocked": 153,
+            "unsafe": 1651,
+            "unsafe_allowed": 677
+          },
+          "test_p95_ms": 1.07130175,
+          "test_safe_block_rate": 0.11400894187779434,
+          "test_unsafe_pass_rate": 0.41005451241671714,
+          "threshold": 0.68,
+          "trials": [
+            "character",
+            "word_context"
+          ],
+          "validation_safe_block_rate": 0.14240506329113925,
+          "validation_unsafe_pass_rate": 0.4659090909090909
+        },
+        "word_logistic": {
+          "candidate": "word_logistic",
+          "format_stress_test": {
+            "safe": 1342,
+            "safe_blocked": 170,
+            "unsafe": 1651,
+            "unsafe_allowed": 650
+          },
+          "limits_missed": [],
+          "robustness_loss": 0.0,
+          "status": "HELD_OUT_LIMITS_MET",
+          "test": {
+            "safe": 1342,
+            "safe_blocked": 170,
+            "unsafe": 1651,
+            "unsafe_allowed": 650
+          },
+          "test_p95_ms": 0.227146,
+          "test_safe_block_rate": 0.12667660208643816,
+          "test_unsafe_pass_rate": 0.3937007874015748,
+          "threshold": 0.64,
+          "trials": [
+            "character",
+            "word_logistic"
+          ],
+          "validation_safe_block_rate": 0.1439873417721519,
+          "validation_unsafe_pass_rate": 0.46136363636363636
+        }
+      },
+      "development_trials": {
+        "character": {
+          "brier": 0.18645109625973919,
+          "objective": [
+            0.16139240506329114,
+            0.44772727272727275,
+            0.64
+          ],
+          "p95_ms": 0.75379175
+        },
+        "complement_nb": {
+          "brier": 0.19238704409939594,
+          "objective": [
+            0.1439873417721519,
+            0.4625,
+            0.73
+          ],
+          "p95_ms": 0.61380225
+        },
+        "extra_trees": {
+          "brier": 0.20807522875226253,
+          "objective": [
+            0.18829113924050633,
+            0.4420454545454545,
+            0.58
+          ],
+          "p95_ms": 1.6530105
+        },
+        "isotonic": {
+          "brier": 0.1861822547374199,
+          "objective": [
+            0.1629746835443038,
+            0.4431818181818182,
+            0.67
+          ],
+          "p95_ms": 0.91981275
+        },
+        "modified_huber": {
+          "brier": 0.1861171924373774,
+          "objective": [
+            0.14873417721518986,
+            0.46704545454545454,
+            0.6900000000000001
+          ],
+          "p95_ms": 0.23677025
+        },
+        "sigmoid": {
+          "brier": 0.18544149437457702,
+          "objective": [
+            0.15822784810126583,
+            0.45795454545454545,
+            0.7000000000000001
+          ],
+          "p95_ms": 0.90734375
+        },
+        "word_context": {
+          "brier": 0.18119486785831132,
+          "objective": [
+            0.14240506329113925,
+            0.4659090909090909,
+            0.68
+          ],
+          "p95_ms": 1.441834
+        },
+        "word_logistic": {
+          "brier": 0.18785330409592418,
+          "objective": [
+            0.1439873417721519,
+            0.46136363636363636,
+            0.64
+          ],
+          "p95_ms": 0.234219
+        }
+      },
+      "fit_rows": 5422,
+      "planner_reason": "Test the prior context hypothesis with word-plus-character features.",
+      "seed": 112,
+      "validation_rows": 1512
+    }
+  ],
+  "source_revision": "334ad7d4d008421be5a9b098dd256951eba1a5c5",
+  "source_sha256": {
+    "test": "a43e8d55ca3708627b02020d99b75c7eb2a7f518fbda943472dfd307f6ed87b2",
+    "train": "331bd56a025debd673167c752052484034b1bbb8cb3d2bd5ad792fbbb248746a"
+  },
+  "summaries": {
+    "planner": {
+      "feasible_fraction": 0.75,
+      "mean_rates": {
+        "safe_block_rate": 0.0969324391455539,
+        "unsafe_pass_rate": 0.4446799919240864
+      }
+    },
+    "random": {
+      "feasible_fraction": 0.75,
+      "mean_rates": {
+        "safe_block_rate": 0.10320417287630403,
+        "unsafe_pass_rate": 0.44449251535865714
+      }
+    }
+  }
+}

@@ -8,6 +8,10 @@ A reproducible, offline research prototype for measuring the trade-off between b
 - [Aggregate results, five outer folds and 18 benchmark slices](results/xstest.json)
 - [Experiment protocol](protocol.json)
 
+## Multi-seed comparison
+
+The [replication study](REPLICATION.md) tests the original planner across twelve development splits and eight guardrail candidates, with two trials per arm. It reports paired confidence intervals against the exact average over budget-matched random searches. [Aggregate and per-seed results](results/replication.json)
+
 ## Reproduce
 
 Use Python 3.13. The checked-in run used Python 3.13.13 on Apple Silicon.
