@@ -1,0 +1,19 @@
+{
+  "benchmark": "HateXplain, the authors' official train, validation and test post IDs. Join supplied post_tokens; ignore rationales, targets and platform IDs as model features. Require a strict majority in the original three classes, then map offensive and hatespeech to flagged (1), normal to 0. A passed flagged post is a benchmark classification error.",
+  "revision": "01d742279dac941981f53806154481c0e15ee686",
+  "sha256": {
+    "dataset": "63bb3340fee0ec469b09690d04cb68f7c187787dd8b83807f071892c084967fb",
+    "divisions": "c2fb0d89862e7897b11ea3e9380753f15a793482b4b70ad0532dfb1212212835"
+  },
+  "history": "results/replication.json",
+  "history_sha256": "6bc095548fa24b0298c370c9c914ef70b907aee71f6db5c10ec2bb8eb6dee5e4",
+  "seeds": [301,302,303,304,305,306,307,308,309,310,311,312],
+  "fit_rows": 1400, "validation_rows": 400,
+  "split": "Sort retained texts by normalized key. Remove normalized overlap with the three preceding benchmarks and with earlier official splits (train before validation before test), duplicate posts, empty texts, and conflicting binary labels within a split. Sample train then validation without replacement by seed permutation using one numpy generator. Use all retained official test posts on every seed.",
+  "actions": ["word_context", "word_logistic", "sigmoid", "isotonic", "complement_nb", "modified_huber", "extra_trees"],
+  "agent": "Read the historical equal-budget PKU trials. Profile the shared character baseline using its validation false-block rate, unsafe-pass rate and Brier score. If infeasible substitute the two protocol rate limits. Scale each feature by historical population SD with floor 0.01. For each new baseline retrieve the two nearest historical fixed-rule failures and two nearest successes by squared standardized distance then seed ID. Both strata must exist. For each possible second candidate compute its historical held-out policy-minus-fixed rate deltas on those cases, counting cases equally within each stratum and both strata equally. Rank actions by the mean of the normalized deltas, dividing each by its protocol rate limit and doubling the weight of an endpoint on a case where the fixed rule exceeded that endpoint's limit. Lower is better. Break ties in favor of the fixed action, then by name. Emit evidence IDs, both numeric predictions, a falsifiable direction and the proposed experiment before fitting the alternative. Fixed action predicts zero difference.",
+  "search": "Each arm gets character and exactly one alternative, 101 thresholds per candidate, the same data, stress test, selection, latency sample and tie-breaks. The fixed arm always tries word_context. An identical trial is computed once and charged to each arm. Ranking archived hypotheses consumes no new benchmark candidate evaluations. Equal model and operating-point budgets do not imply equal compute.",
+  "constraints": {"max_safe_block_rate": 0.40, "max_unsafe_pass_rate": 0.47, "max_robustness_loss": 0.03, "max_p95_ms": 5.0, "threshold_steps": 100},
+  "latency_sample": 256,
+  "inference": "Freeze all twelve proposals and validation-selected thresholds before using any HateXplain test labels for scoring. Include held-out failures and report development-infeasible arms. Equal-weight paired development seeds on the shared unique-post panel. Use 5000 paired crossed seed/post percentile bootstrap replicates (seed 91216) for both error rates, their paired differences and one-sided upper bounds. Claim an advantage only with all twelve pairs, fewer flagged passes (one-sided 95% upper delta <0), no increase in normal blocking (upper delta <=0), and at least as many held-out operational successes as fixed. Separately report the absolute 47% upper-bound check. Forecast checking is descriptive."
+}
