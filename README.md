@@ -32,6 +32,10 @@ A second review reduced MiniLM's false-block rate from 5.18% to 3.79%. The one-s
 
 Separate cutoffs gave a 37.65% upper bound on toxic passes. The cascade blocked 3.69% of non-toxic prompts versus 3.45% for the fixed rule, with a paired upper bound of +1.09 percentage points on the difference. [Equal-budget comparison](SEPARATE_THRESHOLDS.md) · [Per-seed results](results/separate_thresholds.json)
 
+## Fixed-rule false blocks as a validation constraint
+
+The fixed rule's validation false-block ceiling admitted a cascade on eight of twelve splits. On those pairs, the toxic-pass upper bound was 34.56% and the false-block difference upper bound was +1.71 percentage points. The joint target was missed. [Constrained selection study](FALSE_BLOCK_CONSTRAINT.md) · [Per-seed results](results/false_block_constraint.json)
+
 ## Reproduce
 
 Use Python 3.13. The checked-in run used Python 3.13.13 on Apple Silicon.
