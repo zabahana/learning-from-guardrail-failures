@@ -43,9 +43,9 @@ def plan(prior):
     return proposals
 
 
-def fit(name, prompts, labels, groups, seed):
+def fit(name, prompts, labels, groups, seed, *, regularization_c=1.0):
     representation, calibration = INTERVENTIONS[name]
-    estimator = model()
+    estimator = model().set_params(logisticregression__C=regularization_c)
     if representation == "word_context":
         estimator.steps[0] = ("features", FeatureUnion([
             ("character", estimator.steps[0][1]),

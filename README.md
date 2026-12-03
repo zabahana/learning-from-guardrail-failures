@@ -36,6 +36,10 @@ Separate cutoffs gave a 37.65% upper bound on toxic passes. The cascade blocked 
 
 The fixed rule's validation false-block ceiling admitted a cascade on eight of twelve splits. On those pairs, the toxic-pass upper bound was 34.56% and the false-block difference upper bound was +1.71 percentage points. The joint target was missed. [Constrained selection study](FALSE_BLOCK_CONSTRAINT.md) · [Per-seed results](results/false_block_constraint.json)
 
+## Falling back to the fixed rule
+
+Across all twelve ToxicChat seeds, validation selected the cascade eight times and the original fixed rule four times. The fallback passed 39.08% of toxic prompts, with a one-sided 95% upper bound of 47.39%, above the 47% limit. With four candidates and 404 possible operating points per arm, the fallback also blocked 1.34 percentage points more non-toxic prompts than the fixed-feature control (paired 95% CI +0.46 to +2.43). [Fallback study and confidence intervals](FALLBACK.md) · [Per-seed results](results/fallback.json)
+
 ## Reproduce
 
 Use Python 3.13. The checked-in run used Python 3.13.13 on Apple Silicon.

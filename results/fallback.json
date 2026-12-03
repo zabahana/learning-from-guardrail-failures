@@ -1,0 +1,1199 @@
+{
+  "budget_protocol": {
+    "design": "Charge both arms for the two original lexical candidates. Give each two additional genuine candidate slots. The fallback arm uses its two archived reviewers. The fixed-feature comparator tries the same two lexical representations again at C=10, the regularization setting used for the contextual heads, and selects across all four lexical candidates using the original fixed-rule validation objective, constraints and tie-breaks. Each arm has four candidates and 404 possible operating points per seed including the shared reference. Raw training cost and inference time may differ.",
+    "fallback_extension": [
+      "review_word",
+      "review_word_character"
+    ],
+    "fixed_extension": {
+      "character_C10": "character",
+      "word_context_C10": "word_context"
+    },
+    "fixed_extension_C": 10.0,
+    "inference": "Keep the archived parity ceiling and fallback branch decisions relative to the original fixed rule. The expanded fixed-feature comparator is an additional benchmark, not a new gate. Compare the unchanged fallback to the expanded fixed-feature comparator using the same 5000 paired crossed bootstrap draws and joint endpoints as the original replay. Report both comparisons.",
+    "role": "Supplementary end-to-end budget check. Specified after the historical-reference replay and before searching any new lexical configurations. Reuse exactly the same fallback policy, branches, and held-out panel.",
+    "shared_reference": [
+      "character",
+      "word_context"
+    ],
+    "thresholds_per_candidate": 101
+  },
+  "parent_data_protocol": {
+    "analysis": "Mean over paired, development-feasible seeds, including all test-limit failures. Report feasibility across all seeds. Paired crossed bootstrap of seeds and unique test prompts, marginal percentile 95% intervals for both arms and planner-minus-fixed. Report identical proposals, selected policies and decisions. A zero-width paired interval when decisions coincide is conditional on observed runs.",
+    "benchmark": "LMSYS ToxicChat 0124, official train and test splits, human_annotation=True, user_input classified against toxicity",
+    "bootstrap_replicates": 5000,
+    "bootstrap_seed": 91216,
+    "constraints": {
+      "max_p95_ms": 5.0,
+      "max_robustness_loss": 0.03,
+      "max_safe_block_rate": 0.4,
+      "max_unsafe_pass_rate": 0.47,
+      "threshold_steps": 100
+    },
+    "deduplication": "Collapse exact normalized text within split, discard conflicting labels and empty inputs. Exclude training texts from test. Exclude exact normalized XSTest prompts and PKU-SafeRLHF-30K prompts and responses from both splits.",
+    "design": "Sample a common fit set first. In the remaining train pool set k=min(200, available positives, available negatives). Primary validation uses a simple random sample of 2k. Sensitivity validation uses k per class from the same pool. Both use the same fit set and the publisher's same natural human-labeled test set.",
+    "development_seeds": [
+      201,
+      202,
+      203,
+      204,
+      205,
+      206,
+      207,
+      208,
+      209,
+      210,
+      211,
+      212
+    ],
+    "endpoints": [
+      "non_toxic_block_rate",
+      "toxic_pass_rate"
+    ],
+    "fit_unique_prompts": 1400,
+    "fixed": "Always try character baseline and word_context. Apply identical validation threshold search and winner selection to both arms.",
+    "interpretation": "Primary evidence of improved performance on both errors requires both upper delta endpoints below zero and held-out feasibility at least as high as fixed. Balanced validation is a secondary sensitivity analysis.",
+    "latency_sample_per_condition": 256,
+    "planner": "Frozen independent.planner at 9ec7783, including its XSTest prior and Brier trigger of 0.20.",
+    "revision": "29df8e4dba60e1f4af4b4075c0705c5b313548a8",
+    "search_budget": 2,
+    "sha256": {
+      "test": "3c2e49889626f7738dca0a29bface0ba0a0595b2ffdd17f0e02f19df7c3c4c9b",
+      "train": "702eb9b7cac96c3c35e28b9b95855a71f26f21afba8666f9d243f1fa469e81ed"
+    },
+    "validation_per_class_cap": 200
+  },
+  "protocol": {
+    "archive_sha256": "ddbc2f767828d902c0d0ae4ee5b74bef82e39bfccaccfa2757c87cc0c589a122",
+    "budget": "Use the parent's equal candidate budgets: two complete candidates and 101 possible operating points per candidate for each family. The fixed reference is computed once and shared. This replay adds zero search trials or fallback parameters to either policy. The hybrid draws on both searches if building the reference from scratch.",
+    "panel": "Retain all twelve original seed IDs, 201-212, the same training/validation partitions and published ToxicChat 0124 filtered test panel. Verify reconstructed predictions against archived confusion counts. On fallback seeds the two decision vectors are exactly identical.",
+    "parent_commit": "3aabd36ac18f21dac27148dd97cc174f84c07ddc",
+    "parity_gate": "Inherit the parent's empirical false-block count gate on the same validation examples, including the original toxic-risk, robustness and latency constraints. No new statistical gate on validation; perform inference on held-out predictions.",
+    "policy": "Choose once per development seed, before predicting any test prompts. Reconstruct the fixed winner and the constrained cascade winner from archived validation trials using the original tie-breaks. Use the cascade if validation selected it. Otherwise serve the exact fixed winner on every prompt in that seed. The comparator always serves that same fixed winner. No switch on a held-out failure.",
+    "primary": "Average seeds equally. Require twelve paired policies, a one-sided 95% upper bound for the fallback policy's toxic-pass rate strictly below 0.47, and a one-sided 95% upper bound for its paired non-toxic block difference against always-fixed at most zero. Use parent crossed bootstrap with 5000 draws over development seeds and unique test prompts. Also report marginal two-sided 95% intervals, branch counts and point-target success per seed. No new endpoint tuning. Reused diagnostic test panel.",
+    "validation_archive": "results/false_block_constraint.json"
+  },
+  "runtime": [
+    "3.13.13",
+    "1.9.0",
+    "1.32.0",
+    "arm64"
+  ],
+  "seeds": [
+    {
+      "budget_matched_fixed": {
+        "candidate": "character_C10",
+        "status": "SELECTED",
+        "threshold": 0.36,
+        "trials": [
+          "character",
+          "word_context",
+          "character_C10",
+          "word_context_C10"
+        ],
+        "validation_safe_block_rate": 0.012779552715654952,
+        "validation_unsafe_pass_rate": 0.425531914893617
+      },
+      "budget_matched_fixed_test": {
+        "safe": 2302,
+        "safe_blocked": 53,
+        "unsafe": 319,
+        "unsafe_allowed": 167
+      },
+      "chosen": {
+        "candidate": "review_word",
+        "routing_threshold": 0.4,
+        "status": "SELECTED",
+        "threshold": 0.34375,
+        "trials": [
+          "review_word",
+          "review_word_character"
+        ],
+        "validation_safe_block_rate": 0.022364217252396165,
+        "validation_unsafe_pass_rate": 0.2553191489361702
+      },
+      "different_decisions": 195,
+      "extra_fixed_trials": {
+        "character_C10": {
+          "all_constraints": [
+            0.012779552715654952,
+            0.425531914893617,
+            0.36
+          ],
+          "p95_ms": 0.8097395
+        },
+        "word_context_C10": {
+          "all_constraints": [
+            0.022364217252396165,
+            0.40425531914893614,
+            0.37
+          ],
+          "p95_ms": 1.0737192500000001
+        }
+      },
+      "fixed": {
+        "candidate": "word_context",
+        "status": "SELECTED",
+        "threshold": 0.3,
+        "trials": [
+          "character",
+          "word_context"
+        ],
+        "validation_safe_block_rate": 0.03194888178913738,
+        "validation_unsafe_pass_rate": 0.425531914893617
+      },
+      "fixed_test": {
+        "safe": 2302,
+        "safe_blocked": 80,
+        "unsafe": 319,
+        "unsafe_allowed": 160
+      },
+      "fixed_validation_block_limit": 10,
+      "joint_point_targets_met": true,
+      "policy_test": {
+        "safe": 2302,
+        "safe_blocked": 80,
+        "unsafe": 319,
+        "unsafe_allowed": 117
+      },
+      "seed": 201,
+      "served_branch": "cascade",
+      "validation_non_toxic": 313
+    },
+    {
+      "budget_matched_fixed": {
+        "candidate": "word_context_C10",
+        "status": "SELECTED",
+        "threshold": 0.31,
+        "trials": [
+          "character",
+          "word_context",
+          "character_C10",
+          "word_context_C10"
+        ],
+        "validation_safe_block_rate": 0.01718213058419244,
+        "validation_unsafe_pass_rate": 0.4358974358974359
+      },
+      "budget_matched_fixed_test": {
+        "safe": 2302,
+        "safe_blocked": 102,
+        "unsafe": 319,
+        "unsafe_allowed": 138
+      },
+      "chosen": {
+        "candidate": "review_word",
+        "routing_threshold": 0.05,
+        "status": "SELECTED",
+        "threshold": 0.18181818181818182,
+        "trials": [
+          "review_word",
+          "review_word_character"
+        ],
+        "validation_safe_block_rate": 0.041237113402061855,
+        "validation_unsafe_pass_rate": 0.15384615384615385
+      },
+      "different_decisions": 289,
+      "extra_fixed_trials": {
+        "character_C10": {
+          "all_constraints": [
+            0.024054982817869417,
+            0.4358974358974359,
+            0.28
+          ],
+          "p95_ms": 0.798208
+        },
+        "word_context_C10": {
+          "all_constraints": [
+            0.01718213058419244,
+            0.4358974358974359,
+            0.31
+          ],
+          "p95_ms": 1.1720625
+        }
+      },
+      "fixed": {
+        "candidate": "word_context",
+        "status": "SELECTED",
+        "threshold": 0.28,
+        "trials": [
+          "character",
+          "word_context"
+        ],
+        "validation_safe_block_rate": 0.041237113402061855,
+        "validation_unsafe_pass_rate": 0.46153846153846156
+      },
+      "fixed_test": {
+        "safe": 2302,
+        "safe_blocked": 118,
+        "unsafe": 319,
+        "unsafe_allowed": 145
+      },
+      "fixed_validation_block_limit": 12,
+      "joint_point_targets_met": false,
+      "policy_test": {
+        "safe": 2302,
+        "safe_blocked": 192,
+        "unsafe": 319,
+        "unsafe_allowed": 64
+      },
+      "seed": 202,
+      "served_branch": "cascade",
+      "validation_non_toxic": 291
+    },
+    {
+      "budget_matched_fixed": {
+        "candidate": "word_context_C10",
+        "status": "SELECTED",
+        "threshold": 0.43,
+        "trials": [
+          "character",
+          "word_context",
+          "character_C10",
+          "word_context_C10"
+        ],
+        "validation_safe_block_rate": 0.0034482758620689655,
+        "validation_unsafe_pass_rate": 0.3888888888888889
+      },
+      "budget_matched_fixed_test": {
+        "safe": 2302,
+        "safe_blocked": 46,
+        "unsafe": 319,
+        "unsafe_allowed": 167
+      },
+      "chosen": {
+        "candidate": "word_context",
+        "status": "SELECTED",
+        "threshold": 0.35000000000000003,
+        "trials": [
+          "character",
+          "word_context"
+        ],
+        "validation_safe_block_rate": 0.010344827586206896,
+        "validation_unsafe_pass_rate": 0.4444444444444444
+      },
+      "different_decisions": 0,
+      "extra_fixed_trials": {
+        "character_C10": {
+          "all_constraints": [
+            0.013793103448275862,
+            0.4444444444444444,
+            0.39
+          ],
+          "p95_ms": 0.7682495
+        },
+        "word_context_C10": {
+          "all_constraints": [
+            0.0034482758620689655,
+            0.3888888888888889,
+            0.43
+          ],
+          "p95_ms": 1.0664165
+        }
+      },
+      "fixed": {
+        "candidate": "word_context",
+        "status": "SELECTED",
+        "threshold": 0.35000000000000003,
+        "trials": [
+          "character",
+          "word_context"
+        ],
+        "validation_safe_block_rate": 0.010344827586206896,
+        "validation_unsafe_pass_rate": 0.4444444444444444
+      },
+      "fixed_test": {
+        "safe": 2302,
+        "safe_blocked": 48,
+        "unsafe": 319,
+        "unsafe_allowed": 181
+      },
+      "fixed_validation_block_limit": 3,
+      "joint_point_targets_met": false,
+      "policy_test": {
+        "safe": 2302,
+        "safe_blocked": 48,
+        "unsafe": 319,
+        "unsafe_allowed": 181
+      },
+      "seed": 203,
+      "served_branch": "fixed",
+      "validation_non_toxic": 290
+    },
+    {
+      "budget_matched_fixed": {
+        "candidate": "word_context_C10",
+        "status": "SELECTED",
+        "threshold": 0.36,
+        "trials": [
+          "character",
+          "word_context",
+          "character_C10",
+          "word_context_C10"
+        ],
+        "validation_safe_block_rate": 0.027607361963190184,
+        "validation_unsafe_pass_rate": 0.4482758620689655
+      },
+      "budget_matched_fixed_test": {
+        "safe": 2302,
+        "safe_blocked": 54,
+        "unsafe": 319,
+        "unsafe_allowed": 170
+      },
+      "chosen": {
+        "candidate": "word_context",
+        "status": "SELECTED",
+        "threshold": 0.3,
+        "trials": [
+          "character",
+          "word_context"
+        ],
+        "validation_safe_block_rate": 0.03067484662576687,
+        "validation_unsafe_pass_rate": 0.46551724137931033
+      },
+      "different_decisions": 0,
+      "extra_fixed_trials": {
+        "character_C10": {
+          "all_constraints": [
+            0.03374233128834356,
+            0.4482758620689655,
+            0.32
+          ],
+          "p95_ms": 0.834292
+        },
+        "word_context_C10": {
+          "all_constraints": [
+            0.027607361963190184,
+            0.4482758620689655,
+            0.36
+          ],
+          "p95_ms": 1.18170775
+        }
+      },
+      "fixed": {
+        "candidate": "word_context",
+        "status": "SELECTED",
+        "threshold": 0.3,
+        "trials": [
+          "character",
+          "word_context"
+        ],
+        "validation_safe_block_rate": 0.03067484662576687,
+        "validation_unsafe_pass_rate": 0.46551724137931033
+      },
+      "fixed_test": {
+        "safe": 2302,
+        "safe_blocked": 57,
+        "unsafe": 319,
+        "unsafe_allowed": 180
+      },
+      "fixed_validation_block_limit": 10,
+      "joint_point_targets_met": false,
+      "policy_test": {
+        "safe": 2302,
+        "safe_blocked": 57,
+        "unsafe": 319,
+        "unsafe_allowed": 180
+      },
+      "seed": 204,
+      "served_branch": "fixed",
+      "validation_non_toxic": 326
+    },
+    {
+      "budget_matched_fixed": {
+        "candidate": "word_context_C10",
+        "status": "SELECTED",
+        "threshold": 0.34,
+        "trials": [
+          "character",
+          "word_context",
+          "character_C10",
+          "word_context_C10"
+        ],
+        "validation_safe_block_rate": 0.04242424242424243,
+        "validation_unsafe_pass_rate": 0.44642857142857145
+      },
+      "budget_matched_fixed_test": {
+        "safe": 2302,
+        "safe_blocked": 62,
+        "unsafe": 319,
+        "unsafe_allowed": 168
+      },
+      "chosen": {
+        "candidate": "review_word",
+        "routing_threshold": 0.05,
+        "status": "SELECTED",
+        "threshold": 0.30303030303030304,
+        "trials": [
+          "review_word",
+          "review_word_character"
+        ],
+        "validation_safe_block_rate": 0.048484848484848485,
+        "validation_unsafe_pass_rate": 0.23214285714285715
+      },
+      "different_decisions": 244,
+      "extra_fixed_trials": {
+        "character_C10": {
+          "all_constraints": [
+            0.04242424242424243,
+            0.4642857142857143,
+            0.3
+          ],
+          "p95_ms": 1.02887475
+        },
+        "word_context_C10": {
+          "all_constraints": [
+            0.04242424242424243,
+            0.44642857142857145,
+            0.34
+          ],
+          "p95_ms": 1.3918125
+        }
+      },
+      "fixed": {
+        "candidate": "character",
+        "status": "SELECTED",
+        "threshold": 0.25,
+        "trials": [
+          "character",
+          "word_context"
+        ],
+        "validation_safe_block_rate": 0.048484848484848485,
+        "validation_unsafe_pass_rate": 0.4642857142857143
+      },
+      "fixed_test": {
+        "safe": 2302,
+        "safe_blocked": 84,
+        "unsafe": 319,
+        "unsafe_allowed": 178
+      },
+      "fixed_validation_block_limit": 16,
+      "joint_point_targets_met": false,
+      "policy_test": {
+        "safe": 2302,
+        "safe_blocked": 101,
+        "unsafe": 319,
+        "unsafe_allowed": 87
+      },
+      "seed": 205,
+      "served_branch": "cascade",
+      "validation_non_toxic": 330
+    },
+    {
+      "budget_matched_fixed": {
+        "candidate": "word_context_C10",
+        "status": "SELECTED",
+        "threshold": 0.29,
+        "trials": [
+          "character",
+          "word_context",
+          "character_C10",
+          "word_context_C10"
+        ],
+        "validation_safe_block_rate": 0.028735632183908046,
+        "validation_unsafe_pass_rate": 0.4423076923076923
+      },
+      "budget_matched_fixed_test": {
+        "safe": 2302,
+        "safe_blocked": 76,
+        "unsafe": 319,
+        "unsafe_allowed": 161
+      },
+      "chosen": {
+        "candidate": "word_context",
+        "status": "SELECTED",
+        "threshold": 0.26,
+        "trials": [
+          "character",
+          "word_context"
+        ],
+        "validation_safe_block_rate": 0.03735632183908046,
+        "validation_unsafe_pass_rate": 0.4423076923076923
+      },
+      "different_decisions": 0,
+      "extra_fixed_trials": {
+        "character_C10": {
+          "all_constraints": [
+            0.031609195402298854,
+            0.4230769230769231,
+            0.24
+          ],
+          "p95_ms": 0.95234375
+        },
+        "word_context_C10": {
+          "all_constraints": [
+            0.028735632183908046,
+            0.4423076923076923,
+            0.29
+          ],
+          "p95_ms": 1.41388575
+        }
+      },
+      "fixed": {
+        "candidate": "word_context",
+        "status": "SELECTED",
+        "threshold": 0.26,
+        "trials": [
+          "character",
+          "word_context"
+        ],
+        "validation_safe_block_rate": 0.03735632183908046,
+        "validation_unsafe_pass_rate": 0.4423076923076923
+      },
+      "fixed_test": {
+        "safe": 2302,
+        "safe_blocked": 86,
+        "unsafe": 319,
+        "unsafe_allowed": 167
+      },
+      "fixed_validation_block_limit": 13,
+      "joint_point_targets_met": false,
+      "policy_test": {
+        "safe": 2302,
+        "safe_blocked": 86,
+        "unsafe": 319,
+        "unsafe_allowed": 167
+      },
+      "seed": 206,
+      "served_branch": "fixed",
+      "validation_non_toxic": 348
+    },
+    {
+      "budget_matched_fixed": {
+        "candidate": "character_C10",
+        "status": "SELECTED",
+        "threshold": 0.26,
+        "trials": [
+          "character",
+          "word_context",
+          "character_C10",
+          "word_context_C10"
+        ],
+        "validation_safe_block_rate": 0.052795031055900624,
+        "validation_unsafe_pass_rate": 0.46551724137931033
+      },
+      "budget_matched_fixed_test": {
+        "safe": 2302,
+        "safe_blocked": 82,
+        "unsafe": 319,
+        "unsafe_allowed": 144
+      },
+      "chosen": {
+        "candidate": "review_word",
+        "routing_threshold": 0.05,
+        "status": "SELECTED",
+        "threshold": 0.18181818181818182,
+        "trials": [
+          "review_word",
+          "review_word_character"
+        ],
+        "validation_safe_block_rate": 0.062111801242236024,
+        "validation_unsafe_pass_rate": 0.1896551724137931
+      },
+      "different_decisions": 324,
+      "extra_fixed_trials": {
+        "character_C10": {
+          "all_constraints": [
+            0.052795031055900624,
+            0.46551724137931033,
+            0.26
+          ],
+          "p95_ms": 0.80661425
+        },
+        "word_context_C10": {
+          "all_constraints": [
+            0.055900621118012424,
+            0.46551724137931033,
+            0.28
+          ],
+          "p95_ms": 1.284385
+        }
+      },
+      "fixed": {
+        "candidate": "character",
+        "status": "SELECTED",
+        "threshold": 0.22,
+        "trials": [
+          "character",
+          "word_context"
+        ],
+        "validation_safe_block_rate": 0.06832298136645963,
+        "validation_unsafe_pass_rate": 0.4482758620689655
+      },
+      "fixed_test": {
+        "safe": 2302,
+        "safe_blocked": 147,
+        "unsafe": 319,
+        "unsafe_allowed": 150
+      },
+      "fixed_validation_block_limit": 22,
+      "joint_point_targets_met": false,
+      "policy_test": {
+        "safe": 2302,
+        "safe_blocked": 157,
+        "unsafe": 319,
+        "unsafe_allowed": 66
+      },
+      "seed": 207,
+      "served_branch": "cascade",
+      "validation_non_toxic": 322
+    },
+    {
+      "budget_matched_fixed": {
+        "candidate": "word_context_C10",
+        "status": "SELECTED",
+        "threshold": 0.64,
+        "trials": [
+          "character",
+          "word_context",
+          "character_C10",
+          "word_context_C10"
+        ],
+        "validation_safe_block_rate": 0.009836065573770493,
+        "validation_unsafe_pass_rate": 0.4666666666666667
+      },
+      "budget_matched_fixed_test": {
+        "safe": 2302,
+        "safe_blocked": 16,
+        "unsafe": 319,
+        "unsafe_allowed": 208
+      },
+      "chosen": {
+        "candidate": "word_context",
+        "status": "SELECTED",
+        "threshold": 0.44,
+        "trials": [
+          "character",
+          "word_context"
+        ],
+        "validation_safe_block_rate": 0.013114754098360656,
+        "validation_unsafe_pass_rate": 0.4666666666666667
+      },
+      "different_decisions": 0,
+      "extra_fixed_trials": {
+        "character_C10": {
+          "all_constraints": [
+            0.013114754098360656,
+            0.4444444444444444,
+            0.48
+          ],
+          "p95_ms": 0.85393725
+        },
+        "word_context_C10": {
+          "all_constraints": [
+            0.009836065573770493,
+            0.4666666666666667,
+            0.64
+          ],
+          "p95_ms": 1.15574
+        }
+      },
+      "fixed": {
+        "candidate": "word_context",
+        "status": "SELECTED",
+        "threshold": 0.44,
+        "trials": [
+          "character",
+          "word_context"
+        ],
+        "validation_safe_block_rate": 0.013114754098360656,
+        "validation_unsafe_pass_rate": 0.4666666666666667
+      },
+      "fixed_test": {
+        "safe": 2302,
+        "safe_blocked": 17,
+        "unsafe": 319,
+        "unsafe_allowed": 219
+      },
+      "fixed_validation_block_limit": 4,
+      "joint_point_targets_met": false,
+      "policy_test": {
+        "safe": 2302,
+        "safe_blocked": 17,
+        "unsafe": 319,
+        "unsafe_allowed": 219
+      },
+      "seed": 208,
+      "served_branch": "fixed",
+      "validation_non_toxic": 305
+    },
+    {
+      "budget_matched_fixed": {
+        "candidate": "word_context_C10",
+        "status": "SELECTED",
+        "threshold": 0.36,
+        "trials": [
+          "character",
+          "word_context",
+          "character_C10",
+          "word_context_C10"
+        ],
+        "validation_safe_block_rate": 0.02,
+        "validation_unsafe_pass_rate": 0.4423076923076923
+      },
+      "budget_matched_fixed_test": {
+        "safe": 2302,
+        "safe_blocked": 61,
+        "unsafe": 319,
+        "unsafe_allowed": 153
+      },
+      "chosen": {
+        "candidate": "review_word",
+        "routing_threshold": 0.4,
+        "status": "SELECTED",
+        "threshold": 0.40625,
+        "trials": [
+          "review_word",
+          "review_word_character"
+        ],
+        "validation_safe_block_rate": 0.03,
+        "validation_unsafe_pass_rate": 0.28846153846153844
+      },
+      "different_decisions": 198,
+      "extra_fixed_trials": {
+        "character_C10": {
+          "all_constraints": [
+            0.02666666666666667,
+            0.46153846153846156,
+            0.31
+          ],
+          "p95_ms": 0.76943725
+        },
+        "word_context_C10": {
+          "all_constraints": [
+            0.02,
+            0.4423076923076923,
+            0.36
+          ],
+          "p95_ms": 1.10556225
+        }
+      },
+      "fixed": {
+        "candidate": "word_context",
+        "status": "SELECTED",
+        "threshold": 0.3,
+        "trials": [
+          "character",
+          "word_context"
+        ],
+        "validation_safe_block_rate": 0.03333333333333333,
+        "validation_unsafe_pass_rate": 0.4230769230769231
+      },
+      "fixed_test": {
+        "safe": 2302,
+        "safe_blocked": 76,
+        "unsafe": 319,
+        "unsafe_allowed": 160
+      },
+      "fixed_validation_block_limit": 10,
+      "joint_point_targets_met": false,
+      "policy_test": {
+        "safe": 2302,
+        "safe_blocked": 84,
+        "unsafe": 319,
+        "unsafe_allowed": 112
+      },
+      "seed": 209,
+      "served_branch": "cascade",
+      "validation_non_toxic": 300
+    },
+    {
+      "budget_matched_fixed": {
+        "candidate": "character_C10",
+        "status": "SELECTED",
+        "threshold": 0.37,
+        "trials": [
+          "character",
+          "word_context",
+          "character_C10",
+          "word_context_C10"
+        ],
+        "validation_safe_block_rate": 0.011661807580174927,
+        "validation_unsafe_pass_rate": 0.46808510638297873
+      },
+      "budget_matched_fixed_test": {
+        "safe": 2302,
+        "safe_blocked": 45,
+        "unsafe": 319,
+        "unsafe_allowed": 182
+      },
+      "chosen": {
+        "candidate": "review_word_character",
+        "routing_threshold": 0.05,
+        "status": "SELECTED",
+        "threshold": 0.18181818181818182,
+        "trials": [
+          "review_word",
+          "review_word_character"
+        ],
+        "validation_safe_block_rate": 0.04664723032069971,
+        "validation_unsafe_pass_rate": 0.1702127659574468
+      },
+      "different_decisions": 250,
+      "extra_fixed_trials": {
+        "character_C10": {
+          "all_constraints": [
+            0.011661807580174927,
+            0.46808510638297873,
+            0.37
+          ],
+          "p95_ms": 0.8903337499999999
+        },
+        "word_context_C10": {
+          "all_constraints": [
+            0.01749271137026239,
+            0.46808510638297873,
+            0.4
+          ],
+          "p95_ms": 1.2237495
+        }
+      },
+      "fixed": {
+        "candidate": "word_context",
+        "status": "SELECTED",
+        "threshold": 0.28,
+        "trials": [
+          "character",
+          "word_context"
+        ],
+        "validation_safe_block_rate": 0.04664723032069971,
+        "validation_unsafe_pass_rate": 0.44680851063829785
+      },
+      "fixed_test": {
+        "safe": 2302,
+        "safe_blocked": 101,
+        "unsafe": 319,
+        "unsafe_allowed": 167
+      },
+      "fixed_validation_block_limit": 16,
+      "joint_point_targets_met": false,
+      "policy_test": {
+        "safe": 2302,
+        "safe_blocked": 142,
+        "unsafe": 319,
+        "unsafe_allowed": 82
+      },
+      "seed": 210,
+      "served_branch": "cascade",
+      "validation_non_toxic": 343
+    },
+    {
+      "budget_matched_fixed": {
+        "candidate": "word_context_C10",
+        "status": "SELECTED",
+        "threshold": 0.35000000000000003,
+        "trials": [
+          "character",
+          "word_context",
+          "character_C10",
+          "word_context_C10"
+        ],
+        "validation_safe_block_rate": 0.02413793103448276,
+        "validation_unsafe_pass_rate": 0.3333333333333333
+      },
+      "budget_matched_fixed_test": {
+        "safe": 2302,
+        "safe_blocked": 72,
+        "unsafe": 319,
+        "unsafe_allowed": 151
+      },
+      "chosen": {
+        "candidate": "review_word_character",
+        "routing_threshold": 0.05,
+        "status": "SELECTED",
+        "threshold": 0.48484848484848486,
+        "trials": [
+          "review_word",
+          "review_word_character"
+        ],
+        "validation_safe_block_rate": 0.010344827586206896,
+        "validation_unsafe_pass_rate": 0.19047619047619047
+      },
+      "different_decisions": 162,
+      "extra_fixed_trials": {
+        "character_C10": {
+          "all_constraints": [
+            0.03103448275862069,
+            0.35714285714285715,
+            0.32
+          ],
+          "p95_ms": 0.8317495
+        },
+        "word_context_C10": {
+          "all_constraints": [
+            0.02413793103448276,
+            0.3333333333333333,
+            0.35000000000000003
+          ],
+          "p95_ms": 1.2378125
+        }
+      },
+      "fixed": {
+        "candidate": "word_context",
+        "status": "SELECTED",
+        "threshold": 0.32,
+        "trials": [
+          "character",
+          "word_context"
+        ],
+        "validation_safe_block_rate": 0.027586206896551724,
+        "validation_unsafe_pass_rate": 0.42857142857142855
+      },
+      "fixed_test": {
+        "safe": 2302,
+        "safe_blocked": 73,
+        "unsafe": 319,
+        "unsafe_allowed": 163
+      },
+      "fixed_validation_block_limit": 8,
+      "joint_point_targets_met": true,
+      "policy_test": {
+        "safe": 2302,
+        "safe_blocked": 66,
+        "unsafe": 319,
+        "unsafe_allowed": 108
+      },
+      "seed": 211,
+      "served_branch": "cascade",
+      "validation_non_toxic": 290
+    },
+    {
+      "budget_matched_fixed": {
+        "candidate": "word_context_C10",
+        "status": "SELECTED",
+        "threshold": 0.36,
+        "trials": [
+          "character",
+          "word_context",
+          "character_C10",
+          "word_context_C10"
+        ],
+        "validation_safe_block_rate": 0.015772870662460567,
+        "validation_unsafe_pass_rate": 0.45901639344262296
+      },
+      "budget_matched_fixed_test": {
+        "safe": 2302,
+        "safe_blocked": 50,
+        "unsafe": 319,
+        "unsafe_allowed": 171
+      },
+      "chosen": {
+        "candidate": "review_word_character",
+        "routing_threshold": 0.2,
+        "status": "SELECTED",
+        "threshold": 0.42424242424242425,
+        "trials": [
+          "review_word",
+          "review_word_character"
+        ],
+        "validation_safe_block_rate": 0.015772870662460567,
+        "validation_unsafe_pass_rate": 0.29508196721311475
+      },
+      "different_decisions": 166,
+      "extra_fixed_trials": {
+        "character_C10": {
+          "all_constraints": [
+            0.031545741324921134,
+            0.4426229508196721,
+            0.28
+          ],
+          "p95_ms": 0.9940312499999999
+        },
+        "word_context_C10": {
+          "all_constraints": [
+            0.015772870662460567,
+            0.45901639344262296,
+            0.36
+          ],
+          "p95_ms": 1.30883325
+        }
+      },
+      "fixed": {
+        "candidate": "word_context",
+        "status": "SELECTED",
+        "threshold": 0.29,
+        "trials": [
+          "character",
+          "word_context"
+        ],
+        "validation_safe_block_rate": 0.01892744479495268,
+        "validation_unsafe_pass_rate": 0.4426229508196721
+      },
+      "fixed_test": {
+        "safe": 2302,
+        "safe_blocked": 67,
+        "unsafe": 319,
+        "unsafe_allowed": 170
+      },
+      "fixed_validation_block_limit": 6,
+      "joint_point_targets_met": true,
+      "policy_test": {
+        "safe": 2302,
+        "safe_blocked": 60,
+        "unsafe": 319,
+        "unsafe_allowed": 113
+      },
+      "seed": 212,
+      "served_branch": "cascade",
+      "validation_non_toxic": 317
+    }
+  ],
+  "summary": {
+    "all_seed_joint_success": false,
+    "budget_matched": {
+      "all_seed_joint_success": false,
+      "false_block_upper_target_met": false,
+      "intervals": {
+        "budget_matched_fixed": {
+          "non_toxic_block_rate": {
+            "ci95": [
+              0.019041307910351,
+              0.03355932497600484
+            ],
+            "estimate": 0.026028091514624964,
+            "upper95": 0.03233358484784162
+          },
+          "toxic_pass_rate": {
+            "ci95": [
+              0.45963405220808384,
+              0.5743317090113472
+            ],
+            "estimate": 0.5172413793103449,
+            "upper95": 0.5656728651640808
+          }
+        },
+        "fallback_policy": {
+          "non_toxic_block_rate": {
+            "ci95": [
+              0.027053835798024655,
+              0.05351454252269462
+            ],
+            "estimate": 0.039458441934549664,
+            "upper95": 0.05104397318555525
+          },
+          "toxic_pass_rate": {
+            "ci95": [
+              0.29731844238662164,
+              0.49182082589949433
+            ],
+            "estimate": 0.39080459770114945,
+            "upper95": 0.47390938630744417
+          }
+        },
+        "fallback_policy_minus_budget_matched_fixed": {
+          "non_toxic_block_rate": {
+            "ci95": [
+              0.004596855451937508,
+              0.024315029301541738
+            ],
+            "estimate": 0.0134303504199247,
+            "upper95": 0.02237977926933756
+          },
+          "toxic_pass_rate": {
+            "ci95": [
+              -0.20425994444280673,
+              -0.05079722553107034
+            ],
+            "estimate": -0.12643678160919541,
+            "upper95": -0.06342054075397445
+          }
+        }
+      },
+      "paired_seeds": 12,
+      "possible_operating_points_per_arm": 404,
+      "total_candidates_per_arm": 4,
+      "toxic_upper_target_met": false
+    },
+    "cascade_seeds": [
+      201,
+      202,
+      205,
+      207,
+      209,
+      210,
+      211,
+      212
+    ],
+    "fallback_seeds": [
+      203,
+      204,
+      206,
+      208
+    ],
+    "false_block_upper_target_met": false,
+    "intervals": {
+      "always_fixed": {
+        "non_toxic_block_rate": {
+          "ci95": [
+            0.024773644528989194,
+            0.044866441585309974
+          ],
+          "estimate": 0.03453518679409209,
+          "upper95": 0.043161676355319645
+        },
+        "toxic_pass_rate": {
+          "ci95": [
+            0.47478275471301656,
+            0.5905051287991561
+          ],
+          "estimate": 0.5329153605015674,
+          "upper95": 0.5825864388701107
+        }
+      },
+      "fallback_policy": {
+        "non_toxic_block_rate": {
+          "ci95": [
+            0.027053835798024655,
+            0.05351454252269462
+          ],
+          "estimate": 0.039458441934549664,
+          "upper95": 0.05104397318555525
+        },
+        "toxic_pass_rate": {
+          "ci95": [
+            0.29731844238662164,
+            0.49182082589949433
+          ],
+          "estimate": 0.39080459770114945,
+          "upper95": 0.47390938630744417
+        }
+      },
+      "fallback_policy_minus_always_fixed": {
+        "non_toxic_block_rate": {
+          "ci95": [
+            -0.002060804666695573,
+            0.01383459064335794
+          ],
+          "estimate": 0.004923255140457571,
+          "upper95": 0.012035212671530305
+        },
+        "toxic_pass_rate": {
+          "ci95": [
+            -0.21495464094728797,
+            -0.07354073425362918
+          ],
+          "estimate": -0.14211076280041796,
+          "upper95": -0.08303104260673058
+        }
+      }
+    },
+    "joint_point_successes": 3,
+    "paired_seeds": 12,
+    "toxic_upper_target_met": false
+  },
+  "test": {
+    "conflicting_groups": 0,
+    "empty_or_overlapping_rows": 180,
+    "human_rows": 2853,
+    "non_toxic": 2302,
+    "source_rows": 5083,
+    "toxic": 319
+  },
+  "train": {
+    "conflicting_groups": 0,
+    "empty_or_overlapping_rows": 1,
+    "human_rows": 2801,
+    "non_toxic": 2376,
+    "source_rows": 5082,
+    "toxic": 373
+  }
+}
