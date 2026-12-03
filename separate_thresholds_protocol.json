@@ -1,0 +1,12 @@
+{
+  "parent": "94b0293, same fitted cascade components, two candidates per arm, 12 development seeds (201-212), human-annotated ToxicChat 0124 test panel, splits, constraints and bootstrap.",
+  "arms": {"cascade": ["review_word", "review_word_character"], "fixed": ["character", "word_context"]},
+  "routing_grid": [0.05, 0.20, 0.40],
+  "review_grid_sizes": [34, 34, 33],
+  "grids": "For each routing cutoff, independently space its specified number of review cutoffs uniformly over [0,1], including both endpoints. No interpolation, threshold retries or extra diagonal sweep. The fixed rule retains its original uniform 101 cutoffs. Both arms have 202 prespecified operating points per seed.",
+  "calibration": "For each fixed routing cutoff, give early exits a sentinel score below zero and routed prompts their second-stage score. Apply the prior exact order-statistic cap on toxic calibration scores. Divide family error 0.05 across two reviewers times three routing cutoffs. Nested review thresholds on each route inherit the bound. A negative cap means no admissible review cutoff for that route.",
+  "selection": "Within each complete cascade policy minimize validation false-block rate, then toxic-pass rate, then lower review threshold, then higher routing cutoff; enforce original quality, format robustness and risk limits. Measure uncached end-to-end p95 at each policy's quality-selected pair. Apply the original 5 ms latency gate without retries. Between candidates use the original tie-breaks. Keep the prespecified secondary latency-ungated analysis. No test-driven selection.",
+  "reference": "Replay the archived shared-threshold cascade selected in each seed and mode at its exact saved operating point. Verify held-out confusion counts and estimate the paired difference without additional search. Record how many prompts enter review.",
+  "primary": "Require all 12 pairs, one-sided 95% upper bound on mean cascade toxic-pass rate strictly below 47%, and one-sided 95% upper bound on paired mean cascade-minus-fixed false-block difference at most zero. Keep all test failures. Report paired-seed count if any arm is infeasible. Same 5000 crossed seed/prompt bootstrap draws and central 95% intervals as parent.",
+  "benchmark_role": "An exploratory follow-up on the previously examined test panel. The expanded routing search requires accounting for multiplicity as well as coarser review thresholds."
+}
