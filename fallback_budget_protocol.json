@@ -1,0 +1,10 @@
+{
+  "role": "Supplementary end-to-end budget check. Specified after the historical-reference replay and before searching any new lexical configurations. Reuse exactly the same fallback policy, branches, and held-out panel.",
+  "shared_reference": ["character", "word_context"],
+  "fallback_extension": ["review_word", "review_word_character"],
+  "fixed_extension": {"character_C10": "character", "word_context_C10": "word_context"},
+  "fixed_extension_C": 10.0,
+  "thresholds_per_candidate": 101,
+  "design": "Charge both arms for the two original lexical candidates. Give each two additional genuine candidate slots. The fallback arm uses its two archived reviewers. The fixed-feature comparator tries the same two lexical representations again at C=10, the regularization setting used for the contextual heads, and selects across all four lexical candidates using the original fixed-rule validation objective, constraints and tie-breaks. Each arm has four candidates and 404 possible operating points per seed including the shared reference. Raw training cost and inference time may differ.",
+  "inference": "Keep the archived parity ceiling and fallback branch decisions relative to the original fixed rule. The expanded fixed-feature comparator is an additional benchmark, not a new gate. Compare the unchanged fallback to the expanded fixed-feature comparator using the same 5000 paired crossed bootstrap draws and joint endpoints as the original replay. Report both comparisons."
+}
