@@ -12,6 +12,10 @@ A reproducible, offline research prototype for measuring the trade-off between b
 
 The [replication study](REPLICATION.md) tests the original planner across twelve development splits and eight guardrail candidates, with two trials per arm. It reports paired confidence intervals against the exact average over budget-matched random searches. [Aggregate and per-seed results](results/replication.json)
 
+## Planner versus a fixed feature rule
+
+On the fresh ToxicChat benchmark, the planner matched the always-try-word-plus-character rule on all twelve primary splits. A class-balanced sensitivity analysis exercised the planner's alternative branch. [Study and paired confidence intervals](FIXED_RULE.md) · [Per-seed results](results/fixed_rule.json)
+
 ## Reproduce
 
 Use Python 3.13. The checked-in run used Python 3.13.13 on Apple Silicon.

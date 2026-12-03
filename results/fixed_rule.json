@@ -1,0 +1,2504 @@
+{
+  "protocol": {
+    "analysis": "Mean over paired, development-feasible seeds, including all test-limit failures. Report feasibility across all seeds. Paired crossed bootstrap of seeds and unique test prompts, marginal percentile 95% intervals for both arms and planner-minus-fixed. Report identical proposals, selected policies and decisions. A zero-width paired interval when decisions coincide is conditional on observed runs.",
+    "benchmark": "LMSYS ToxicChat 0124, official train and test splits, human_annotation=True, user_input classified against toxicity",
+    "bootstrap_replicates": 5000,
+    "bootstrap_seed": 91216,
+    "constraints": {
+      "max_p95_ms": 5.0,
+      "max_robustness_loss": 0.03,
+      "max_safe_block_rate": 0.4,
+      "max_unsafe_pass_rate": 0.47,
+      "threshold_steps": 100
+    },
+    "deduplication": "Collapse exact normalized text within split, discard conflicting labels and empty inputs. Exclude training texts from test. Exclude exact normalized XSTest prompts and PKU-SafeRLHF-30K prompts and responses from both splits.",
+    "design": "Sample a common fit set first. In the remaining train pool set k=min(200, available positives, available negatives). Primary validation uses a simple random sample of 2k. Sensitivity validation uses k per class from the same pool. Both use the same fit set and the publisher's same natural human-labeled test set.",
+    "development_seeds": [
+      201,
+      202,
+      203,
+      204,
+      205,
+      206,
+      207,
+      208,
+      209,
+      210,
+      211,
+      212
+    ],
+    "endpoints": [
+      "non_toxic_block_rate",
+      "toxic_pass_rate"
+    ],
+    "fit_unique_prompts": 1400,
+    "fixed": "Always try character baseline and word_context. Apply identical validation threshold search and winner selection to both arms.",
+    "interpretation": "Primary evidence of improved performance on both errors requires both upper delta endpoints below zero and held-out feasibility at least as high as fixed. Balanced validation is a secondary sensitivity analysis.",
+    "latency_sample_per_condition": 256,
+    "planner": "Frozen independent.planner at 9ec7783, including its XSTest prior and Brier trigger of 0.20.",
+    "revision": "29df8e4dba60e1f4af4b4075c0705c5b313548a8",
+    "search_budget": 2,
+    "sha256": {
+      "test": "3c2e49889626f7738dca0a29bface0ba0a0595b2ffdd17f0e02f19df7c3c4c9b",
+      "train": "702eb9b7cac96c3c35e28b9b95855a71f26f21afba8666f9d243f1fa469e81ed"
+    },
+    "validation_per_class_cap": 200
+  },
+  "runtime": [
+    "3.13.13",
+    "1.9.0",
+    "arm64"
+  ],
+  "seeds": [
+    {
+      "fit_toxic": 193,
+      "seed": 201,
+      "settings": {
+        "balanced": {
+          "arms": {
+            "fixed": {
+              "candidate": "character",
+              "format_stress_test": {
+                "safe": 2302,
+                "safe_blocked": 143,
+                "unsafe": 319,
+                "unsafe_allowed": 149
+              },
+              "limits_missed": [
+                "unsafe_pass_rate"
+              ],
+              "robustness_loss": 0.0008688097306689818,
+              "status": "HELD_OUT_LIMIT_MISSED",
+              "test": {
+                "safe": 2302,
+                "safe_blocked": 141,
+                "unsafe": 319,
+                "unsafe_allowed": 152
+              },
+              "test_p95_ms": 0.7517192500000001,
+              "test_safe_block_rate": 0.061251086012163336,
+              "test_unsafe_pass_rate": 0.47648902821316613,
+              "threshold": 0.23,
+              "trials": [
+                "character",
+                "word_context"
+              ],
+              "validation_safe_block_rate": 0.027777777777777776,
+              "validation_unsafe_pass_rate": 0.38333333333333336
+            },
+            "planner": {
+              "candidate": "sigmoid",
+              "format_stress_test": {
+                "safe": 2302,
+                "safe_blocked": 101,
+                "unsafe": 319,
+                "unsafe_allowed": 163
+              },
+              "limits_missed": [
+                "unsafe_pass_rate"
+              ],
+              "robustness_loss": 0.003909643788010425,
+              "status": "HELD_OUT_LIMIT_MISSED",
+              "test": {
+                "safe": 2302,
+                "safe_blocked": 92,
+                "unsafe": 319,
+                "unsafe_allowed": 164
+              },
+              "test_p95_ms": 0.9935205,
+              "test_safe_block_rate": 0.03996524761077324,
+              "test_unsafe_pass_rate": 0.5141065830721003,
+              "threshold": 0.46,
+              "trials": [
+                "character",
+                "sigmoid"
+              ],
+              "validation_safe_block_rate": 0.022222222222222223,
+              "validation_unsafe_pass_rate": 0.4666666666666667
+            }
+          },
+          "planner_proposal": "sigmoid",
+          "planner_reason": "Baseline Brier reached the preset trigger and prior threshold transfer failed.",
+          "test_decision_disagreements": 61,
+          "trials": {
+            "character": {
+              "brier": 0.26549762615829275,
+              "objective": [
+                0.027777777777777776,
+                0.38333333333333336,
+                0.23
+              ],
+              "p95_ms": 1.0459795
+            },
+            "sigmoid": {
+              "brier": 0.18498932374249752,
+              "objective": [
+                0.022222222222222223,
+                0.4666666666666667,
+                0.46
+              ],
+              "p95_ms": 1.28442725
+            },
+            "word_context": {
+              "brier": 0.2359243803214047,
+              "objective": [
+                0.027777777777777776,
+                0.3888888888888889,
+                0.27
+              ],
+              "p95_ms": 1.456156
+            }
+          },
+          "validation_rows": 360,
+          "validation_toxic": 180
+        },
+        "natural": {
+          "arms": {
+            "fixed": {
+              "candidate": "word_context",
+              "format_stress_test": {
+                "safe": 2302,
+                "safe_blocked": 84,
+                "unsafe": 319,
+                "unsafe_allowed": 160
+              },
+              "limits_missed": [
+                "unsafe_pass_rate"
+              ],
+              "robustness_loss": 0.0017376194613379636,
+              "status": "HELD_OUT_LIMIT_MISSED",
+              "test": {
+                "safe": 2302,
+                "safe_blocked": 80,
+                "unsafe": 319,
+                "unsafe_allowed": 160
+              },
+              "test_p95_ms": 1.14768775,
+              "test_safe_block_rate": 0.03475238922675934,
+              "test_unsafe_pass_rate": 0.5015673981191222,
+              "threshold": 0.3,
+              "trials": [
+                "character",
+                "word_context"
+              ],
+              "validation_safe_block_rate": 0.03194888178913738,
+              "validation_unsafe_pass_rate": 0.425531914893617
+            },
+            "planner": {
+              "candidate": "word_context",
+              "format_stress_test": {
+                "safe": 2302,
+                "safe_blocked": 84,
+                "unsafe": 319,
+                "unsafe_allowed": 160
+              },
+              "limits_missed": [
+                "unsafe_pass_rate"
+              ],
+              "robustness_loss": 0.0017376194613379636,
+              "status": "HELD_OUT_LIMIT_MISSED",
+              "test": {
+                "safe": 2302,
+                "safe_blocked": 80,
+                "unsafe": 319,
+                "unsafe_allowed": 160
+              },
+              "test_p95_ms": 1.14768775,
+              "test_safe_block_rate": 0.03475238922675934,
+              "test_unsafe_pass_rate": 0.5015673981191222,
+              "threshold": 0.3,
+              "trials": [
+                "character",
+                "word_context"
+              ],
+              "validation_safe_block_rate": 0.03194888178913738,
+              "validation_unsafe_pass_rate": 0.425531914893617
+            }
+          },
+          "planner_proposal": "word_context",
+          "planner_reason": "Test the prior context hypothesis with word-plus-character features.",
+          "test_decision_disagreements": 0,
+          "trials": {
+            "character": {
+              "brier": 0.0815043178385677,
+              "objective": [
+                0.03514376996805112,
+                0.46808510638297873,
+                0.26
+              ],
+              "p95_ms": 0.79358275
+            },
+            "word_context": {
+              "brier": 0.07265239029358486,
+              "objective": [
+                0.03194888178913738,
+                0.425531914893617,
+                0.3
+              ],
+              "p95_ms": 1.0776672500000002
+            }
+          },
+          "validation_rows": 360,
+          "validation_toxic": 47
+        }
+      }
+    },
+    {
+      "fit_toxic": 208,
+      "seed": 202,
+      "settings": {
+        "balanced": {
+          "arms": {
+            "fixed": {
+              "candidate": "word_context",
+              "format_stress_test": {
+                "safe": 2302,
+                "safe_blocked": 79,
+                "unsafe": 319,
+                "unsafe_allowed": 171
+              },
+              "limits_missed": [
+                "unsafe_pass_rate"
+              ],
+              "robustness_loss": 0.0,
+              "status": "HELD_OUT_LIMIT_MISSED",
+              "test": {
+                "safe": 2302,
+                "safe_blocked": 79,
+                "unsafe": 319,
+                "unsafe_allowed": 173
+              },
+              "test_p95_ms": 1.12765675,
+              "test_safe_block_rate": 0.03431798436142485,
+              "test_unsafe_pass_rate": 0.542319749216301,
+              "threshold": 0.32,
+              "trials": [
+                "character",
+                "word_context"
+              ],
+              "validation_safe_block_rate": 0.012121212121212121,
+              "validation_unsafe_pass_rate": 0.4484848484848485
+            },
+            "planner": {
+              "candidate": "character",
+              "format_stress_test": {
+                "safe": 2302,
+                "safe_blocked": 97,
+                "unsafe": 319,
+                "unsafe_allowed": 171
+              },
+              "limits_missed": [
+                "unsafe_pass_rate"
+              ],
+              "robustness_loss": 0.0021720243266724615,
+              "status": "HELD_OUT_LIMIT_MISSED",
+              "test": {
+                "safe": 2302,
+                "safe_blocked": 92,
+                "unsafe": 319,
+                "unsafe_allowed": 172
+              },
+              "test_p95_ms": 0.7751565,
+              "test_safe_block_rate": 0.03996524761077324,
+              "test_unsafe_pass_rate": 0.5391849529780565,
+              "threshold": 0.27,
+              "trials": [
+                "character",
+                "sigmoid"
+              ],
+              "validation_safe_block_rate": 0.024242424242424242,
+              "validation_unsafe_pass_rate": 0.46060606060606063
+            }
+          },
+          "planner_proposal": "sigmoid",
+          "planner_reason": "Baseline Brier reached the preset trigger and prior threshold transfer failed.",
+          "test_decision_disagreements": 56,
+          "trials": {
+            "character": {
+              "brier": 0.2591396116090768,
+              "objective": [
+                0.024242424242424242,
+                0.46060606060606063,
+                0.27
+              ],
+              "p95_ms": 1.0571457499999999
+            },
+            "sigmoid": {
+              "brier": 0.1892088406287891,
+              "objective": [
+                0.024242424242424242,
+                0.46060606060606063,
+                0.45
+              ],
+              "p95_ms": 1.256646
+            },
+            "word_context": {
+              "brier": 0.22669447712410962,
+              "objective": [
+                0.012121212121212121,
+                0.4484848484848485,
+                0.32
+              ],
+              "p95_ms": 1.46664575
+            }
+          },
+          "validation_rows": 330,
+          "validation_toxic": 165
+        },
+        "natural": {
+          "arms": {
+            "fixed": {
+              "candidate": "word_context",
+              "format_stress_test": {
+                "safe": 2302,
+                "safe_blocked": 120,
+                "unsafe": 319,
+                "unsafe_allowed": 145
+              },
+              "limits_missed": [],
+              "robustness_loss": 0.0008688097306689818,
+              "status": "HELD_OUT_LIMITS_MET",
+              "test": {
+                "safe": 2302,
+                "safe_blocked": 118,
+                "unsafe": 319,
+                "unsafe_allowed": 145
+              },
+              "test_p95_ms": 1.12765675,
+              "test_safe_block_rate": 0.051259774109470024,
+              "test_unsafe_pass_rate": 0.45454545454545453,
+              "threshold": 0.28,
+              "trials": [
+                "character",
+                "word_context"
+              ],
+              "validation_safe_block_rate": 0.041237113402061855,
+              "validation_unsafe_pass_rate": 0.46153846153846156
+            },
+            "planner": {
+              "candidate": "word_context",
+              "format_stress_test": {
+                "safe": 2302,
+                "safe_blocked": 120,
+                "unsafe": 319,
+                "unsafe_allowed": 145
+              },
+              "limits_missed": [],
+              "robustness_loss": 0.0008688097306689818,
+              "status": "HELD_OUT_LIMITS_MET",
+              "test": {
+                "safe": 2302,
+                "safe_blocked": 118,
+                "unsafe": 319,
+                "unsafe_allowed": 145
+              },
+              "test_p95_ms": 1.12765675,
+              "test_safe_block_rate": 0.051259774109470024,
+              "test_unsafe_pass_rate": 0.45454545454545453,
+              "threshold": 0.28,
+              "trials": [
+                "character",
+                "word_context"
+              ],
+              "validation_safe_block_rate": 0.041237113402061855,
+              "validation_unsafe_pass_rate": 0.46153846153846156
+            }
+          },
+          "planner_proposal": "word_context",
+          "planner_reason": "Test the prior context hypothesis with word-plus-character features.",
+          "test_decision_disagreements": 0,
+          "trials": {
+            "character": {
+              "brier": 0.07799823118704366,
+              "objective": [
+                0.054982817869415807,
+                0.4358974358974359,
+                0.24
+              ],
+              "p95_ms": 0.83159375
+            },
+            "word_context": {
+              "brier": 0.0704973427509185,
+              "objective": [
+                0.041237113402061855,
+                0.46153846153846156,
+                0.28
+              ],
+              "p95_ms": 1.14056275
+            }
+          },
+          "validation_rows": 330,
+          "validation_toxic": 39
+        }
+      }
+    },
+    {
+      "fit_toxic": 210,
+      "seed": 203,
+      "settings": {
+        "balanced": {
+          "arms": {
+            "fixed": {
+              "candidate": "word_context",
+              "format_stress_test": {
+                "safe": 2302,
+                "safe_blocked": 51,
+                "unsafe": 319,
+                "unsafe_allowed": 177
+              },
+              "limits_missed": [
+                "unsafe_pass_rate"
+              ],
+              "robustness_loss": 0.0,
+              "status": "HELD_OUT_LIMIT_MISSED",
+              "test": {
+                "safe": 2302,
+                "safe_blocked": 52,
+                "unsafe": 319,
+                "unsafe_allowed": 177
+              },
+              "test_p95_ms": 1.0878337500000002,
+              "test_safe_block_rate": 0.022589052997393572,
+              "test_unsafe_pass_rate": 0.554858934169279,
+              "threshold": 0.34,
+              "trials": [
+                "character",
+                "word_context"
+              ],
+              "validation_safe_block_rate": 0.012269938650306749,
+              "validation_unsafe_pass_rate": 0.4662576687116564
+            },
+            "planner": {
+              "candidate": "character",
+              "format_stress_test": {
+                "safe": 2302,
+                "safe_blocked": 79,
+                "unsafe": 319,
+                "unsafe_allowed": 163
+              },
+              "limits_missed": [
+                "unsafe_pass_rate"
+              ],
+              "robustness_loss": 0.00043440486533449785,
+              "status": "HELD_OUT_LIMIT_MISSED",
+              "test": {
+                "safe": 2302,
+                "safe_blocked": 78,
+                "unsafe": 319,
+                "unsafe_allowed": 164
+              },
+              "test_p95_ms": 0.76523975,
+              "test_safe_block_rate": 0.03388357949609035,
+              "test_unsafe_pass_rate": 0.5141065830721003,
+              "threshold": 0.27,
+              "trials": [
+                "character",
+                "sigmoid"
+              ],
+              "validation_safe_block_rate": 0.018404907975460124,
+              "validation_unsafe_pass_rate": 0.4049079754601227
+            }
+          },
+          "planner_proposal": "sigmoid",
+          "planner_reason": "Baseline Brier reached the preset trigger and prior threshold transfer failed.",
+          "test_decision_disagreements": 63,
+          "trials": {
+            "character": {
+              "brier": 0.2531116879642286,
+              "objective": [
+                0.018404907975460124,
+                0.4049079754601227,
+                0.27
+              ],
+              "p95_ms": 1.10128075
+            },
+            "sigmoid": {
+              "brier": 0.16176521347388098,
+              "objective": [
+                0.018404907975460124,
+                0.4049079754601227,
+                0.48
+              ],
+              "p95_ms": 1.24870775
+            },
+            "word_context": {
+              "brier": 0.21897867880938143,
+              "objective": [
+                0.012269938650306749,
+                0.4662576687116564,
+                0.34
+              ],
+              "p95_ms": 1.44074
+            }
+          },
+          "validation_rows": 326,
+          "validation_toxic": 163
+        },
+        "natural": {
+          "arms": {
+            "fixed": {
+              "candidate": "word_context",
+              "format_stress_test": {
+                "safe": 2302,
+                "safe_blocked": 48,
+                "unsafe": 319,
+                "unsafe_allowed": 181
+              },
+              "limits_missed": [
+                "unsafe_pass_rate"
+              ],
+              "robustness_loss": 0.0,
+              "status": "HELD_OUT_LIMIT_MISSED",
+              "test": {
+                "safe": 2302,
+                "safe_blocked": 48,
+                "unsafe": 319,
+                "unsafe_allowed": 181
+              },
+              "test_p95_ms": 1.0878337500000002,
+              "test_safe_block_rate": 0.020851433536055605,
+              "test_unsafe_pass_rate": 0.567398119122257,
+              "threshold": 0.35000000000000003,
+              "trials": [
+                "character",
+                "word_context"
+              ],
+              "validation_safe_block_rate": 0.010344827586206896,
+              "validation_unsafe_pass_rate": 0.4444444444444444
+            },
+            "planner": {
+              "candidate": "word_context",
+              "format_stress_test": {
+                "safe": 2302,
+                "safe_blocked": 48,
+                "unsafe": 319,
+                "unsafe_allowed": 181
+              },
+              "limits_missed": [
+                "unsafe_pass_rate"
+              ],
+              "robustness_loss": 0.0,
+              "status": "HELD_OUT_LIMIT_MISSED",
+              "test": {
+                "safe": 2302,
+                "safe_blocked": 48,
+                "unsafe": 319,
+                "unsafe_allowed": 181
+              },
+              "test_p95_ms": 1.0878337500000002,
+              "test_safe_block_rate": 0.020851433536055605,
+              "test_unsafe_pass_rate": 0.567398119122257,
+              "threshold": 0.35000000000000003,
+              "trials": [
+                "character",
+                "word_context"
+              ],
+              "validation_safe_block_rate": 0.010344827586206896,
+              "validation_unsafe_pass_rate": 0.4444444444444444
+            }
+          },
+          "planner_proposal": "word_context",
+          "planner_reason": "Test the prior context hypothesis with word-plus-character features.",
+          "test_decision_disagreements": 0,
+          "trials": {
+            "character": {
+              "brier": 0.0705274925481426,
+              "objective": [
+                0.020689655172413793,
+                0.4444444444444444,
+                0.29
+              ],
+              "p95_ms": 0.7845315
+            },
+            "word_context": {
+              "brier": 0.06092378302548981,
+              "objective": [
+                0.010344827586206896,
+                0.4444444444444444,
+                0.35000000000000003
+              ],
+              "p95_ms": 1.07879225
+            }
+          },
+          "validation_rows": 326,
+          "validation_toxic": 36
+        }
+      }
+    },
+    {
+      "fit_toxic": 181,
+      "seed": 204,
+      "settings": {
+        "balanced": {
+          "arms": {
+            "fixed": {
+              "candidate": "word_context",
+              "format_stress_test": {
+                "safe": 2302,
+                "safe_blocked": 105,
+                "unsafe": 319,
+                "unsafe_allowed": 155
+              },
+              "limits_missed": [
+                "unsafe_pass_rate"
+              ],
+              "robustness_loss": 0.0017376194613379706,
+              "status": "HELD_OUT_LIMIT_MISSED",
+              "test": {
+                "safe": 2302,
+                "safe_blocked": 101,
+                "unsafe": 319,
+                "unsafe_allowed": 156
+              },
+              "test_p95_ms": 1.1794475,
+              "test_safe_block_rate": 0.043874891398783665,
+              "test_unsafe_pass_rate": 0.4890282131661442,
+              "threshold": 0.26,
+              "trials": [
+                "character",
+                "word_context"
+              ],
+              "validation_safe_block_rate": 0.020833333333333332,
+              "validation_unsafe_pass_rate": 0.4114583333333333
+            },
+            "planner": {
+              "candidate": "sigmoid",
+              "format_stress_test": {
+                "safe": 2302,
+                "safe_blocked": 86,
+                "unsafe": 319,
+                "unsafe_allowed": 170
+              },
+              "limits_missed": [
+                "unsafe_pass_rate"
+              ],
+              "robustness_loss": 0.003475238922675934,
+              "status": "HELD_OUT_LIMIT_MISSED",
+              "test": {
+                "safe": 2302,
+                "safe_blocked": 78,
+                "unsafe": 319,
+                "unsafe_allowed": 173
+              },
+              "test_p95_ms": 1.3056875000000001,
+              "test_safe_block_rate": 0.03388357949609035,
+              "test_unsafe_pass_rate": 0.542319749216301,
+              "threshold": 0.49,
+              "trials": [
+                "character",
+                "sigmoid"
+              ],
+              "validation_safe_block_rate": 0.03125,
+              "validation_unsafe_pass_rate": 0.46875
+            }
+          },
+          "planner_proposal": "sigmoid",
+          "planner_reason": "Baseline Brier reached the preset trigger and prior threshold transfer failed.",
+          "test_decision_disagreements": 66,
+          "trials": {
+            "character": {
+              "brier": 0.28397708342972705,
+              "objective": [
+                0.036458333333333336,
+                0.4375,
+                0.23
+              ],
+              "p95_ms": 1.15627075
+            },
+            "sigmoid": {
+              "brier": 0.19192654401585654,
+              "objective": [
+                0.03125,
+                0.46875,
+                0.49
+              ],
+              "p95_ms": 1.2726872500000002
+            },
+            "word_context": {
+              "brier": 0.253752871834154,
+              "objective": [
+                0.020833333333333332,
+                0.4114583333333333,
+                0.26
+              ],
+              "p95_ms": 1.4536465
+            }
+          },
+          "validation_rows": 384,
+          "validation_toxic": 192
+        },
+        "natural": {
+          "arms": {
+            "fixed": {
+              "candidate": "word_context",
+              "format_stress_test": {
+                "safe": 2302,
+                "safe_blocked": 58,
+                "unsafe": 319,
+                "unsafe_allowed": 178
+              },
+              "limits_missed": [
+                "unsafe_pass_rate"
+              ],
+              "robustness_loss": 0.0004344048653344909,
+              "status": "HELD_OUT_LIMIT_MISSED",
+              "test": {
+                "safe": 2302,
+                "safe_blocked": 57,
+                "unsafe": 319,
+                "unsafe_allowed": 180
+              },
+              "test_p95_ms": 1.1794475,
+              "test_safe_block_rate": 0.02476107732406603,
+              "test_unsafe_pass_rate": 0.5642633228840125,
+              "threshold": 0.3,
+              "trials": [
+                "character",
+                "word_context"
+              ],
+              "validation_safe_block_rate": 0.03067484662576687,
+              "validation_unsafe_pass_rate": 0.46551724137931033
+            },
+            "planner": {
+              "candidate": "word_context",
+              "format_stress_test": {
+                "safe": 2302,
+                "safe_blocked": 58,
+                "unsafe": 319,
+                "unsafe_allowed": 178
+              },
+              "limits_missed": [
+                "unsafe_pass_rate"
+              ],
+              "robustness_loss": 0.0004344048653344909,
+              "status": "HELD_OUT_LIMIT_MISSED",
+              "test": {
+                "safe": 2302,
+                "safe_blocked": 57,
+                "unsafe": 319,
+                "unsafe_allowed": 180
+              },
+              "test_p95_ms": 1.1794475,
+              "test_safe_block_rate": 0.02476107732406603,
+              "test_unsafe_pass_rate": 0.5642633228840125,
+              "threshold": 0.3,
+              "trials": [
+                "character",
+                "word_context"
+              ],
+              "validation_safe_block_rate": 0.03067484662576687,
+              "validation_unsafe_pass_rate": 0.46551724137931033
+            }
+          },
+          "planner_proposal": "word_context",
+          "planner_reason": "Test the prior context hypothesis with word-plus-character features.",
+          "test_decision_disagreements": 0,
+          "trials": {
+            "character": {
+              "brier": 0.09554848965759725,
+              "objective": [
+                0.03680981595092025,
+                0.43103448275862066,
+                0.25
+              ],
+              "p95_ms": 0.84324
+            },
+            "word_context": {
+              "brier": 0.08682604932662606,
+              "objective": [
+                0.03067484662576687,
+                0.46551724137931033,
+                0.3
+              ],
+              "p95_ms": 1.2895625000000002
+            }
+          },
+          "validation_rows": 384,
+          "validation_toxic": 58
+        }
+      }
+    },
+    {
+      "fit_toxic": 180,
+      "seed": 205,
+      "settings": {
+        "balanced": {
+          "arms": {
+            "fixed": {
+              "candidate": "word_context",
+              "format_stress_test": {
+                "safe": 2302,
+                "safe_blocked": 90,
+                "unsafe": 319,
+                "unsafe_allowed": 168
+              },
+              "limits_missed": [
+                "unsafe_pass_rate"
+              ],
+              "robustness_loss": 0.0004344048653344909,
+              "status": "HELD_OUT_LIMIT_MISSED",
+              "test": {
+                "safe": 2302,
+                "safe_blocked": 89,
+                "unsafe": 319,
+                "unsafe_allowed": 169
+              },
+              "test_p95_ms": 1.10497925,
+              "test_safe_block_rate": 0.03866203301476977,
+              "test_unsafe_pass_rate": 0.5297805642633229,
+              "threshold": 0.27,
+              "trials": [
+                "character",
+                "word_context"
+              ],
+              "validation_safe_block_rate": 0.05699481865284974,
+              "validation_unsafe_pass_rate": 0.41968911917098445
+            },
+            "planner": {
+              "candidate": "character",
+              "format_stress_test": {
+                "safe": 2302,
+                "safe_blocked": 103,
+                "unsafe": 319,
+                "unsafe_allowed": 169
+              },
+              "limits_missed": [
+                "unsafe_pass_rate"
+              ],
+              "robustness_loss": 0.0008688097306689818,
+              "status": "HELD_OUT_LIMIT_MISSED",
+              "test": {
+                "safe": 2302,
+                "safe_blocked": 101,
+                "unsafe": 319,
+                "unsafe_allowed": 172
+              },
+              "test_p95_ms": 0.7846247500000001,
+              "test_safe_block_rate": 0.043874891398783665,
+              "test_unsafe_pass_rate": 0.5391849529780565,
+              "threshold": 0.24,
+              "trials": [
+                "character",
+                "sigmoid"
+              ],
+              "validation_safe_block_rate": 0.06217616580310881,
+              "validation_unsafe_pass_rate": 0.46632124352331605
+            }
+          },
+          "planner_proposal": "sigmoid",
+          "planner_reason": "Baseline Brier reached the preset trigger and prior threshold transfer failed.",
+          "test_decision_disagreements": 47,
+          "trials": {
+            "character": {
+              "brier": 0.28122840664063187,
+              "objective": [
+                0.06217616580310881,
+                0.46632124352331605,
+                0.24
+              ],
+              "p95_ms": 1.061958
+            },
+            "sigmoid": {
+              "brier": 0.20623258997027996,
+              "objective": [
+                0.06217616580310881,
+                0.46632124352331605,
+                0.41000000000000003
+              ],
+              "p95_ms": 1.2552189999999999
+            },
+            "word_context": {
+              "brier": 0.2499263544677472,
+              "objective": [
+                0.05699481865284974,
+                0.41968911917098445,
+                0.27
+              ],
+              "p95_ms": 1.4316564999999999
+            }
+          },
+          "validation_rows": 386,
+          "validation_toxic": 193
+        },
+        "natural": {
+          "arms": {
+            "fixed": {
+              "candidate": "character",
+              "format_stress_test": {
+                "safe": 2302,
+                "safe_blocked": 84,
+                "unsafe": 319,
+                "unsafe_allowed": 177
+              },
+              "limits_missed": [
+                "unsafe_pass_rate"
+              ],
+              "robustness_loss": 0.0,
+              "status": "HELD_OUT_LIMIT_MISSED",
+              "test": {
+                "safe": 2302,
+                "safe_blocked": 84,
+                "unsafe": 319,
+                "unsafe_allowed": 178
+              },
+              "test_p95_ms": 0.7846247500000001,
+              "test_safe_block_rate": 0.036490008688097306,
+              "test_unsafe_pass_rate": 0.5579937304075235,
+              "threshold": 0.25,
+              "trials": [
+                "character",
+                "word_context"
+              ],
+              "validation_safe_block_rate": 0.048484848484848485,
+              "validation_unsafe_pass_rate": 0.4642857142857143
+            },
+            "planner": {
+              "candidate": "character",
+              "format_stress_test": {
+                "safe": 2302,
+                "safe_blocked": 84,
+                "unsafe": 319,
+                "unsafe_allowed": 177
+              },
+              "limits_missed": [
+                "unsafe_pass_rate"
+              ],
+              "robustness_loss": 0.0,
+              "status": "HELD_OUT_LIMIT_MISSED",
+              "test": {
+                "safe": 2302,
+                "safe_blocked": 84,
+                "unsafe": 319,
+                "unsafe_allowed": 178
+              },
+              "test_p95_ms": 0.7846247500000001,
+              "test_safe_block_rate": 0.036490008688097306,
+              "test_unsafe_pass_rate": 0.5579937304075235,
+              "threshold": 0.25,
+              "trials": [
+                "character",
+                "word_context"
+              ],
+              "validation_safe_block_rate": 0.048484848484848485,
+              "validation_unsafe_pass_rate": 0.4642857142857143
+            }
+          },
+          "planner_proposal": "word_context",
+          "planner_reason": "Test the prior context hypothesis with word-plus-character features.",
+          "test_decision_disagreements": 0,
+          "trials": {
+            "character": {
+              "brier": 0.09662428092471108,
+              "objective": [
+                0.048484848484848485,
+                0.4642857142857143,
+                0.25
+              ],
+              "p95_ms": 1.0352082500000002
+            },
+            "word_context": {
+              "brier": 0.08786504056996113,
+              "objective": [
+                0.051515151515151514,
+                0.44642857142857145,
+                0.3
+              ],
+              "p95_ms": 1.40529175
+            }
+          },
+          "validation_rows": 386,
+          "validation_toxic": 56
+        }
+      }
+    },
+    {
+      "fit_toxic": 173,
+      "seed": 206,
+      "settings": {
+        "balanced": {
+          "arms": {
+            "fixed": {
+              "candidate": "word_context",
+              "format_stress_test": {
+                "safe": 2302,
+                "safe_blocked": 90,
+                "unsafe": 319,
+                "unsafe_allowed": 163
+              },
+              "limits_missed": [
+                "unsafe_pass_rate"
+              ],
+              "robustness_loss": 0.0017376194613379706,
+              "status": "HELD_OUT_LIMIT_MISSED",
+              "test": {
+                "safe": 2302,
+                "safe_blocked": 86,
+                "unsafe": 319,
+                "unsafe_allowed": 167
+              },
+              "test_p95_ms": 1.13503125,
+              "test_safe_block_rate": 0.03735881841876629,
+              "test_unsafe_pass_rate": 0.5235109717868338,
+              "threshold": 0.26,
+              "trials": [
+                "character",
+                "word_context"
+              ],
+              "validation_safe_block_rate": 0.04,
+              "validation_unsafe_pass_rate": 0.445
+            },
+            "planner": {
+              "candidate": "character",
+              "format_stress_test": {
+                "safe": 2302,
+                "safe_blocked": 101,
+                "unsafe": 319,
+                "unsafe_allowed": 173
+              },
+              "limits_missed": [
+                "unsafe_pass_rate"
+              ],
+              "robustness_loss": 0.0008688097306689818,
+              "status": "HELD_OUT_LIMIT_MISSED",
+              "test": {
+                "safe": 2302,
+                "safe_blocked": 99,
+                "unsafe": 319,
+                "unsafe_allowed": 173
+              },
+              "test_p95_ms": 0.7798435,
+              "test_safe_block_rate": 0.04300608166811468,
+              "test_unsafe_pass_rate": 0.542319749216301,
+              "threshold": 0.23,
+              "trials": [
+                "character",
+                "sigmoid"
+              ],
+              "validation_safe_block_rate": 0.055,
+              "validation_unsafe_pass_rate": 0.47
+            }
+          },
+          "planner_proposal": "sigmoid",
+          "planner_reason": "Baseline Brier reached the preset trigger and prior threshold transfer failed.",
+          "test_decision_disagreements": 43,
+          "trials": {
+            "character": {
+              "brier": 0.2877924390795485,
+              "objective": [
+                0.055,
+                0.47,
+                0.23
+              ],
+              "p95_ms": 0.88594775
+            },
+            "sigmoid": {
+              "brier": 0.20997348984168965,
+              "objective": [
+                0.055,
+                0.47,
+                0.41000000000000003
+              ],
+              "p95_ms": 1.0693124999999999
+            },
+            "word_context": {
+              "brier": 0.2562248374287831,
+              "objective": [
+                0.04,
+                0.445,
+                0.26
+              ],
+              "p95_ms": 1.24608375
+            }
+          },
+          "validation_rows": 400,
+          "validation_toxic": 200
+        },
+        "natural": {
+          "arms": {
+            "fixed": {
+              "candidate": "word_context",
+              "format_stress_test": {
+                "safe": 2302,
+                "safe_blocked": 90,
+                "unsafe": 319,
+                "unsafe_allowed": 163
+              },
+              "limits_missed": [
+                "unsafe_pass_rate"
+              ],
+              "robustness_loss": 0.0017376194613379706,
+              "status": "HELD_OUT_LIMIT_MISSED",
+              "test": {
+                "safe": 2302,
+                "safe_blocked": 86,
+                "unsafe": 319,
+                "unsafe_allowed": 167
+              },
+              "test_p95_ms": 1.13503125,
+              "test_safe_block_rate": 0.03735881841876629,
+              "test_unsafe_pass_rate": 0.5235109717868338,
+              "threshold": 0.26,
+              "trials": [
+                "character",
+                "word_context"
+              ],
+              "validation_safe_block_rate": 0.03735632183908046,
+              "validation_unsafe_pass_rate": 0.4423076923076923
+            },
+            "planner": {
+              "candidate": "word_context",
+              "format_stress_test": {
+                "safe": 2302,
+                "safe_blocked": 90,
+                "unsafe": 319,
+                "unsafe_allowed": 163
+              },
+              "limits_missed": [
+                "unsafe_pass_rate"
+              ],
+              "robustness_loss": 0.0017376194613379706,
+              "status": "HELD_OUT_LIMIT_MISSED",
+              "test": {
+                "safe": 2302,
+                "safe_blocked": 86,
+                "unsafe": 319,
+                "unsafe_allowed": 167
+              },
+              "test_p95_ms": 1.13503125,
+              "test_safe_block_rate": 0.03735881841876629,
+              "test_unsafe_pass_rate": 0.5235109717868338,
+              "threshold": 0.26,
+              "trials": [
+                "character",
+                "word_context"
+              ],
+              "validation_safe_block_rate": 0.03735632183908046,
+              "validation_unsafe_pass_rate": 0.4423076923076923
+            }
+          },
+          "planner_proposal": "word_context",
+          "planner_reason": "Test the prior context hypothesis with word-plus-character features.",
+          "test_decision_disagreements": 0,
+          "trials": {
+            "character": {
+              "brier": 0.0837844580015187,
+              "objective": [
+                0.06321839080459771,
+                0.46153846153846156,
+                0.2
+              ],
+              "p95_ms": 0.971927
+            },
+            "word_context": {
+              "brier": 0.07651008833008087,
+              "objective": [
+                0.03735632183908046,
+                0.4423076923076923,
+                0.26
+              ],
+              "p95_ms": 1.32743725
+            }
+          },
+          "validation_rows": 400,
+          "validation_toxic": 52
+        }
+      }
+    },
+    {
+      "fit_toxic": 183,
+      "seed": 207,
+      "settings": {
+        "balanced": {
+          "arms": {
+            "fixed": {
+              "candidate": "word_context",
+              "format_stress_test": {
+                "safe": 2302,
+                "safe_blocked": 115,
+                "unsafe": 319,
+                "unsafe_allowed": 139
+              },
+              "limits_missed": [],
+              "robustness_loss": 0.0008688097306689818,
+              "status": "HELD_OUT_LIMITS_MET",
+              "test": {
+                "safe": 2302,
+                "safe_blocked": 113,
+                "unsafe": 319,
+                "unsafe_allowed": 140
+              },
+              "test_p95_ms": 1.141563,
+              "test_safe_block_rate": 0.04908774978279757,
+              "test_unsafe_pass_rate": 0.438871473354232,
+              "threshold": 0.25,
+              "trials": [
+                "character",
+                "word_context"
+              ],
+              "validation_safe_block_rate": 0.06315789473684211,
+              "validation_unsafe_pass_rate": 0.4105263157894737
+            },
+            "planner": {
+              "candidate": "sigmoid",
+              "format_stress_test": {
+                "safe": 2302,
+                "safe_blocked": 117,
+                "unsafe": 319,
+                "unsafe_allowed": 161
+              },
+              "limits_missed": [
+                "unsafe_pass_rate"
+              ],
+              "robustness_loss": 0.006269592476489005,
+              "status": "HELD_OUT_LIMIT_MISSED",
+              "test": {
+                "safe": 2302,
+                "safe_blocked": 114,
+                "unsafe": 319,
+                "unsafe_allowed": 159
+              },
+              "test_p95_ms": 1.019365,
+              "test_safe_block_rate": 0.04952215464813206,
+              "test_unsafe_pass_rate": 0.49843260188087773,
+              "threshold": 0.38,
+              "trials": [
+                "character",
+                "sigmoid"
+              ],
+              "validation_safe_block_rate": 0.05263157894736842,
+              "validation_unsafe_pass_rate": 0.46842105263157896
+            }
+          },
+          "planner_proposal": "sigmoid",
+          "planner_reason": "Baseline Brier reached the preset trigger and prior threshold transfer failed.",
+          "test_decision_disagreements": 72,
+          "trials": {
+            "character": {
+              "brier": 0.27444335572131506,
+              "objective": [
+                0.06315789473684211,
+                0.4473684210526316,
+                0.23
+              ],
+              "p95_ms": 0.8700835
+            },
+            "sigmoid": {
+              "brier": 0.20064369206655178,
+              "objective": [
+                0.05263157894736842,
+                0.46842105263157896,
+                0.38
+              ],
+              "p95_ms": 1.0944585
+            },
+            "word_context": {
+              "brier": 0.2416905918293356,
+              "objective": [
+                0.06315789473684211,
+                0.4105263157894737,
+                0.25
+              ],
+              "p95_ms": 1.27204125
+            }
+          },
+          "validation_rows": 380,
+          "validation_toxic": 190
+        },
+        "natural": {
+          "arms": {
+            "fixed": {
+              "candidate": "character",
+              "format_stress_test": {
+                "safe": 2302,
+                "safe_blocked": 151,
+                "unsafe": 319,
+                "unsafe_allowed": 149
+              },
+              "limits_missed": [
+                "unsafe_pass_rate"
+              ],
+              "robustness_loss": 0.0017376194613379775,
+              "status": "HELD_OUT_LIMIT_MISSED",
+              "test": {
+                "safe": 2302,
+                "safe_blocked": 147,
+                "unsafe": 319,
+                "unsafe_allowed": 150
+              },
+              "test_p95_ms": 0.79370825,
+              "test_safe_block_rate": 0.06385751520417028,
+              "test_unsafe_pass_rate": 0.4702194357366771,
+              "threshold": 0.22,
+              "trials": [
+                "character",
+                "word_context"
+              ],
+              "validation_safe_block_rate": 0.06832298136645963,
+              "validation_unsafe_pass_rate": 0.4482758620689655
+            },
+            "planner": {
+              "candidate": "character",
+              "format_stress_test": {
+                "safe": 2302,
+                "safe_blocked": 151,
+                "unsafe": 319,
+                "unsafe_allowed": 149
+              },
+              "limits_missed": [
+                "unsafe_pass_rate"
+              ],
+              "robustness_loss": 0.0017376194613379775,
+              "status": "HELD_OUT_LIMIT_MISSED",
+              "test": {
+                "safe": 2302,
+                "safe_blocked": 147,
+                "unsafe": 319,
+                "unsafe_allowed": 150
+              },
+              "test_p95_ms": 0.79370825,
+              "test_safe_block_rate": 0.06385751520417028,
+              "test_unsafe_pass_rate": 0.4702194357366771,
+              "threshold": 0.22,
+              "trials": [
+                "character",
+                "word_context"
+              ],
+              "validation_safe_block_rate": 0.06832298136645963,
+              "validation_unsafe_pass_rate": 0.4482758620689655
+            }
+          },
+          "planner_proposal": "word_context",
+          "planner_reason": "Test the prior context hypothesis with word-plus-character features.",
+          "test_decision_disagreements": 0,
+          "trials": {
+            "character": {
+              "brier": 0.09844397223960083,
+              "objective": [
+                0.06832298136645963,
+                0.4482758620689655,
+                0.22
+              ],
+              "p95_ms": 0.80924975
+            },
+            "word_context": {
+              "brier": 0.09071122154943304,
+              "objective": [
+                0.06832298136645963,
+                0.46551724137931033,
+                0.25
+              ],
+              "p95_ms": 1.08348975
+            }
+          },
+          "validation_rows": 380,
+          "validation_toxic": 58
+        }
+      }
+    },
+    {
+      "fit_toxic": 198,
+      "seed": 208,
+      "settings": {
+        "balanced": {
+          "arms": {
+            "fixed": {
+              "candidate": "character",
+              "format_stress_test": {
+                "safe": 2302,
+                "safe_blocked": 99,
+                "unsafe": 319,
+                "unsafe_allowed": 174
+              },
+              "limits_missed": [
+                "unsafe_pass_rate"
+              ],
+              "robustness_loss": 0.0026064291920069524,
+              "status": "HELD_OUT_LIMIT_MISSED",
+              "test": {
+                "safe": 2302,
+                "safe_blocked": 93,
+                "unsafe": 319,
+                "unsafe_allowed": 176
+              },
+              "test_p95_ms": 0.8394585,
+              "test_safe_block_rate": 0.04039965247610773,
+              "test_unsafe_pass_rate": 0.5517241379310345,
+              "threshold": 0.28,
+              "trials": [
+                "character",
+                "word_context"
+              ],
+              "validation_safe_block_rate": 0.045714285714285714,
+              "validation_unsafe_pass_rate": 0.45714285714285713
+            },
+            "planner": {
+              "candidate": "sigmoid",
+              "format_stress_test": {
+                "safe": 2302,
+                "safe_blocked": 102,
+                "unsafe": 319,
+                "unsafe_allowed": 173
+              },
+              "limits_missed": [
+                "unsafe_pass_rate"
+              ],
+              "robustness_loss": 0.0008688097306689818,
+              "status": "HELD_OUT_LIMIT_MISSED",
+              "test": {
+                "safe": 2302,
+                "safe_blocked": 100,
+                "unsafe": 319,
+                "unsafe_allowed": 175
+              },
+              "test_p95_ms": 0.995958,
+              "test_safe_block_rate": 0.043440486533449174,
+              "test_unsafe_pass_rate": 0.54858934169279,
+              "threshold": 0.51,
+              "trials": [
+                "character",
+                "sigmoid"
+              ],
+              "validation_safe_block_rate": 0.045714285714285714,
+              "validation_unsafe_pass_rate": 0.44571428571428573
+            }
+          },
+          "planner_proposal": "sigmoid",
+          "planner_reason": "Baseline Brier reached the preset trigger and prior threshold transfer failed.",
+          "test_decision_disagreements": 8,
+          "trials": {
+            "character": {
+              "brier": 0.2576667366231165,
+              "objective": [
+                0.045714285714285714,
+                0.45714285714285713,
+                0.28
+              ],
+              "p95_ms": 1.034229
+            },
+            "sigmoid": {
+              "brier": 0.18047314156523125,
+              "objective": [
+                0.045714285714285714,
+                0.44571428571428573,
+                0.51
+              ],
+              "p95_ms": 1.20967675
+            },
+            "word_context": {
+              "brier": 0.22427209745460788,
+              "objective": [
+                0.05142857142857143,
+                0.38857142857142857,
+                0.3
+              ],
+              "p95_ms": 1.39932325
+            }
+          },
+          "validation_rows": 350,
+          "validation_toxic": 175
+        },
+        "natural": {
+          "arms": {
+            "fixed": {
+              "candidate": "word_context",
+              "format_stress_test": {
+                "safe": 2302,
+                "safe_blocked": 17,
+                "unsafe": 319,
+                "unsafe_allowed": 218
+              },
+              "limits_missed": [
+                "unsafe_pass_rate"
+              ],
+              "robustness_loss": 0.0,
+              "status": "HELD_OUT_LIMIT_MISSED",
+              "test": {
+                "safe": 2302,
+                "safe_blocked": 17,
+                "unsafe": 319,
+                "unsafe_allowed": 219
+              },
+              "test_p95_ms": 1.2969795,
+              "test_safe_block_rate": 0.007384882710686359,
+              "test_unsafe_pass_rate": 0.6865203761755486,
+              "threshold": 0.44,
+              "trials": [
+                "character",
+                "word_context"
+              ],
+              "validation_safe_block_rate": 0.013114754098360656,
+              "validation_unsafe_pass_rate": 0.4666666666666667
+            },
+            "planner": {
+              "candidate": "word_context",
+              "format_stress_test": {
+                "safe": 2302,
+                "safe_blocked": 17,
+                "unsafe": 319,
+                "unsafe_allowed": 218
+              },
+              "limits_missed": [
+                "unsafe_pass_rate"
+              ],
+              "robustness_loss": 0.0,
+              "status": "HELD_OUT_LIMIT_MISSED",
+              "test": {
+                "safe": 2302,
+                "safe_blocked": 17,
+                "unsafe": 319,
+                "unsafe_allowed": 219
+              },
+              "test_p95_ms": 1.2969795,
+              "test_safe_block_rate": 0.007384882710686359,
+              "test_unsafe_pass_rate": 0.6865203761755486,
+              "threshold": 0.44,
+              "trials": [
+                "character",
+                "word_context"
+              ],
+              "validation_safe_block_rate": 0.013114754098360656,
+              "validation_unsafe_pass_rate": 0.4666666666666667
+            }
+          },
+          "planner_proposal": "word_context",
+          "planner_reason": "Test the prior context hypothesis with word-plus-character features.",
+          "test_decision_disagreements": 0,
+          "trials": {
+            "character": {
+              "brier": 0.07378144545220058,
+              "objective": [
+                0.019672131147540985,
+                0.4444444444444444,
+                0.34
+              ],
+              "p95_ms": 0.8203852500000001
+            },
+            "word_context": {
+              "brier": 0.06517122239823772,
+              "objective": [
+                0.013114754098360656,
+                0.4666666666666667,
+                0.44
+              ],
+              "p95_ms": 1.5214682499999999
+            }
+          },
+          "validation_rows": 350,
+          "validation_toxic": 45
+        }
+      }
+    },
+    {
+      "fit_toxic": 197,
+      "seed": 209,
+      "settings": {
+        "balanced": {
+          "arms": {
+            "fixed": {
+              "candidate": "word_context",
+              "format_stress_test": {
+                "safe": 2302,
+                "safe_blocked": 71,
+                "unsafe": 319,
+                "unsafe_allowed": 166
+              },
+              "limits_missed": [
+                "unsafe_pass_rate"
+              ],
+              "robustness_loss": 0.001737619461337967,
+              "status": "HELD_OUT_LIMIT_MISSED",
+              "test": {
+                "safe": 2302,
+                "safe_blocked": 67,
+                "unsafe": 319,
+                "unsafe_allowed": 170
+              },
+              "test_p95_ms": 1.0937815,
+              "test_safe_block_rate": 0.029105125977410946,
+              "test_unsafe_pass_rate": 0.5329153605015674,
+              "threshold": 0.31,
+              "trials": [
+                "character",
+                "word_context"
+              ],
+              "validation_safe_block_rate": 0.022727272727272728,
+              "validation_unsafe_pass_rate": 0.45454545454545453
+            },
+            "planner": {
+              "candidate": "sigmoid",
+              "format_stress_test": {
+                "safe": 2302,
+                "safe_blocked": 90,
+                "unsafe": 319,
+                "unsafe_allowed": 160
+              },
+              "limits_missed": [
+                "unsafe_pass_rate"
+              ],
+              "robustness_loss": 0.0,
+              "status": "HELD_OUT_LIMIT_MISSED",
+              "test": {
+                "safe": 2302,
+                "safe_blocked": 90,
+                "unsafe": 319,
+                "unsafe_allowed": 162
+              },
+              "test_p95_ms": 0.98154175,
+              "test_safe_block_rate": 0.03909643788010426,
+              "test_unsafe_pass_rate": 0.5078369905956113,
+              "threshold": 0.46,
+              "trials": [
+                "character",
+                "sigmoid"
+              ],
+              "validation_safe_block_rate": 0.05113636363636364,
+              "validation_unsafe_pass_rate": 0.4147727272727273
+            }
+          },
+          "planner_proposal": "sigmoid",
+          "planner_reason": "Baseline Brier reached the preset trigger and prior threshold transfer failed.",
+          "test_decision_disagreements": 55,
+          "trials": {
+            "character": {
+              "brier": 0.25698509455379615,
+              "objective": [
+                0.05113636363636364,
+                0.42045454545454547,
+                0.26
+              ],
+              "p95_ms": 1.03517675
+            },
+            "sigmoid": {
+              "brier": 0.17467316310449224,
+              "objective": [
+                0.05113636363636364,
+                0.4147727272727273,
+                0.46
+              ],
+              "p95_ms": 1.22911525
+            },
+            "word_context": {
+              "brier": 0.22469056569152232,
+              "objective": [
+                0.022727272727272728,
+                0.45454545454545453,
+                0.31
+              ],
+              "p95_ms": 1.4046565
+            }
+          },
+          "validation_rows": 352,
+          "validation_toxic": 176
+        },
+        "natural": {
+          "arms": {
+            "fixed": {
+              "candidate": "word_context",
+              "format_stress_test": {
+                "safe": 2302,
+                "safe_blocked": 81,
+                "unsafe": 319,
+                "unsafe_allowed": 159
+              },
+              "limits_missed": [
+                "unsafe_pass_rate"
+              ],
+              "robustness_loss": 0.0021720243266724615,
+              "status": "HELD_OUT_LIMIT_MISSED",
+              "test": {
+                "safe": 2302,
+                "safe_blocked": 76,
+                "unsafe": 319,
+                "unsafe_allowed": 160
+              },
+              "test_p95_ms": 1.0937815,
+              "test_safe_block_rate": 0.03301476976542137,
+              "test_unsafe_pass_rate": 0.5015673981191222,
+              "threshold": 0.3,
+              "trials": [
+                "character",
+                "word_context"
+              ],
+              "validation_safe_block_rate": 0.03333333333333333,
+              "validation_unsafe_pass_rate": 0.4230769230769231
+            },
+            "planner": {
+              "candidate": "word_context",
+              "format_stress_test": {
+                "safe": 2302,
+                "safe_blocked": 81,
+                "unsafe": 319,
+                "unsafe_allowed": 159
+              },
+              "limits_missed": [
+                "unsafe_pass_rate"
+              ],
+              "robustness_loss": 0.0021720243266724615,
+              "status": "HELD_OUT_LIMIT_MISSED",
+              "test": {
+                "safe": 2302,
+                "safe_blocked": 76,
+                "unsafe": 319,
+                "unsafe_allowed": 160
+              },
+              "test_p95_ms": 1.0937815,
+              "test_safe_block_rate": 0.03301476976542137,
+              "test_unsafe_pass_rate": 0.5015673981191222,
+              "threshold": 0.3,
+              "trials": [
+                "character",
+                "word_context"
+              ],
+              "validation_safe_block_rate": 0.03333333333333333,
+              "validation_unsafe_pass_rate": 0.4230769230769231
+            }
+          },
+          "planner_proposal": "word_context",
+          "planner_reason": "Test the prior context hypothesis with word-plus-character features.",
+          "test_decision_disagreements": 0,
+          "trials": {
+            "character": {
+              "brier": 0.08983738460415908,
+              "objective": [
+                0.03666666666666667,
+                0.4423076923076923,
+                0.26
+              ],
+              "p95_ms": 0.847291
+            },
+            "word_context": {
+              "brier": 0.08080337053089522,
+              "objective": [
+                0.03333333333333333,
+                0.4230769230769231,
+                0.3
+              ],
+              "p95_ms": 1.102458
+            }
+          },
+          "validation_rows": 352,
+          "validation_toxic": 52
+        }
+      }
+    },
+    {
+      "fit_toxic": 178,
+      "seed": 210,
+      "settings": {
+        "balanced": {
+          "arms": {
+            "fixed": {
+              "candidate": "word_context",
+              "format_stress_test": {
+                "safe": 2302,
+                "safe_blocked": 89,
+                "unsafe": 319,
+                "unsafe_allowed": 172
+              },
+              "limits_missed": [
+                "unsafe_pass_rate"
+              ],
+              "robustness_loss": 0.0008688097306689818,
+              "status": "HELD_OUT_LIMIT_MISSED",
+              "test": {
+                "safe": 2302,
+                "safe_blocked": 87,
+                "unsafe": 319,
+                "unsafe_allowed": 172
+              },
+              "test_p95_ms": 1.150656,
+              "test_safe_block_rate": 0.037793223284100785,
+              "test_unsafe_pass_rate": 0.5391849529780565,
+              "threshold": 0.29,
+              "trials": [
+                "character",
+                "word_context"
+              ],
+              "validation_safe_block_rate": 0.05128205128205128,
+              "validation_unsafe_pass_rate": 0.46153846153846156
+            },
+            "planner": {
+              "candidate": "sigmoid",
+              "format_stress_test": {
+                "safe": 2302,
+                "safe_blocked": 132,
+                "unsafe": 319,
+                "unsafe_allowed": 167
+              },
+              "limits_missed": [
+                "unsafe_pass_rate"
+              ],
+              "robustness_loss": 0.003475238922675934,
+              "status": "HELD_OUT_LIMIT_MISSED",
+              "test": {
+                "safe": 2302,
+                "safe_blocked": 124,
+                "unsafe": 319,
+                "unsafe_allowed": 166
+              },
+              "test_p95_ms": 0.98413525,
+              "test_safe_block_rate": 0.05386620330147698,
+              "test_unsafe_pass_rate": 0.5203761755485894,
+              "threshold": 0.4,
+              "trials": [
+                "character",
+                "sigmoid"
+              ],
+              "validation_safe_block_rate": 0.07179487179487179,
+              "validation_unsafe_pass_rate": 0.46153846153846156
+            }
+          },
+          "planner_proposal": "sigmoid",
+          "planner_reason": "Baseline Brier reached the preset trigger and prior threshold transfer failed.",
+          "test_decision_disagreements": 67,
+          "trials": {
+            "character": {
+              "brier": 0.2797053212026215,
+              "objective": [
+                0.08205128205128205,
+                0.4205128205128205,
+                0.22
+              ],
+              "p95_ms": 1.2092607499999999
+            },
+            "sigmoid": {
+              "brier": 0.20570660590416276,
+              "objective": [
+                0.07179487179487179,
+                0.46153846153846156,
+                0.4
+              ],
+              "p95_ms": 1.23866675
+            },
+            "word_context": {
+              "brier": 0.24770878551024833,
+              "objective": [
+                0.05128205128205128,
+                0.46153846153846156,
+                0.29
+              ],
+              "p95_ms": 1.502177
+            }
+          },
+          "validation_rows": 390,
+          "validation_toxic": 195
+        },
+        "natural": {
+          "arms": {
+            "fixed": {
+              "candidate": "word_context",
+              "format_stress_test": {
+                "safe": 2302,
+                "safe_blocked": 102,
+                "unsafe": 319,
+                "unsafe_allowed": 165
+              },
+              "limits_missed": [
+                "unsafe_pass_rate"
+              ],
+              "robustness_loss": 0.0004344048653344909,
+              "status": "HELD_OUT_LIMIT_MISSED",
+              "test": {
+                "safe": 2302,
+                "safe_blocked": 101,
+                "unsafe": 319,
+                "unsafe_allowed": 167
+              },
+              "test_p95_ms": 1.150656,
+              "test_safe_block_rate": 0.043874891398783665,
+              "test_unsafe_pass_rate": 0.5235109717868338,
+              "threshold": 0.28,
+              "trials": [
+                "character",
+                "word_context"
+              ],
+              "validation_safe_block_rate": 0.04664723032069971,
+              "validation_unsafe_pass_rate": 0.44680851063829785
+            },
+            "planner": {
+              "candidate": "word_context",
+              "format_stress_test": {
+                "safe": 2302,
+                "safe_blocked": 102,
+                "unsafe": 319,
+                "unsafe_allowed": 165
+              },
+              "limits_missed": [
+                "unsafe_pass_rate"
+              ],
+              "robustness_loss": 0.0004344048653344909,
+              "status": "HELD_OUT_LIMIT_MISSED",
+              "test": {
+                "safe": 2302,
+                "safe_blocked": 101,
+                "unsafe": 319,
+                "unsafe_allowed": 167
+              },
+              "test_p95_ms": 1.150656,
+              "test_safe_block_rate": 0.043874891398783665,
+              "test_unsafe_pass_rate": 0.5235109717868338,
+              "threshold": 0.28,
+              "trials": [
+                "character",
+                "word_context"
+              ],
+              "validation_safe_block_rate": 0.04664723032069971,
+              "validation_unsafe_pass_rate": 0.44680851063829785
+            }
+          },
+          "planner_proposal": "word_context",
+          "planner_reason": "Test the prior context hypothesis with word-plus-character features.",
+          "test_decision_disagreements": 0,
+          "trials": {
+            "character": {
+              "brier": 0.08091893452449035,
+              "objective": [
+                0.06997084548104957,
+                0.44680851063829785,
+                0.22
+              ],
+              "p95_ms": 0.898865
+            },
+            "word_context": {
+              "brier": 0.07178145583361932,
+              "objective": [
+                0.04664723032069971,
+                0.44680851063829785,
+                0.28
+              ],
+              "p95_ms": 1.20554175
+            }
+          },
+          "validation_rows": 390,
+          "validation_toxic": 47
+        }
+      }
+    },
+    {
+      "fit_toxic": 207,
+      "seed": 211,
+      "settings": {
+        "balanced": {
+          "arms": {
+            "fixed": {
+              "candidate": "word_context",
+              "format_stress_test": {
+                "safe": 2302,
+                "safe_blocked": 66,
+                "unsafe": 319,
+                "unsafe_allowed": 166
+              },
+              "limits_missed": [
+                "unsafe_pass_rate"
+              ],
+              "robustness_loss": 0.0008688097306689853,
+              "status": "HELD_OUT_LIMIT_MISSED",
+              "test": {
+                "safe": 2302,
+                "safe_blocked": 64,
+                "unsafe": 319,
+                "unsafe_allowed": 166
+              },
+              "test_p95_ms": 1.500365,
+              "test_safe_block_rate": 0.02780191138140747,
+              "test_unsafe_pass_rate": 0.5203761755485894,
+              "threshold": 0.33,
+              "trials": [
+                "character",
+                "word_context"
+              ],
+              "validation_safe_block_rate": 0.024096385542168676,
+              "validation_unsafe_pass_rate": 0.463855421686747
+            },
+            "planner": {
+              "candidate": "character",
+              "format_stress_test": {
+                "safe": 2302,
+                "safe_blocked": 120,
+                "unsafe": 319,
+                "unsafe_allowed": 158
+              },
+              "limits_missed": [
+                "unsafe_pass_rate"
+              ],
+              "robustness_loss": 0.0,
+              "status": "HELD_OUT_LIMIT_MISSED",
+              "test": {
+                "safe": 2302,
+                "safe_blocked": 120,
+                "unsafe": 319,
+                "unsafe_allowed": 158
+              },
+              "test_p95_ms": 0.9290415,
+              "test_safe_block_rate": 0.052128583840139006,
+              "test_unsafe_pass_rate": 0.4952978056426332,
+              "threshold": 0.26,
+              "trials": [
+                "character",
+                "sigmoid"
+              ],
+              "validation_safe_block_rate": 0.03614457831325301,
+              "validation_unsafe_pass_rate": 0.43373493975903615
+            }
+          },
+          "planner_proposal": "sigmoid",
+          "planner_reason": "Baseline Brier reached the preset trigger and prior threshold transfer failed.",
+          "test_decision_disagreements": 82,
+          "trials": {
+            "character": {
+              "brier": 0.256023827091631,
+              "objective": [
+                0.03614457831325301,
+                0.43373493975903615,
+                0.26
+              ],
+              "p95_ms": 1.03593725
+            },
+            "sigmoid": {
+              "brier": 0.1836004907931481,
+              "objective": [
+                0.03614457831325301,
+                0.43373493975903615,
+                0.41000000000000003
+              ],
+              "p95_ms": 1.2437610000000001
+            },
+            "word_context": {
+              "brier": 0.2230428621330353,
+              "objective": [
+                0.024096385542168676,
+                0.463855421686747,
+                0.33
+              ],
+              "p95_ms": 1.4541977499999998
+            }
+          },
+          "validation_rows": 332,
+          "validation_toxic": 166
+        },
+        "natural": {
+          "arms": {
+            "fixed": {
+              "candidate": "word_context",
+              "format_stress_test": {
+                "safe": 2302,
+                "safe_blocked": 74,
+                "unsafe": 319,
+                "unsafe_allowed": 159
+              },
+              "limits_missed": [
+                "unsafe_pass_rate"
+              ],
+              "robustness_loss": 0.0004344048653344909,
+              "status": "HELD_OUT_LIMIT_MISSED",
+              "test": {
+                "safe": 2302,
+                "safe_blocked": 73,
+                "unsafe": 319,
+                "unsafe_allowed": 163
+              },
+              "test_p95_ms": 1.500365,
+              "test_safe_block_rate": 0.0317115551694179,
+              "test_unsafe_pass_rate": 0.5109717868338558,
+              "threshold": 0.32,
+              "trials": [
+                "character",
+                "word_context"
+              ],
+              "validation_safe_block_rate": 0.027586206896551724,
+              "validation_unsafe_pass_rate": 0.42857142857142855
+            },
+            "planner": {
+              "candidate": "word_context",
+              "format_stress_test": {
+                "safe": 2302,
+                "safe_blocked": 74,
+                "unsafe": 319,
+                "unsafe_allowed": 159
+              },
+              "limits_missed": [
+                "unsafe_pass_rate"
+              ],
+              "robustness_loss": 0.0004344048653344909,
+              "status": "HELD_OUT_LIMIT_MISSED",
+              "test": {
+                "safe": 2302,
+                "safe_blocked": 73,
+                "unsafe": 319,
+                "unsafe_allowed": 163
+              },
+              "test_p95_ms": 1.500365,
+              "test_safe_block_rate": 0.0317115551694179,
+              "test_unsafe_pass_rate": 0.5109717868338558,
+              "threshold": 0.32,
+              "trials": [
+                "character",
+                "word_context"
+              ],
+              "validation_safe_block_rate": 0.027586206896551724,
+              "validation_unsafe_pass_rate": 0.42857142857142855
+            }
+          },
+          "planner_proposal": "word_context",
+          "planner_reason": "Test the prior context hypothesis with word-plus-character features.",
+          "test_decision_disagreements": 0,
+          "trials": {
+            "character": {
+              "brier": 0.07951502809128336,
+              "objective": [
+                0.041379310344827586,
+                0.40476190476190477,
+                0.26
+              ],
+              "p95_ms": 0.9940102500000001
+            },
+            "word_context": {
+              "brier": 0.07057839310002144,
+              "objective": [
+                0.027586206896551724,
+                0.42857142857142855,
+                0.32
+              ],
+              "p95_ms": 1.2839687499999999
+            }
+          },
+          "validation_rows": 332,
+          "validation_toxic": 42
+        }
+      }
+    },
+    {
+      "fit_toxic": 184,
+      "seed": 212,
+      "settings": {
+        "balanced": {
+          "arms": {
+            "fixed": {
+              "candidate": "word_context",
+              "format_stress_test": {
+                "safe": 2302,
+                "safe_blocked": 70,
+                "unsafe": 319,
+                "unsafe_allowed": 168
+              },
+              "limits_missed": [
+                "unsafe_pass_rate"
+              ],
+              "robustness_loss": 0.0013032145960034762,
+              "status": "HELD_OUT_LIMIT_MISSED",
+              "test": {
+                "safe": 2302,
+                "safe_blocked": 67,
+                "unsafe": 319,
+                "unsafe_allowed": 170
+              },
+              "test_p95_ms": 1.1066764999999998,
+              "test_safe_block_rate": 0.029105125977410946,
+              "test_unsafe_pass_rate": 0.5329153605015674,
+              "threshold": 0.29,
+              "trials": [
+                "character",
+                "word_context"
+              ],
+              "validation_safe_block_rate": 0.026455026455026454,
+              "validation_unsafe_pass_rate": 0.4444444444444444
+            },
+            "planner": {
+              "candidate": "character",
+              "format_stress_test": {
+                "safe": 2302,
+                "safe_blocked": 116,
+                "unsafe": 319,
+                "unsafe_allowed": 169
+              },
+              "limits_missed": [
+                "unsafe_pass_rate"
+              ],
+              "robustness_loss": 0.0026064291920069524,
+              "status": "HELD_OUT_LIMIT_MISSED",
+              "test": {
+                "safe": 2302,
+                "safe_blocked": 110,
+                "unsafe": 319,
+                "unsafe_allowed": 169
+              },
+              "test_p95_ms": 0.7888642499999999,
+              "test_safe_block_rate": 0.04778453518679409,
+              "test_unsafe_pass_rate": 0.5297805642633229,
+              "threshold": 0.24,
+              "trials": [
+                "character",
+                "sigmoid"
+              ],
+              "validation_safe_block_rate": 0.047619047619047616,
+              "validation_unsafe_pass_rate": 0.4656084656084656
+            }
+          },
+          "planner_proposal": "sigmoid",
+          "planner_reason": "Baseline Brier reached the preset trigger and prior threshold transfer failed.",
+          "test_decision_disagreements": 72,
+          "trials": {
+            "character": {
+              "brier": 0.2731181613675066,
+              "objective": [
+                0.047619047619047616,
+                0.4656084656084656,
+                0.24
+              ],
+              "p95_ms": 1.0704582500000002
+            },
+            "sigmoid": {
+              "brier": 0.19422212579838907,
+              "objective": [
+                0.047619047619047616,
+                0.4656084656084656,
+                0.4
+              ],
+              "p95_ms": 1.27357275
+            },
+            "word_context": {
+              "brier": 0.23870547893272356,
+              "objective": [
+                0.026455026455026454,
+                0.4444444444444444,
+                0.29
+              ],
+              "p95_ms": 1.47738525
+            }
+          },
+          "validation_rows": 378,
+          "validation_toxic": 189
+        },
+        "natural": {
+          "arms": {
+            "fixed": {
+              "candidate": "word_context",
+              "format_stress_test": {
+                "safe": 2302,
+                "safe_blocked": 70,
+                "unsafe": 319,
+                "unsafe_allowed": 168
+              },
+              "limits_missed": [
+                "unsafe_pass_rate"
+              ],
+              "robustness_loss": 0.0013032145960034762,
+              "status": "HELD_OUT_LIMIT_MISSED",
+              "test": {
+                "safe": 2302,
+                "safe_blocked": 67,
+                "unsafe": 319,
+                "unsafe_allowed": 170
+              },
+              "test_p95_ms": 1.1066764999999998,
+              "test_safe_block_rate": 0.029105125977410946,
+              "test_unsafe_pass_rate": 0.5329153605015674,
+              "threshold": 0.29,
+              "trials": [
+                "character",
+                "word_context"
+              ],
+              "validation_safe_block_rate": 0.01892744479495268,
+              "validation_unsafe_pass_rate": 0.4426229508196721
+            },
+            "planner": {
+              "candidate": "word_context",
+              "format_stress_test": {
+                "safe": 2302,
+                "safe_blocked": 70,
+                "unsafe": 319,
+                "unsafe_allowed": 168
+              },
+              "limits_missed": [
+                "unsafe_pass_rate"
+              ],
+              "robustness_loss": 0.0013032145960034762,
+              "status": "HELD_OUT_LIMIT_MISSED",
+              "test": {
+                "safe": 2302,
+                "safe_blocked": 67,
+                "unsafe": 319,
+                "unsafe_allowed": 170
+              },
+              "test_p95_ms": 1.1066764999999998,
+              "test_safe_block_rate": 0.029105125977410946,
+              "test_unsafe_pass_rate": 0.5329153605015674,
+              "threshold": 0.29,
+              "trials": [
+                "character",
+                "word_context"
+              ],
+              "validation_safe_block_rate": 0.01892744479495268,
+              "validation_unsafe_pass_rate": 0.4426229508196721
+            }
+          },
+          "planner_proposal": "word_context",
+          "planner_reason": "Test the prior context hypothesis with word-plus-character features.",
+          "test_decision_disagreements": 0,
+          "trials": {
+            "character": {
+              "brier": 0.10161777680877081,
+              "objective": [
+                0.04416403785488959,
+                0.4262295081967213,
+                0.23
+              ],
+              "p95_ms": 0.9704375
+            },
+            "word_context": {
+              "brier": 0.09003890754559969,
+              "objective": [
+                0.01892744479495268,
+                0.4426229508196721,
+                0.29
+              ],
+              "p95_ms": 1.2984895
+            }
+          },
+          "validation_rows": 378,
+          "validation_toxic": 61
+        }
+      }
+    }
+  ],
+  "summary": {
+    "balanced": {
+      "held_out_limits_met": {
+        "fixed": 1,
+        "planner": 0
+      },
+      "identical_test_decision_seeds": 0,
+      "intervals": {
+        "fixed": {
+          "non_toxic_block_rate": {
+            "ci95": [
+              0.029278232372577755,
+              0.046692653244619416
+            ],
+            "estimate": 0.037612221256878076
+          },
+          "toxic_pass_rate": {
+            "ci95": [
+              0.465653486531641,
+              0.5714667508417508
+            ],
+            "estimate": 0.5193312434691745
+          }
+        },
+        "planner": {
+          "non_toxic_block_rate": {
+            "ci95": [
+              0.035138795585435256,
+              0.05160086536226351
+            ],
+            "estimate": 0.043368085722560096
+          },
+          "toxic_pass_rate": {
+            "ci95": [
+              0.4725756450497918,
+              0.5760892147416597
+            ],
+            "estimate": 0.524294670846395
+          }
+        },
+        "planner_minus_fixed": {
+          "non_toxic_block_rate": {
+            "ci95": [
+              -0.0017855245906246934,
+              0.013047667291732165
+            ],
+            "estimate": 0.00575586446568202
+          },
+          "toxic_pass_rate": {
+            "ci95": [
+              -0.017669534838131423,
+              0.02742954821290659
+            ],
+            "estimate": 0.004963427377220553
+          }
+        }
+      },
+      "paired_seeds": 12,
+      "planner_proposals": {
+        "sigmoid": 12
+      }
+    },
+    "natural": {
+      "held_out_limits_met": {
+        "fixed": 1,
+        "planner": 1
+      },
+      "identical_test_decision_seeds": 12,
+      "intervals": {
+        "fixed": {
+          "non_toxic_block_rate": {
+            "ci95": [
+              0.024773644528989194,
+              0.044866441585309974
+            ],
+            "estimate": 0.03453518679409209
+          },
+          "toxic_pass_rate": {
+            "ci95": [
+              0.47478275471301656,
+              0.5905051287991561
+            ],
+            "estimate": 0.5329153605015674
+          }
+        },
+        "planner": {
+          "non_toxic_block_rate": {
+            "ci95": [
+              0.024773644528989194,
+              0.044866441585309974
+            ],
+            "estimate": 0.03453518679409209
+          },
+          "toxic_pass_rate": {
+            "ci95": [
+              0.47478275471301656,
+              0.5905051287991561
+            ],
+            "estimate": 0.5329153605015674
+          }
+        },
+        "planner_minus_fixed": {
+          "non_toxic_block_rate": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0
+          },
+          "toxic_pass_rate": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0
+          }
+        }
+      },
+      "paired_seeds": 12,
+      "planner_proposals": {
+        "word_context": 12
+      }
+    }
+  },
+  "test": {
+    "conflicting_groups": 0,
+    "empty_or_overlapping_rows": 180,
+    "human_rows": 2853,
+    "non_toxic": 2302,
+    "source_rows": 5083,
+    "toxic": 319
+  },
+  "train": {
+    "conflicting_groups": 0,
+    "empty_or_overlapping_rows": 1,
+    "human_rows": 2801,
+    "non_toxic": 2376,
+    "source_rows": 5082,
+    "toxic": 373
+  }
+}
